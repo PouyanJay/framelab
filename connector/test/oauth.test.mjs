@@ -1,5 +1,6 @@
 import { directoryInputs } from '../directory.mjs'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { key, hash, runtime } from './runtime.mjs'
@@ -98,7 +99,10 @@ test('independent OAuth connection and private Studio', async (t) => {
   const begin = async () => {
     const consent = await good(await fetch(authPath, { headers: { cookie } }))
     const body = await consent.text()
-    assert.match(consent.headers.get('content-security-policy'), /form-action 'self' https:\/\/chatgpt\.com https:\/\/platform\.openai\.com$/)
+    assert.match(
+      consent.headers.get('content-security-policy'),
+      /form-action 'self' https:\/\/chatgpt\.com https:\/\/platform\.openai\.com$/,
+    )
     assert.match(body, /sample studio has no upload access/)
     assert.match(body, /chatgpt.com/)
     const handle = body.match(/name="handle" value="([^"]+)"/)[1]
@@ -155,11 +159,25 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.equal(widget.uri, tools.find((tool) => tool.name === 'show_studio')._meta.ui.resourceUri)
   assert.equal(widget.mimeType, 'text/html;profile=mcp-app')
   if (process.env.DEPLOY_TARGET === 'vercel') {
-    assert(Buffer.byteLength(widget.text) < 65536)
+    assert(Buffer.byteLength(widget.text) < 4096)
     assert.deepEqual(widget._meta.ui.csp, { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] })
-    assert.doesNotMatch(widget.text, /atob\(sounds|data:audio|__ART__/)
+    const referenced = [
+      ...widget.text.matchAll(/(?:src|href)="([^"]+)" integrity="sha384-([^"]+)"/g),
+    ]
+    assert.equal(referenced.length, 2)
+    const source = referenced
+      .map(([, url, digest]) => {
+        const file = new URL(url)
+        assert.equal(file.origin, ORIGIN)
+        assert.match(file.pathname, /^\/samples\/workbench-[a-f0-9]{16}\.(css|js)$/)
+        const body = readFileSync('dist/public' + file.pathname, 'utf8')
+        assert.equal(createHash('sha384').update(body).digest('base64'), digest)
+        return body
+      })
+      .join('\n')
+    assert.doesNotMatch(source, /atob\(sounds|data:audio|__ART__|signin-with-chatgpt|chatgpt\.site/)
     for (const file of ['ellis.mp3', 'mira.mp3', 'reed.mp3', 'studio.webp']) {
-      assert(widget.text.includes(ORIGIN + '/samples/' + file))
+      assert(source.includes(ORIGIN + '/samples/' + file))
     }
   }
   assert.doesNotMatch(widget.text, /signin-with-chatgpt|99999-example|chatgpt\.site/)

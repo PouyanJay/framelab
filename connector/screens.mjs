@@ -7,7 +7,8 @@ export function page(title, body, headers = new Headers(), status = 200, consent
   const formTargets = consentForm ? ' https://chatgpt.com https://platform.openai.com' : ''
   headers.set(
     'Content-Security-Policy',
-    "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'" + formTargets,
+    "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'" +
+      formTargets,
   )
   return new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8">

@@ -10,7 +10,7 @@ import sounds from '../studio/worker/voices.txt'
 import tabIcon from '../studio/worker/tab-icon.txt'
 import logic from '../studio/worker/creative.mjs?raw'
 import upload from '../studio/worker/upload.mjs?raw'
-import { ORIGIN, RESOURCE, SCOPE, REDIRECT, VERSION } from './config.mjs'
+import { ORIGIN, RESOURCE, SCOPE, REDIRECT } from './config.mjs'
 import { demoOwner, authenticate, accountChange, current, limit } from './identity.mjs'
 import { account, page, login, consent, privacy } from './screens.mjs'
 
@@ -104,23 +104,6 @@ async function authorize(req, env, user) {
   return new Response(null, { status: 303, headers: grant.headers })
 }
 
-// Keep the embedded document small. Do not send every voice recording in
-// resources/read. Only the public sample selected by the user is fetched.
-const sampleRoot = ORIGIN + '/samples/'
-const embeddedPanel = panel
-  .replace('data:image/webp;base64,__ART__', sampleRoot + 'studio.webp')
-  .replace("appInfo:{name:'FrameLab',version:'2.0.1'}", `appInfo:{name:'FrameLab',version:'${VERSION}'}`)
-  .replace(
-    'Uint8Array.from(atob(sounds[k]),c=>c.charCodeAt(0)).buffer',
-    "await (await fetch(sounds[k],{credentials:'omit',referrerPolicy:'no-referrer'})).arrayBuffer()",
-  )
-  .replace("'data:audio/mpeg;base64,'+sounds[k]", 'sounds[k]')
-const embeddedAssets = {
-  host: ORIGIN,
-  sounds: JSON.stringify(
-    Object.fromEntries(['ellis', 'mira', 'reed'].map((name) => [name, sampleRoot + name + '.mp3'])),
-  ),
-}
 function widgetResponse(payload) {
   if (payload.error) {
     console.warn('FrameLab resource request failed', payload.error.code)
@@ -162,9 +145,9 @@ async function callStudio(req, env, owner, web) {
   const result = await serve(
     new Request(ORIGIN + (web ? '/actions' : '/mcp'), { method: 'POST', body, headers }),
     env.DB,
-    widget ? embeddedPanel : panel,
+    widget ? FRAME_WIDGET : panel,
     logic,
-    widget ? embeddedAssets : assets,
+    widget ? {} : assets,
   )
   if (widget) return widgetResponse(await result.json())
   if (data.method !== 'tools/list') return result

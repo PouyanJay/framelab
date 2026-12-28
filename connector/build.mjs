@@ -1,4 +1,5 @@
 import { build } from 'esbuild'
+import { buildWidget } from './widget.mjs'
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { ORIGIN, VERSION } from './config.mjs'
 
@@ -23,6 +24,7 @@ const options = {
 await build({ ...options, entryPoints: ['sign-in.mjs'], outfile: staticDir + '/sign-in.js' })
 await build({
   ...options,
+  define: { FRAME_WIDGET: JSON.stringify(vercel ? buildWidget(staticDir) : '') },
   entryPoints: [vercel ? 'vercel-handler.mjs' : 'worker.mjs'],
   platform: vercel ? 'node' : 'browser',
   banner: vercel
