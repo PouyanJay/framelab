@@ -122,6 +122,10 @@ writeFileSync(
 )
 
 if (vercel) {
+  // Publish only the approved walkthrough and its English captions.
+  cpSync('demo/index.html', staticDir + '/demo.html')
+  for (const file of ['FrameLab-3.0.0-Walkthrough.mp4', 'captions.vtt'])
+    cpSync('demo/' + file, staticDir + '/demo/' + file)
   // Static assets for the embedded panel. No user-supplied media is served here.
   const media = staticDir + '/samples'
   mkdirSync(media, { recursive: true })
