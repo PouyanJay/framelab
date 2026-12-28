@@ -40,7 +40,7 @@ export function login(demo) {
 <output role="status" id="status"></output>
 <small id="passkey-help" hidden></small>
 <small id="setup-note">Creating a studio? Save its passkey on your device. Your private beta drafts stay separate.</small>
-${demo ? '<details><summary>OpenAI reviewer access</summary><form id="review"><label>Review code<input type="password" id="review-key" autocomplete="off" required maxlength="128"></label><button>Open sample studio</button></form></details>' : ''}
+${demo ? '<details><summary>OpenAI reviewer access</summary><form id="review"><label>Username<input type="text" value="reviewer" readonly autocomplete="username"></label><label>Reviewer password<input type="password" id="review-key" autocomplete="current-password" required maxlength="128"></label><button>Open sample studio</button></form></details>' : ''}
 <script type="module" src="/sign-in.js"></script>`,
   )
 }

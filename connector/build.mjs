@@ -102,6 +102,8 @@ writeFileSync(
 )
 
 if (vercel) {
+  // This client-side utility generates no server-side data and confers no access.
+  cpSync('reviewer-setup.html', staticDir + '/reviewer-setup.html')
   // Vercel reserves /.well-known. Write actual files from the provider's
   // own discovery responses so no redirects or rewrites are required.
   const { dispatch } = await import('./dist/handler.mjs')

@@ -35,10 +35,10 @@ export function directoryInputs() {
   assert.ok(!listing.apps && !ext.apps)
   listing.version = VERSION
   listing.description = ext.interface.longDescription =
-    'Develop a video idea in ChatGPT, compare three AI voices and direct a script, storyboard or video. Select timing, framing and export settings. Sign in with a passkey to save creative preferences and private release drafts. Open the web studio to review them before publishing separately through YouTube Studio. Production tools depend on your ChatGPT account. FrameLab is free with no purchases.'
+    'Develop a video idea in ChatGPT, compare three AI voices and direct a script, storyboard or video. Select timing, framing and export settings. Sign in with a passkey to save creative preferences and private release drafts. Open the web studio to review them before publishing separately through YouTube Studio. Production tools depend on your ChatGPT account.'
   ext.interface.privacyPolicyURL = ORIGIN + '/privacy'
   ext.publication.release_notes =
-    'First public release candidate with passkey sign-in, voice auditions, creative direction and private release drafts. Reviewers use the isolated sample studio. Uploads are separate from the ChatGPT tools.'
+    'Compare three narrators, choose a video format and save private release drafts. A passkey keeps your settings and drafts in sync between ChatGPT and the web studio. You control publishing in YouTube Studio.'
   ext.review.test_cases.positive[0].description =
     'Sign in to the sample studio using the reviewer credentials. Compare the three narrator samples.'
   const skill = read('skills/framelab/SKILL.md')
