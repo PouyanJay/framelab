@@ -155,12 +155,19 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.ok(tools.every((item) => item.securitySchemes[0].scopes.includes(SCOPE)))
   const resources = await run('resources/list')
   const widget = (await run('resources/read', { uri: resources.resources[0].uri })).contents[0]
-  assert.equal(widget._meta.ui.domain, ORIGIN)
+  assert.equal(widget._meta.ui?.domain || widget._meta['openai/widgetDomain'], ORIGIN)
   assert.equal(widget.uri, tools.find((tool) => tool.name === 'show_studio')._meta.ui.resourceUri)
-  assert.equal(widget.mimeType, 'text/html;profile=mcp-app')
+  assert.equal(
+    widget.mimeType,
+    process.env.DEPLOY_TARGET === 'vercel' ? 'text/html+skybridge' : 'text/html;profile=mcp-app',
+  )
   if (process.env.DEPLOY_TARGET === 'vercel') {
     assert(Buffer.byteLength(widget.text) < 4096)
-    assert.deepEqual(widget._meta.ui.csp, { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] })
+    assert.deepEqual(widget._meta['openai/widgetCSP'], {
+      connect_domains: [ORIGIN],
+      resource_domains: [ORIGIN],
+      redirect_domains: [ORIGIN],
+    })
     const referenced = [
       ...widget.text.matchAll(/(?:src|href)="([^"]+)" integrity="sha384-([^"]+)"/g),
     ]

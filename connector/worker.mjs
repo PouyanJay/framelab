@@ -110,13 +110,17 @@ function widgetResponse(payload) {
     return Response.json(payload)
   }
   const { uri, mimeType, text } = payload.result.contents[0]
-  // Advertise one domain and one policy through the MCP Apps resource.
-  const ui = {
-    domain: ORIGIN,
-    prefersBorder: true,
-    csp: { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] },
+  // ChatGPT's compatibility renderer reads the widget-specific keys.
+  const _meta = {
+    'openai/widgetDomain': ORIGIN,
+    'openai/widgetPrefersBorder': true,
+    'openai/widgetCSP': {
+      connect_domains: [ORIGIN],
+      resource_domains: [ORIGIN],
+      redirect_domains: [ORIGIN],
+    },
   }
-  payload.result.contents = [{ uri, mimeType, text, _meta: { ui } }]
+  payload.result.contents = [{ uri, mimeType, text, _meta }]
   return Response.json(payload, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
 }
 

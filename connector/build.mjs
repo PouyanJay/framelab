@@ -60,6 +60,10 @@ await build({
         b.onLoad({ filter: /studio\/worker\/server\.mjs$/ }, ({ path }) => {
           const input = readFileSync(path, 'utf8')
           const contents = input
+            .replace(
+              "mimeType:'text/html;profile=mcp-app'",
+              vercel ? "mimeType:'text/html+skybridge'" : "mimeType:'text/html;profile=mcp-app'",
+            )
             .replaceAll('https://studio.framelab.pouyan.ai', ORIGIN)
             .replaceAll('https://framelab-pj.jahangiri-pouyan.chatgpt.site', ORIGIN)
             .replace("version:'2.0.1'", "version:'" + VERSION + "'")
