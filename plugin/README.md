@@ -9,11 +9,13 @@ The files here are the portable **2.0.1 review candidate**. This directory exclu
 | [SKILL.md](skills/framelab/SKILL.md) | Guidance for the creative conversation, tool use and release approvals |
 | [openai.yaml](skills/framelab/agents/openai.yaml) | Skill name, prompt and icons |
 
-## Build the review archive
+For the independent public deployment, follow the [connector release instructions](../connector/README.md). The directory builder uses these shared listing files and switches the public build to the verified connector.
+
+## Reproduce the Sites draft
 
 From the repository root, run `node tools/check-release.mjs` and `python3 tools/package-plugin.py`. The archive is written under `build/` and uses a fixed file list. Inspect the archive before sending it for review.
 
-## Open review work
+## Sites draft history
 
 The directory currently requires a verified OAuth client registration mode for the Sites-hosted MCP endpoint. The web studio’s Google client handles YouTube uploads only. Keep the MCP server protected and confirm the supported registration with OpenAI before adding a client mode.
 

@@ -18,7 +18,7 @@
 
 FrameLab is a free video workspace for ChatGPT. Start with a question, a line of dialogue, or a rough cut. Describe the result you want in your own words. Open the controls when you want to make a specific choice about the voice, composition, pacing, or release.
 
-**Availability** · The [web studio](https://studio.framelab.pouyan.ai/) is live. The ChatGPT integration is in private development. The [plugin package](plugin/) is a review candidate. Public directory access and general YouTube upload access are pending.
+**Availability** · The [web studio](https://studio.framelab.pouyan.ai/) is live. The ChatGPT integration is in private development. The [public connector](connector/) implements passkey sign-in and OAuth registration for the directory release. Public directory access and general YouTube upload access are pending.
 
 ## Try a shot
 
@@ -88,7 +88,8 @@ Open [localhost:8080](http://localhost:8080/). The website’s Studio links poin
 | --- | --- |
 | [studio/worker](studio/worker/) | Studio UI, creative settings, MCP service, upload flow and contract tests |
 | [studio/drizzle](studio/drizzle/) | SQLite migrations for preferences and release drafts |
-| [plugin](plugin/) | Public manifest, connection declaration, skill, artwork and review cases |
+| [connector](connector/) | Independent OAuth service, passkey sign-in, reviewer studio, integration tests and directory build |
+| [plugin](plugin/) | Base manifest, private beta connection settings, skill, artwork and review cases |
 | [website](website/) | Homepage, demo clips, timed captions, support and policy pages |
 | [tools](tools/) | Release checks and reproducible draft packaging |
 

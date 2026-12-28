@@ -1,0 +1,24 @@
+{
+  "name": "framelab-connector",
+  "private": true,
+  "type": "module",
+  "version": "3.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs",
+    "check:live": "node directory.mjs",
+    "directory": "node directory.mjs --build"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.5.0",
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "miniflare": "4.20260730.0",
+    "playwright": "1.62.1"
+  }
+}
