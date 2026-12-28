@@ -11,9 +11,14 @@
   const press = (el, value) => el.setAttribute('aria-pressed', String(value));
   const light = (el, value) => el.classList.toggle('is-on', value);
   const showExample = () => one('#example').scrollIntoView({block:'start'});
+  let current = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
   function showPage(key) {
     const index = tabs.findIndex(t => t.dataset.page === key);
-    if (index < 0) return;
+    if (index < 0 || index === current) return;
+    const next = one('#pane-' + key);
+    const distance = index > current ? 14 : -14;
+    current = index;
+    next.style.setProperty('--enter', distance + 'px');
     tabs.forEach((tab, n) => {
       tab.setAttribute('aria-selected', String(n === index));
       tab.tabIndex = n === index ? 0 : -1;
@@ -39,6 +44,11 @@
       showExample();
     }
   }
+  one('.explore').onclick = event => {
+    event.preventDefault();
+    showExample();
+    tabs[current].focus({preventScroll:true});
+  };
   window.addEventListener('hashchange', deepLink);
   if (location.hash) deepLink();
   one('[data-show]').onclick = e => {
@@ -165,7 +175,12 @@
     updateButtons();
   };
   for (const button of all('[data-demo]')) {
-    button.onclick = () => { showPage('voice'); showExample(); listen(narrator); };
+    button.onclick = () => {
+      showPage('voice');
+      showExample();
+      listen(narrator);
+      if (button.matches(':focus-visible')) toggle.focus({preventScroll:true});
+    };
   }
   voices.forEach(voice => voice.onclick = () => listen(voice.dataset.key));
   touch.onclick = toggle.onclick = pauseOrPlay;
