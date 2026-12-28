@@ -1,0 +1,4 @@
+interface:
+  display_name: "FrameLab"
+  short_description: "Create a science video"
+  default_prompt: "Use FrameLab to find a surprising science question and make an original opening preview."
