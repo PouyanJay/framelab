@@ -8,7 +8,7 @@ const mem=new DatabaseSync(':memory:');
 for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())mem.exec(readFileSync('drizzle/'+f,'utf8'));
 const db={prepare(q){return {bind(...args){const stmt=mem.prepare(q);return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})}}}}};
 const read=f=>readFileSync('worker/'+f,'utf8');
-const source=read('panel.html'), logic=read('creative.mjs'),assets={art:read('banner.txt'),sounds:read('voices.txt'),upload:read('upload.mjs'),clientId:'example',host:'https://test'};
+const source=read('panel.html'), logic=read('creative.mjs'),assets={tabIcon:read('tab-icon.txt'),art:read('banner.txt'),sounds:read('voices.txt'),upload:read('upload.mjs'),clientId:'example',host:'https://test'};
 async function rpc(method,params,owner='owner',web=false){
  const response=await serve(new Request('https://test/'+(web?'actions':'mcp'),{method:'POST',headers:{...owner?{'oai-authenticated-user-id':owner}:{},origin:'https://test','x-frame-request':'1'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}),db,source,logic,assets);
  const data=await response.json();assert(!data.error,JSON.stringify(data.error));return data.result;
@@ -22,6 +22,28 @@ assert.deepEqual(tools.map(t=>t.name),['show_studio','production_context','save_
 for(const t of tools)for(const k of ['readOnlyHint','openWorldHint','destructiveHint'])assert.equal(typeof t.annotations[k],'boolean');
 const doc=(await rpc('resources/read',{uri:tools[0]._meta.ui.resourceUri})).contents[0];
 assert(!doc.text.includes('googleapis.com'));
+const discovered=(await rpc('server/discover')).serverInfo,initialized=(await rpc('initialize',{})).serverInfo;
+assert.deepEqual(discovered,initialized);
+assert.deepEqual(discovered.icons.map(i=>i.theme||'any'),['any','light','dark']);
+for (const item of [...tools,...(await rpc('resources/list')).resources,doc])assert.deepEqual(item.icons,discovered.icons);
+function checkPNG(path,size){
+ const data=readFileSync('public'+path);
+ assert.equal(data.subarray(1,4).toString(),'PNG');
+ assert.equal(data.readUInt32BE(16)+'x'+data.readUInt32BE(20),size);
+ assert.equal(data[25],6);
+}
+for(const icon of discovered.icons){
+ const u=new URL(icon.src);
+ assert.equal(u.origin,'https://framelab-pj.jahangiri-pouyan.chatgpt.site');
+ assert.equal(icon.mimeType,'image/png');
+ checkPNG(u.pathname,icon.sizes[0]);
+}
+for(const image of JSON.parse(readFileSync('public/site.webmanifest','utf8')).icons){
+ if(image.type==='image/png')checkPNG(image.src,image.sizes)
+}
+assert(doc.text.includes('data:image/png;base64,'+assets.tabIcon));
+assert(readFileSync('public/favicon.png').equals(Buffer.from(assets.tabIcon,'base64')));
+console.log('Verified FrameLab icons on discovery, initialization, tools, panel, web manifest and browser tabs.');
 for(const content of [doc.text,html(source,logic,true,assets)]){
  new Script(content.split('<script>')[1].split('</script>')[0]);assert(content.includes('function makeBrief'));assert(!/Pouyan|Rarefied|RGD-Part|__ART__/.test(content));assert(content.length>240000)
 }

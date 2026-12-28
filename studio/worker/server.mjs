@@ -1,11 +1,18 @@
 import {choices,defaults,schema,makeBrief,compact} from './creative.mjs';
 const uri='ui://framelab/workbench-v2.html';
-const resource={uri,name:'FrameLab',description:'Video settings, narrator previews, creative team and YouTube release drafts.',mimeType:'text/html;profile=mcp-app'};
+// Keep the icons on the origin serving the MCP endpoint. No account or token is required to fetch them.
+const iconRoot='https://framelab-pj.jahangiri-pouyan.chatgpt.site/icon/';
+const icons=[
+ {src:iconRoot+'framelab-64.png',mimeType:'image/png',sizes:['64x64']},
+ {src:iconRoot+'framelab-light.png',mimeType:'image/png',sizes:['128x128'],theme:'light'},
+ {src:iconRoot+'framelab-dark.png',mimeType:'image/png',sizes:['128x128'],theme:'dark'}
+];
+const resource={uri,icons,name:'FrameLab',description:'Video settings, narrator previews, creative team and YouTube release drafts.',mimeType:'text/html;profile=mcp-app'};
 const jobKey={type:'string',minLength:1,maxLength:80};
 const tools=[];
 function add(name,title,description,properties={},required=[],write=false,destructive=false,window=false){
  const _meta=window?{ui:{resourceUri:uri},'openai/outputTemplate':uri}:{ui:{visibility:['app','model']},'openai/widgetAccessible':true};
- tools.push({name,title,description,inputSchema:{type:'object',properties,additionalProperties:false,...required.length?{required}:{}},annotations:{readOnlyHint:!write,openWorldHint:false,destructiveHint:destructive,idempotentHint:name!=='create_job'},_meta});
+ tools.push({name,title,description,icons,inputSchema:{type:'object',properties,additionalProperties:false,...required.length?{required}:{}},annotations:{readOnlyHint:!write,openWorldHint:false,destructiveHint:destructive,idempotentHint:name!=='create_job'},_meta});
 }
 const topic={type:'string',maxLength:2000};
 const tab={type:'string',enum:['brief','voice','video','agents','jobs']};
@@ -21,10 +28,18 @@ export function html(source,logic,web,assets={}){
  const webHead=web?`
  <meta name="theme-color" content="#000000">
  <meta name="color-scheme" content="dark">
- <link rel="icon" type="image/svg+xml" href="/media/slate.svg">
+ <meta name="application-name" content="FrameLab">
+ <meta name="apple-mobile-web-app-title" content="FrameLab">
+ <meta property="og:site_name" content="FrameLab">
+ <meta property="og:title" content="FrameLab · Video studio">
+ <meta property="og:image" content="https://studio.framelab.pouyan.ai/icon/framelab-512.png">
+ <meta property="og:image:alt" content="FrameLab orange clapperboard">
+ <link rel="manifest" href="/site.webmanifest">
+ <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64">
+ <link rel="icon" type="image/svg+xml" href="/media/slate.svg" sizes="any">
  <link rel="apple-touch-icon" href="/media/slate-touch.png">
  <link rel="preload" as="font" href="/media/manrope.woff2" type="font/woff2" crossorigin>
- <style>@font-face{font-family:Manrope;src:url(/media/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>`:'';
+ <style>@font-face{font-family:Manrope;src:url(/media/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>`:assets.tabIcon?'<link rel="icon" type="image/png" href="data:image/png;base64,'+assets.tabIcon+'">':'';
  const substitutions={ '<!--WEB_HEAD-->':webHead,'/*LOGIC*/':logic.replace(/^export /gm,''),'/*WEB*/false':String(web),'__ART__':assets.art||'','/*AUDIO*/{}':assets.sounds||'{}','/*CLIENT*/""':JSON.stringify(web?assets.clientId||'':''),'/*HOST*/""':JSON.stringify(assets.host||''),'/*UPLOAD*/':web?assets.upload||'':''};
  return source.replace(/<!--WEB_HEAD-->|\/\*LOGIC\*\/|\/\*WEB\*\/false|__ART__|\/\*AUDIO\*\/\{\}|\/\*CLIENT\*\/""|\/\*HOST\*\/""|\/\*UPLOAD\*\//g,x=>substitutions[x]);
 }
@@ -104,7 +119,7 @@ export async function serve(request,DB,source,logic,assets={}){
  const error=(code,message)=>Response.json({jsonrpc:'2.0',id:id??null,error:{code,message}});
  const fail=msg=>result({isError:true,content:[{type:'text',text:msg}]});
  const capabilities={tools:{},resources:{}};
- const serverInfo={name:'framelab',title:'FrameLab',version:'2.0.0'};
+ const serverInfo={name:'framelab',title:'FrameLab',version:'2.0.1',icons,websiteUrl:'https://framelab.pouyan.ai/'};
  if(method==='server/discover')return result({supportedVersions:['2026-07-28'],serverInfo,capabilities});
  if(method==='initialize')return result({protocolVersion:['2025-03-26','2025-06-18','2025-11-25','2026-07-28'].includes(params?.protocolVersion)?params.protocolVersion:'2025-11-25',serverInfo,capabilities});
  if(typeof method!=='string')return error(-32600,'Invalid request');

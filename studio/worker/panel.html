@@ -390,7 +390,7 @@ if(web){
 }else{
  window.addEventListener('message',onHost);
  new ResizeObserver(()=>post('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
- rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.0.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
+ rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.0.1'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
  .then(r=>{bridge=r.hostCapabilities||{};ctx(r.hostContext);ready=true;post('ui/notifications/initialized',{})}).catch(()=>setup(window.openai?.toolOutput))
 }
 </script></body></html>

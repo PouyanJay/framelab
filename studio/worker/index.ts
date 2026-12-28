@@ -1,3 +1,4 @@
+import tabIcon from './tab-icon.txt?raw';
 import sounds from './voices.txt?raw';
 import art from './banner.txt?raw';
 import upload from './upload.mjs?raw';
@@ -11,7 +12,7 @@ import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const path = new URL(request.url).pathname;
-    const assets={sounds,art,upload,host:'https://studio.framelab.pouyan.ai',clientId:(env as {YOUTUBE_CLIENT_ID?:string}).YOUTUBE_CLIENT_ID};
+    const assets={sounds,art,upload,tabIcon,host:'https://studio.framelab.pouyan.ai',clientId:(env as {YOUTUBE_CLIENT_ID?:string}).YOUTUBE_CLIENT_ID};
     if (path === '/mcp' || path === '/mcp/' || path==='/actions') return serve(request,env.DB,panel,logic,assets);
     if(path === '/' || path === '/brief') return new Response(html(panel,logic,true,assets), {headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
     let binding = ctx.props?.CONNECTORS;
