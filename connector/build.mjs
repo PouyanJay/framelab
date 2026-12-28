@@ -80,8 +80,8 @@ await build({
               "const requestedTab = web && /^#(brief|voice|video|agents|jobs)$/.test(location.hash) ? location.hash.slice(1) : ''; const jobsLanding=",
             )
             .replace(
-              "tab=jobsLanding?'jobs':data.tab||'brief'",
-              "tab=requestedTab||(jobsLanding?'jobs':data.tab||'brief')",
+              "tab=channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief'",
+              "tab=requestedTab||(channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief')",
             )
             .replace(
               "if(jobsLanding)tab='jobs'",

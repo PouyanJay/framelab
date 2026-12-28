@@ -152,7 +152,7 @@ function widgetResponse(payload, uri, req, id) {
     'openai/widgetCSP': {
       connect_domains: [ORIGIN],
       resource_domains: [ORIGIN],
-      redirect_domains: [ORIGIN],
+      redirect_domains: [ORIGIN, 'https://studio.framelab.pouyan.ai'],
     },
     'openai/widgetDescription': 'A video brief, narrator previews and private release drafts.',
   }
@@ -234,7 +234,8 @@ async function callStudio(req, env, owner, web) {
     const studio = json.result?.structuredContent
     if (studio && !json.result.isError) {
       const tab = studio.tab
-      studio.studioUrl = ORIGIN + '/#' + tab
+      studio.studioUrl =
+        tab === 'channel' ? 'https://studio.framelab.pouyan.ai/#channel' : ORIGIN + '/#' + tab
       json.result.content = [
         {
           type: 'text',
@@ -257,7 +258,7 @@ async function callStudio(req, env, owner, web) {
       tool._meta.ui.resourceUri = widgetURI
       tool._meta['openai/outputTemplate'] = widgetURI
       tool.description =
-        'Show video settings or compare narrators. Also give the user the returned studioUrl as a link to the same web controls. For production requests use production_context.'
+        'Show video settings or compare narrators. Use the channel tab to open the YouTube editor in Studio. The creator approves changes there. Give the user the returned studioUrl as a link. For production requests use production_context.'
     }
     tool.securitySchemes = [{ type: 'oauth2', scopes: [SCOPE] }]
     tool._meta.securitySchemes = tool.securitySchemes

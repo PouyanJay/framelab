@@ -197,6 +197,10 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.equal(voicePanel.tab, 'voice')
   if (process.env.DEPLOY_TARGET === 'vercel') {
     assert.equal(voicePanel.studioUrl, ORIGIN + '/#voice')
+    const channelPanel = await call('show_studio', { tab: 'channel' })
+    assert.equal(channelPanel.studioUrl, 'https://studio.framelab.pouyan.ai/#channel')
+    assert.equal(channelPanel.tab, 'channel')
+    assert.doesNotMatch(widget.text, /initTokenClient|youtube\.force-ssl/)
     // Real clients are not required to generate JS-safe integer IDs.
     for (const method of ['tools/list', 'resources/read', 'tools/call']) {
       const args =

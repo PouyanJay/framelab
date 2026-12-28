@@ -56,6 +56,12 @@ A release draft contains metadata. Saving one never starts a render, schedules a
 
 ### YouTube and privacy
 
+[Channel](https://studio.framelab.pouyan.ai/#channel) opens the editor for existing videos. Connect your YouTube account, select up to ten uploads and compare your changes before applying them. You can edit titles, descriptions, tags, visibility, eligible release times and thumbnails. This keeps the existing video and URL. Access may be limited to Google test users.
+
+Channel starts with read access. It asks for editing permission when you apply a change. The browser checks the channel and video details again before writing. YouTube processes videos individually. Check the results if a batch stops partway through. Google tokens stay in the browser and go directly to Google. The ChatGPT connector cannot make channel changes.
+
+For writing suggestions, choose **Edit with ChatGPT** and **Copy for ChatGPT**. Review the selected details before pasting them into your chat. Paste the returned JSON back into Channel to preview it. Suggestions can only change titles, descriptions and tags.
+
 For enabled testers, [Jobs](https://studio.framelab.pouyan.ai/#jobs) opens a separate Google authorization flow. Each creator selects their own channel. The uploader asks for a ready draft, a local video, and a final review of the destination and visibility. The browser sends the approved video directly to Google. The Google access token stays in page memory. Creators can also finish in [YouTube Studio](https://studio.youtube.com/).
 
 [Privacy policy](https://framelab.pouyan.ai/privacy/) · [Terms](https://framelab.pouyan.ai/terms/) · [Support](https://framelab.pouyan.ai/support/)

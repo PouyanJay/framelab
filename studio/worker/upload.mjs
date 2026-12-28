@@ -55,7 +55,7 @@ function bindUpload(){
  }
  $('#connect')?.addEventListener('click',guard(googleLogin));
  $('#disconnect')?.addEventListener('click',()=>{
-  const t=token;token='';expiry=0;channel=null;render();
+  const t=token;token='';expiry=0;channel=null;if(typeof channelDesk!=='undefined')channelDesk.clear();render();
   note('Disconnected in this browser.');
   google.accounts.oauth2.revoke(t,r=>note(r.successful?'Google access revoked.':'Check your Google Account permissions to finish revoking access.'));
  });
@@ -71,7 +71,7 @@ function reviewUpload(){
  const modal=$('#review');
  modal.innerHTML='<h2>Confirm YouTube upload</h2><p></p><pre></pre><p>By submitting, you certify that you have the rights to this material and agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and <a href="https://www.youtube.com/howyoutubeworks/policies/community-guidelines/" target="_blank" rel="noopener">Community Guidelines</a>. Respect copyright and other privacy rights.</p><div class="row"><button id="cancel">Cancel</button><button class="primary" id="approve"></button></div><output role="status"></output>';
  modal.querySelector('p').textContent=file.name+' · '+(file.size/1048576).toFixed(1)+' MB → '+channel.title+' '+(channel.handle||channel.id);
- modal.querySelector('pre').textContent=[s.title,s.description,s.tags,s.category,'Visibility · '+s.visibility+(body.status.publishAt?' · '+new Date(s.releaseAt).toLocaleString()+' ('+body.status.publishAt+')':''),'For kids · '+s.kids,'Altered or synthetic · '+s.disclose,'Notify subscribers · '+s.notify,'Add playlists, thumbnails and caption files in YouTube Studio.'].filter(Boolean).join('\n');
+ modal.querySelector('pre').textContent=[s.title,s.description,s.tags,s.category,'Visibility · '+s.visibility+(body.status.publishAt?' · '+new Date(s.releaseAt).toLocaleString()+' ('+body.status.publishAt+')':''),'For kids · '+s.kids,'Altered or synthetic · '+s.disclose,'Notify subscribers · '+s.notify,'Use Channel for thumbnail edits and YouTube Studio for playlists and captions.'].filter(Boolean).join('\n');
  $('#approve').textContent={public:'Publish publicly',scheduled:'Upload & schedule',private:'Upload privately',unlisted:'Upload unlisted'}[s.visibility];
  $('#cancel').onclick=()=>modal.close();modal.oncancel=null;
  $('#approve').onclick=async()=>{

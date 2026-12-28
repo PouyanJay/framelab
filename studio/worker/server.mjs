@@ -22,8 +22,8 @@ function add(name,title,description,properties={},required=[],write=false,destru
  tools.push({name,title,description,icons,inputSchema:{type:'object',properties,additionalProperties:false,...required.length?{required}:{}},annotations:{readOnlyHint:!write,openWorldHint:false,destructiveHint:destructive,idempotentHint:name!=='create_job'},_meta});
 }
 const topic={type:'string',maxLength:2000};
-const tab={type:'string',enum:['brief','voice','video','agents','jobs']};
-add('show_studio','Open FrameLab','Open the settings panel or a named tab. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
+const tab={type:'string',enum:['brief','voice','video','agents','jobs','channel']};
+add('show_studio','Open FrameLab','Open the settings panel. Use the channel tab for the YouTube editor. Only the creator can apply changes in Studio. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
 add('production_context','Read creative settings','Read production targets and the selected narrator. Use arguments as temporary overrides. Carry out the user’s creative brief with available ChatGPT tools. No rendering, schedule or upload happens in this call.',{topic,...schema});
 add('save_preferences','Save defaults','Replace only the specified reusable settings on explicit request. Per-video metadata stays in the draft.',schema,[],true,true);
 add('reset_preferences','Clear defaults','Clear my saved defaults only when explicitly requested. Does not change queued drafts.',{},[],true,true);
@@ -61,7 +61,7 @@ async function invoke(name,args,db,owner,web){
  const sql=(q,...v)=>db.prepare(q).bind(...v);
  const settings=async()=>{const row=await sql('SELECT preferences FROM studio_defaults WHERE owner = ?',owner).first();return row?choices(JSON.parse(row.preferences)):defaults};
  const {topic='',tab='brief',state,id,updated,...patch}=args;
- if(typeof topic!=='string'||topic.length>2000||!['brief','voice','video','agents','jobs'].includes(tab))throw Error('Invalid brief.');
+ if(typeof topic!=='string'||topic.length>2000||!['brief','voice','video','agents','jobs','channel'].includes(tab))throw Error('Invalid brief.');
  if(name==='reset_preferences'){
   await sql('DELETE FROM studio_defaults WHERE owner = ?',owner).run();return answer({preferences:defaults,saved:true},'Defaults cleared.');
  }
@@ -112,6 +112,7 @@ async function invoke(name,args,db,owner,web){
   if(!key.meta.changes)throw Error('Remove an old record first. The limit is 50 jobs.');
   return answer({job:{id,topic,preferences,updated,state:'draft'}},'Saved draft '+id+' at '+updated+'. No upload is scheduled.');
  }
+ if(name==='show_studio' && tab==='channel')return answer({preferences,topic,tab,studioUrl:studioOrigin+'/#channel'},'Open the Channel tab at '+studioOrigin+'/#channel to connect your own YouTube account, review and approve edits. No video has changed.');
  if(name==='show_studio')return answer({preferences,topic,tab},'FrameLab is ready. You can also describe anything you want to change in chat.');
  const brief=makeBrief(preferences,topic);
  return answer({preferences,topic,brief},brief);
@@ -122,7 +123,8 @@ export async function serve(request,DB,source,logic,assets={}){
  if(web&&(request.headers.get('origin')!==url.origin||request.headers.get('x-frame-request')!=='1'))return new Response(null,{status:403});
  let input;try{input=await request.json()}catch{return Response.json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Invalid JSON'}})}
  const {id,method,params={}}=input??{};
- const result=r=>Response.json({jsonrpc:'2.0',id,result:r},{headers:{'Cache-Control':'no-store'}});
+ const cacheable=['server/discover','tools/list','resources/list','resources/templates/list','resources/read'].includes(method);
+ const result=r=>Response.json({jsonrpc:'2.0',id,result:cacheable?{...r,ttlMs:0,cacheScope:'private'}:r},{headers:{'Cache-Control':'no-store'}});
  const error=(code,message)=>Response.json({jsonrpc:'2.0',id:id??null,error:{code,message}});
  const fail=msg=>result({isError:true,content:[{type:'text',text:msg}]});
  const capabilities={tools:{},resources:{}};

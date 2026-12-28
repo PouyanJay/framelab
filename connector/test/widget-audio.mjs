@@ -71,6 +71,10 @@ try {
   await waitFor(() => level.gain.value > 1)
   await press('Stop Reed')
   await waitFor(() => player === null && !active && level === null)
+  await press('Channel')
+  await frame.getByText('Open Channel in Studio').waitFor({ state: 'visible', timeout: 3500 })
+  await press('Voice')
+  await frame.getByText('Mira', { exact: true }).first().waitFor({ state: 'visible', timeout: 3500 })
   assert.deepEqual(errors, [])
   console.log(
     'PASS three embedded voices, independent pitch, timing, gain boost and stop with blob playback disabled',

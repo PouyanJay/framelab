@@ -124,3 +124,9 @@ await details.callback({access_token:'test-only',expires_in:3600});assert.match(
 assert.doesNotMatch(sampleApi.uploadView(),/Review upload/);isolated.current={state:'ready'};assert.match(sampleApi.uploadView(),/Review upload/);
 assert.match(doc.text,/Open YouTube uploader/);assert.doesNotMatch(doc.text,/initTokenClient/);
 console.log('Passed simulated Google selection, declined access, channel identity, and ready-job checks. No live uploads.');
+const channelPage=html(source,logic,true,{...assets,upload:assets.upload+'\n;'+read('channel.mjs')});
+new Script(channelPage.split('<script>')[1].split('</script>')[0]);
+assert.match(channelPage,/youtube\.force-ssl/);
+assert.doesNotMatch(doc.text,/youtube\.force-ssl/);
+assert.equal((await ok('show_studio',{tab:'channel'})).studioUrl,'https://studio.framelab.pouyan.ai/#channel');
+await import('./channel-check.mjs');
