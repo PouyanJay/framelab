@@ -1,178 +1,203 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FrameLab</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameLab · Video studio</title>
 <style>
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#1c1d1f);--page:light-dark(#eef1f5,#101113);--ink:light-dark(#15171b,#f3f4f7);--muted:light-dark(#616971,#afb6bd);--line:light-dark(#e3e6e9,#36383c);--shade:light-dark(#f4f5f7,#2a2c2f);--accent:light-dark(#206094,#93cdfa);font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);font-size:16px;color:var(--ink);background:transparent}
-*{box-sizing:border-box}
-body{margin:0;line-height:1.4}
-body.web{background:var(--page);min-height:100svh;display:grid;place-items:center;padding:32px 14px}
-main{max-width:570px;width:100%;margin:auto}
-article{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.web article{box-shadow:0 16px 50px #091b3d0d}
-header{position:relative;isolation:isolate;overflow:hidden;background:#090d13;color:#fff;padding:23px 22px}
-h1{font-size:1.54rem;font-weight:630;letter-spacing:-.055em;margin:0 0 3px}
-#brand{color:#c2cee0;font-size:.88rem}
-header svg{position:absolute;height:100%;right:0;top:0;z-index:-1;mask-image:linear-gradient(to right,transparent 0%,black 24%)}
-form{padding:18px 20px}
-button,input,textarea,select{font:inherit;color:inherit;margin:0}
-button,select,summary{cursor:pointer}
-button{border:0;background:none;padding:0}
-button:hover{filter:brightness(.94)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#formats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--shade)}
-#formats button{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);padding:11px 3px;font-size:.91rem;font-weight:550;border-radius:10px;min-height:44px}
-#formats button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #0001;color:var(--ink)}
-button svg, summary svg{width:18px;height:18px;flex-shrink:0}
-textarea{resize:vertical;display:block;background:var(--paper);padding:12px 13px;border:1px solid var(--line);border-radius:13px;min-height:84px;width:100%;line-height:1.45}
-textarea::placeholder{color:var(--muted)}
-.head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:16px 0 7px}
-.head label{font-size:.92rem;font-weight:550}
-#suggest{display:flex;align-items:center;gap:5px;font-size:.875rem;color:var(--accent);font-weight:550;min-height:32px}
-.row,summary,.save,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.row,summary{min-height:47px;font-size:.91rem}
-.row{border-bottom:1px solid var(--line)}
-.row>span{color:var(--muted);flex:none}
-.sel{min-width:0;position:relative}
-.sel:after{content:"";display:block;position:absolute;right:4px;top:45%;width:6px;height:6px;transform:translateY(-50%) rotate(45deg);border:solid var(--muted);border-width:0 1.6px 1.6px 0;pointer-events:none}
-select{padding:8px 20px 8px 0;background:none;text-align-last:right;appearance:none;border:none;font-size:.92rem;height:44px;max-width:100%;text-overflow:ellipsis}
-option{background:var(--paper);color:var(--ink)}
-#settings{margin-top:5px}
-summary{list-style:none;justify-content:start}summary::-webkit-details-marker{display:none}
-#summary{margin-left:auto;text-align:right;font-size:.82rem;color:var(--muted)}
-#save{color:var(--accent);font-size:.88rem;min-height:44px;text-align:left}
-#note,#status,#saved{color:var(--muted);font-size:.83rem}
-#status:not(:empty){margin-top:10px}
-#saved{text-align:right}
-#note{padding:14px 8px;text-align:center}
-#preview{color:var(--muted);font-size:.88rem;text-decoration:underline;text-underline-offset:3px;min-height:44px}
-footer{margin-top:12px}
-#send{min-height:46px;padding:12px 20px;border-radius:27px;background:var(--ink);color:var(--paper);font-weight:550;font-size:.94rem}
-#send:disabled{opacity:.6}
-#brief{margin-top:12px;font-size:.93rem;background:var(--shade);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px;user-select:text}
-[hidden]{display:none!important}
-@media(max-width:410px){form{padding:14px}header{padding:18px 15px}header svg{right:-28px;mask-image:linear-gradient(to right,transparent 8%,black 44%)}#formats button{font-size:.875rem;gap:4px}#formats svg{display:none}#summary{max-width:60%}#send{padding:11px 15px}.web{padding:16px 6px!important}}
-</style>
-</head>
-<body>
-<main>
-<article>
-<header>
-<svg viewBox="0 0 254 104" aria-hidden="true">
-<defs><linearGradient id="steel" x2="0.3" y2="1"><stop stop-color="#0b1927"/><stop offset="1" stop-color="#3076b2"/></linearGradient><radialGradient id="bead" cx=".3" cy=".2" r=".85"><stop stop-color="#fff9dc"/><stop offset=".48" stop-color="#febc50"/><stop offset="1" stop-color="#9b481c"/></radialGradient></defs>
-<path fill="url(#steel)" d="M8 11L126 -34L270 -6L177 27Z"/><path fill="#1c5488" d="M8 11L177 27L270 -6V0L177 32L8 16Z"/>
-<path fill="#523922" d="M8 91L177 107L270 72L105 57Z"/><path fill="none" stroke="#87c4fc" stroke-opacity=".22" d="M9 16V91L177 107V32L9 16M65 22V97M121 27V101M9 53L177 69L260 38M177 107L260 76V0M208 20V95M239 10V84M9 91L105 57L260 72M65 96L161 63M121 101L217 68"/>
-<path d="M13 76L86 39L139 79L199 41L236 60" fill="none" stroke="#ffc561" stroke-width="1.7"/>
-<g id="molecules" fill="#85c5fa"></g><circle cx="199" cy="41" r="7.2" fill="url(#bead)"/>
-</svg>
-<h1>FrameLab</h1><div id="brand">YouTube production</div>
-</header>
-<form>
-<div role="group" aria-label="Video format" id="formats">
-<button type="button" data-format="lecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="13" rx="3"/><path d="M12 17v4m-6 0h12"/></svg>Lecture</button>
-<button type="button" data-format="explainer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Explainer</button>
-<button type="button" data-format="short"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Short</button>
-</div>
-<div class="head"><label for="topic">Creative brief</label><button type="button" id="suggest">Suggest a topic</button></div>
-<textarea rows="2" id="topic" maxlength="2000" placeholder="Leave blank to find a fresh question, or tell me what you have in mind."></textarea>
-<div id="settings"></div>
-<details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h6m4 0h10M2 17h10m4 0h6"/><circle cx="10" cy="7" r="2.4"/><circle cx="14" cy="17" r="2.4"/></svg>Settings<span id="summary"></span></summary>
-<div id="more"></div>
-<div class="save"><button type="button" id="save">Save as defaults</button><span id="saved" role="status"></span></div></details>
-<footer><button id="preview" type="button" aria-expanded="false" aria-controls="brief">Preview prompt</button><button type="submit" id="send">Create in chat</button></footer>
-<div role="status" id="status"></div>
-<div id="brief" hidden></div>
-</form>
-</article>
-<div id="note">For review only. No upload or publishing.</div>
-</main>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1b1c);--fg:light-dark(#201e1c,#faf9f7);--muted:light-dark(#68645f,#b7b6b6);--line:light-dark(#dfdfda,#414142);--well:light-dark(#f6f5f2,#262627);--accent:light-dark(#b84909,#ffac66);--hot:#ff994b;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+*{box-sizing:border-box;min-width:0}body{margin:0}main{max-width:710px;margin:auto;padding:0 0 10px}body.web{background:var(--well);min-height:100vh;padding:2.5vw 0}body.web main{background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden}header{height:clamp(136px,29vw,185px);background:#000 url(data:image/webp;base64,__ART__) right center/contain no-repeat;color:#fff;display:flex;align-items:center;padding:5%;position:relative;isolation:isolate}header:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0de8 4%,#0b0b0d66 41%,transparent 64%);z-index:-1}h1{font-size:clamp(26px,5vw,38px);font-weight:670;letter-spacing:-.065em;margin:0;line-height:1.12}header p{color:#f3dfcd;max-width:14em;margin:7px 0 0;font-size:clamp(.8rem,2.6vw,.95rem)}h2,h3,p,output{margin:0}h2,h3{font-weight:630;letter-spacing:-.03em}h3{font-size:1.02rem}p,small,.link{color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}button,a,summary{touch-action:manipulation;cursor:pointer;color:inherit}button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);padding:9px 12px;border-radius:12px;background:var(--bg);width:100%;min-height:43px;max-width:100%}button,.btn{width:auto;font-size:.885rem;font-weight:560;text-decoration:none}button:hover,select:hover{border-color:var(--muted)}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}textarea{resize:vertical;display:block;min-height:76px}label{display:flex;flex-direction:column;gap:5px;font-size:.87rem;font-weight:550}label input,label select,label textarea{font-size:1rem;font-weight:420}label>span{display:flex;justify-content:space-between;gap:4px}input[type=range]{accent-color:var(--accent);margin:0;padding:0;min-height:26px}input[type=checkbox]{accent-color:var(--accent);min-height:20px;width:20px}
+nav{display:flex;padding:0 3.2%;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:2px}nav button{padding:0 2%;font-size:.91rem;border:0;min-height:50px;background:transparent;color:var(--muted);border-radius:0}nav button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent);color:var(--fg);font-weight:620}
+#screen,footer,.stack{display:grid;gap:15px}#screen{padding:18px 4% 12px}footer{padding:2px 4% 8px;gap:9px}.box,details{display:grid;gap:12px;border:1px solid var(--line);border-radius:15px;padding:14px}details{display:block}summary{font-weight:560;font-size:.91rem}details[open]>summary{margin:0 0 15px}details input+button{margin-top:9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.row>*{overflow-wrap:anywhere}.fill{flex:1}.flat{border:0;background:none;min-height:34px;padding:4px;color:var(--muted);font-weight:480}.flat:hover{text-decoration:underline}.primary{background:var(--hot);color:#211304;border:1px solid transparent;font-weight:660}.primary:hover{background:#ffa862;border:1px solid transparent}.selected{color:var(--accent);background:var(--well);border-color:var(--accent)}.voices{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.voices>div{display:grid;text-align:center;gap:5px}.voices button strong{display:block;font-size:1rem}.voices small{display:block;font-weight:400;font-size:.79rem}.play{font-size:.86rem;min-height:37px;padding:5px}.play[aria-pressed=true]{background:var(--fg);color:var(--bg)}.primary.fill{flex:2}.mini{font-size:.83rem}.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.job button{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job small{display:block}a.link{color:var(--accent)}.warning{color:var(--accent)}#login[hidden],#msg:empty,#prompt[hidden]{display:none}#msg{position:sticky;bottom:8px;display:block;background:var(--fg);color:var(--bg);border-radius:12px;padding:12px;margin:6px 4%;font-size:.92rem;overflow-wrap:anywhere;z-index:3}#prompt{margin:6px 4%;width:92%}dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:16px;max-width:min(520px,94%);padding:20px}dialog::backdrop{background:#0009}dialog>*{margin:0 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:12px;background:var(--well);border-radius:12px}.meta{font-size:.83rem;color:var(--muted)}.wide{grid-column:1/-1}#lead{font-size:1rem}.spacer{display:block;height:3px}
+@media(max-width:520px){body.web{padding:0}body.web main{border:none;border-radius:0}header{height:clamp(102px,33vw,165px)}header p{max-width:12ch}nav button{padding:0 4px;font-size:.86rem}.row{gap:6px}.box{padding:11px}.voices button{padding:7px 4px}button,select{padding:8px}.grid{gap:10px}.grid label:has(select){grid-column:auto}#screen{gap:13px}.row .flat{font-size:.82rem}.grid select{font-size:.94rem}}
+@media(max-width:340px){.grid{grid-template-columns:1fr}nav button{font-size:.8rem;padding:0 2px}}
+</style></head>
+<body><main><header><div><h1>FrameLab</h1><p>From an idea to a video.</p></div></header>
+<nav aria-label="Studio"></nav><section id="screen"></section>
+<footer><div class="row"><button class="fill" id="discuss">Explain in chat</button><button class="primary fill" id="send"></button></div><div class="row"><button class="flat" id="preview">Preview brief</button><button class="flat" id="save">Save defaults</button><button class="flat" id="clear">Clear defaults</button></div><p id="mode" class="mini"></p></footer>
+<div class="row" style="margin:0 4%" id="login" hidden><a class="link" target="_top" href="/signin-with-chatgpt?return_to=%2F">Sign in with ChatGPT to save your work ↗</a></div><textarea id="prompt" rows="8" aria-label="Editable prompt" hidden></textarea><output role="status" id="msg"></output></main>
+<dialog id="review"></dialog><dialog id="confirm"><p></p><div class="row"><button id="no">Cancel</button><button id="yes">Confirm</button></div></dialog>
 <script>
+'use strict';
 /*LOGIC*/
-const $=s=>document.querySelector(s), web=/*WEB*/false;
-const embed=!web&&window.parent!==window;
-const buttons=Array.from(document.querySelectorAll('[data-format]'));
-const topic=$('#topic'),send=$('#send'),brief=$('#brief'),statusLine=$('#status');
-const selectors={};
-const seeds=['Can an ice cube warm a room?','What makes a sunny sky look blue?'];
-const wideSeeds=['Build a jet engine from one moving parcel of air. Where does the thrust come from?','Why do identical pendulums on the same shelf start moving together?','What can a computer simulation tell us when its individual predictions are wrong?'];
-let prefs={...defaults},count=0,touched=false,ready=false,pendingId=0,bridge={},mapping=new Map();
-for(let i=0;i<24;i++){
- const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
- c.setAttribute('cx',String(27+(i*79)%227));c.setAttribute('cy',String(32+(i*37)%51));c.setAttribute('r',String(1+i%3*.56));c.setAttribute('opacity',String(.4+(i%4)*.16));$('#molecules').append(c)
+const web=/*WEB*/false,clientID=/*CLIENT*/"",host=/*HOST*/"",sounds=/*AUDIO*/{};
+const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const area=$('#screen'),tabs={brief:'Brief',voice:'Voice',video:'Video',agents:'Agents',jobs:'Jobs'},tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+let tab='brief',topic='',p={...defaults,zone:tz},roles=[],jobs=[],current=null,dirty=false,interacted=false,bridge,ready=false,seq=0,read=false,msgTimer,dialogMode=false;
+const pending=new Map(),note=t=>{clearTimeout(msgTimer);$('#msg').textContent=t;msgTimer=setTimeout(()=>$('#msg').textContent='',12500)};
+function guard(fn){return async e=>{const b=e?.currentTarget;if(b)b.disabled=true;try{await fn(e)}catch(err){note(err.message||'Could not complete this action.')}finally{if(b)b.disabled=false}}}
+function ask(msg){const d=$('#confirm');d.querySelector('p').textContent=msg;return new Promise(r=>{const done=x=>{d.close();r(x)};$('#no').onclick=()=>done(false);$('#yes').onclick=()=>done(true);d.oncancel=()=>done(false);d.showModal()})}
+function post(method,params,id){parent.postMessage({jsonrpc:'2.0',method,params,...id?{id}:{}},'*')}
+function rpc(method,params){return new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});post(method,params,id);setTimeout(()=>{if(pending.delete(id))reject(Error('No confirmation received. Refresh to check before retrying.'))},16000)})}
+async function call(name,args={}){
+ const params={name,arguments:args};let result;
+ if(web){
+ const req=await fetch('/actions',{method:'POST',headers:{'content-type':'application/json','X-Frame-Request':'1'},body:JSON.stringify({method:'tools/call',jsonrpc:'2.0',id:++seq,params})});
+ if(!req.ok)throw Error('Sign in to the FrameLab workspace first.');result=(await req.json()).result;
+ }else result=ready?await rpc('tools/call',params):await window.openai?.callTool?.(name,args);
+ if(!result?.structuredContent||result.isError)throw Error(result?.content?.[0]?.text||'Could not confirm. Refresh before retrying.');
+ return result.structuredContent
 }
-if(web){document.body.className="web";send.textContent="Copy prompt";$('#note').textContent="Paste the brief into ChatGPT with @FrameLab selected. Nothing is uploaded.";$('#save').textContent="Save on this device";try{prefs=choices(JSON.parse(localStorage.getItem('fl1')||'{}'))}catch{}}
-const labelNames={scope:'Create',style:'Direction',length:'Length',voice:'Narrator'};
-for(const k of Object.keys(labelNames)){
- const row=document.createElement('label'), title=document.createElement('span'), wrap=document.createElement('div'), select=document.createElement('select');
- row.className='row';title.textContent=labelNames[k];wrap.className='sel';
- for(const [value,name] of Object.entries(options[k]))select.add(new Option(name,value));
- selectors[k]=select;wrap.append(select);row.append(title,wrap);$(k==='scope'?'#settings':'#more').append(row);
- select.onchange=()=>{prefs[k]=select.value;refresh(true)};
+function setup(data){if(!data?.preferences||interacted)return;p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;topic=data.topic||'';tab=web&&location.hash==='#jobs'?'jobs':data.tab||'brief';hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
+function hydrate(){roles=p.roles?JSON.parse(p.roles):roleSamples.map(([name,task])=>({name,task,active:false}))}
+function ctx(c){if(!c)return;if(['light','dark'].includes(c.theme))document.documentElement.style.colorScheme=c.theme;
+ if(c.safeAreaInsets)for(const s of ['top','right','bottom','left'])document.body.style.setProperty('padding-'+s,(Number(c.safeAreaInsets[s])||0)+'px')}
+function onHost(e){
+ if(web||e.source!==parent||e.data?.jsonrpc!=='2.0')return;const d=e.data;
+ if(pending.has(d.id)){const cb=pending.get(d.id);pending.delete(d.id);return d.error?cb.reject(Error(d.error.message)):cb.resolve(d.result)}
+ if(d.method==='ui/notifications/tool-result')setup(d.params?.structuredContent);
+ if(d.method==='ui/notifications/host-context-changed')ctx(d.params);
+ if(d.method==='ui/resource-teardown'){stop();parent.postMessage({jsonrpc:'2.0',id:d.id,result:{}},'*')}
 }
-function notify(method,params){if(embed)parent.postMessage({jsonrpc:'2.0',method,params},'*')}
-function rpc(method,params){return new Promise((resolve,reject)=>{
- const id=++pendingId;mapping.set(id,{resolve,reject});
- parent.postMessage({jsonrpc:'2.0',method,params,id},'*');
- setTimeout(()=>{if(mapping.delete(id))reject(Error('No host response'))},method==='tools/call'?60000:8000);
-})}
-function refresh(change){
- if(change){touched=true;$('#saved').textContent='';statusLine.textContent=''}
- prefs=choices(prefs);
- for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.format===prefs.format));
- for(const [name,sel]of Object.entries(selectors))sel.value=prefs[name];
- for(const o of selectors.length.options)o.disabled=prefs.format==='short'&&!['short','auto'].includes(o.value);
- selectors.voice.closest('label').hidden=['concept','package'].includes(prefs.scope);
- $('#summary').textContent=(prefs.style==='series'?'Series':'Adaptive')+' · '+options.length[prefs.length];
- brief.textContent=makeBrief(prefs,topic.value);
- if(ready&&bridge.updateModelContext&&change)rpc('ui/update-model-context',{structuredContent:{format:prefs.format,settings:prefs,topic:topic.value}}).catch(()=>{});
-}
-function context(ctx){
- if(!ctx)return;
- if(['light','dark'].includes(ctx.theme))document.documentElement.style.colorScheme=ctx.theme;
- for(const [key,value] of Object.entries(ctx.styles?.variables||{}))if(key.startsWith('--'))document.documentElement.style.setProperty(key,value);
- if(ctx.safeAreaInsets)for(const s of ['top','right','bottom','left'])document.body.style.setProperty('padding-'+s,(Number(ctx.safeAreaInsets[s])||0)+'px')
-}
-function apply(data){if(data&&!touched){if(data.preferences)prefs=choices(data.preferences);if(data.topic)topic.value=data.topic;refresh(false)}}
-window.addEventListener('message',e=>{
- if(!embed||e.source!==parent||e.data?.jsonrpc!=='2.0')return;
- const d=e.data;if(mapping.has(d.id)){const p=mapping.get(d.id);mapping.delete(d.id);if(d.error)p.reject(Error(d.error.message));else p.resolve(d.result);return}
- if(d.method==='ui/notifications/tool-result')apply(d.params?.structuredContent);
- if(d.method==='ui/notifications/host-context-changed')context(d.params);
- if(d.method==='ui/resource-teardown')parent.postMessage({jsonrpc:'2.0',id:d.id,result:{}},'*')
-});
-buttons.forEach(b=>b.onclick=()=>{prefs.format=b.dataset.format;refresh(true)});
-topic.oninput=()=>{touched=true;brief.textContent=makeBrief(prefs,topic.value);statusLine.textContent=''};
-topic.onchange=()=>refresh(true);
-$('#suggest').onclick=()=>{let pool=prefs.style==='series'?seeds:wideSeeds;topic.value=pool[count++%pool.length];refresh(true)};
-function reveal(on){brief.hidden=!on;$('#preview').textContent=on?'Hide prompt':'Preview prompt';$('#preview').setAttribute('aria-expanded',String(on))}
-$('#preview').onclick=()=>reveal(brief.hidden);
-$('#save').onclick=async()=>{
- let ack=$('#saved');ack.textContent='Saving…';
+function targets(){if(p.mode!=='Creative lead'||p.roles)p.roles=JSON.stringify(roles);return choices(p)}
+function promptText(){return (dialogMode?'Help me refine this idea in conversation. Ask one useful question at a time and wait to produce anything until I say go. Treat the following as draft notes.\n\n':'')+makeBrief(targets(),topic)}
+function preview(v){$('#prompt').hidden=false;$('#prompt').value=v;$('#preview').textContent='Hide brief'}
+async function send(v){
  try{
-  if(web)localStorage.setItem('fl1',JSON.stringify(prefs));
-  else {const result=ready?await rpc('tools/call',{name:'save_preferences',arguments:prefs}):await window.openai.callTool('save_preferences',prefs);
-  if(!result||result.isError||!result.structuredContent?.saved)throw Error('Unconfirmed')}
-  ack.textContent=web?'Saved here':'Defaults saved';
- }catch{ack.textContent='Could not confirm save.'}
-};
-$('form').onsubmit=async e=>{
- e.preventDefault();if(send.disabled)return;send.disabled=true;const message=makeBrief(prefs,topic.value);
- try{
-  if(web){await navigator.clipboard.writeText(message);statusLine.textContent='Copied. Paste into your FrameLab chat.'}
-  else if(ready&&bridge.message?.text){const result=await rpc('ui/message',{role:'user',content:[{type:'text',text:message}]});if(result?.isError)throw Error('Declined');statusLine.textContent='Brief sent to ChatGPT.'}
-  else if(window.openai?.sendFollowUpMessage){await window.openai.sendFollowUpMessage({prompt:message});statusLine.textContent='Brief sent to ChatGPT.'}
-  else throw Error('Use text');
- }catch{reveal(true);statusLine.textContent=web?'Select and copy the prompt below.':'Check the chat. If the brief did not appear, send the text below.'}
- finally{send.disabled=false}
-};
-refresh(false);
-if(embed){
- new ResizeObserver(()=>notify('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
- rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'1.0.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
- .then(r=>{bridge=r.hostCapabilities||{};context(r.hostContext);ready=true;notify('ui/notifications/initialized',{})}).catch(()=>apply(window.openai?.toolOutput));
+ if(web){await navigator.clipboard.writeText(v);note('Copied. Paste into your FrameLab chat.');return}
+ if(ready&&bridge?.message?.text){let r=await rpc('ui/message',{role:'user',content:[{type:'text',text:v}]});if(r?.isError)throw Error()}
+ else if(window.openai?.sendFollowUpMessage)await window.openai.sendFollowUpMessage({prompt:v});else throw Error();
+ note('Sent to ChatGPT.')
+ }catch{preview(v);$('#prompt').select();note(web?'Copy this text into ChatGPT.':'If nothing arrived in chat, copy and send this text.')}
 }
-</script>
-</body>
-</html>
+const grid=(...rows)=>'<div class="grid">'+rows.join('')+'</div>',more=(title,...rows)=>'<details><summary>'+title+'</summary><div class="stack">'+rows.join('')+'</div></details>';
+const units={rate:'×',pitch:' st',gain:' dB',pause:' s',emotion:'%',loudness:' LUFS',audioRate:' kbps',bitrate:' Mbps'},num=k=>k==='bitrate'&&!p[k]?'Auto':p[k]+(units[k]||'');
+function fld(k,title,hint='',kind='text'){
+ const a=' data-key="'+k+'"',v=k==='topic'?topic:p[k],label='<label><span>'+title,attr=' maxlength="'+(texts[k]||2000)+'" placeholder="'+esc(hint)+'"';
+ if(presets[k])return label+'</span><select'+a+'>'+presets[k].map(o=>'<option value="'+esc(o)+'" '+(o===v?'selected':'')+'>'+esc(term(k,o))+'</option>').join('')+'</select></label>';
+ if(ranges[k]){const [lo,hi,step]=ranges[k];return label+'<output id="n-'+k+'">'+num(k)+'</output></span><input type="range" aria-label="'+esc(title)+'"'+a+' min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+v+'"></label>'}
+ return label+'</span>'+(kind==='area'?'<textarea'+a+attr+' rows="'+(k==='description'?5:3)+'">'+esc(v)+'</textarea>':'<input'+a+attr+' value="'+esc(v)+'">')+'</label>'
+}
+function briefView(){
+ return fld('topic','What do you want to make?','A 45-second film following one raindrop into a city…','area')+
+ '<div class="row"><button id="surprise">Find a topic for me</button><span class="meta">'+esc(p.resolution)+' · '+esc(p.fps)+' fps · '+esc(term('voice',p.voice))+'</span></div>'+
+ grid(fld('format','Format'),fld('scope','Deliverable'),fld('length','Length'),fld('style','Visual style'))+
+ (p.format==='custom'?fld('customFormat','Describe your format'):'')+(p.length==='custom'?fld('duration','Running time','12 minutes, in two acts'):'')+
+ fld('direction','In your own words','Anything goes. Share a reference, break a preset or explain an idea.','area')+
+ more('Audience, language & extras',grid(fld('audience','Audience','Curious beginners'),fld('language','Language')),fld('deliver','Other deliverables','A cover and a companion exercise'),fld('styleNote','Visual direction','An architectural cutaway in pencil','area'))
+}
+function voiceView(){
+ const tags=['Understated','Clear','Energetic'];
+ return '<div class="voices">'+Object.keys(namedVoices).map((k,i)=>'<div><button class="'+(p.voice===k?'selected':'')+'" data-voice="'+k+'" aria-pressed="'+(p.voice===k)+'"><strong>'+labels[k]+'</strong><small>'+tags[i]+'</small></button><button class="play" data-play="'+k+'" aria-label="Play '+labels[k]+'" aria-pressed="false">▶ Play</button></div>').join('')+'</div>'+
+ fld('voice','Narrator')+(p.voice==='custom'?fld('customVoice','Voice description or authorized reference'):'')+
+ '<p>Play compares AI samples. Select a name to use it. Speed, pitch and gain affect the preview.</p>'+
+ grid(fld('rate','Speed'),fld('pitch','Pitch'),fld('gain','Voice gain'),fld('pause','Pause'),fld('emotion','Expression'),fld('loudness','Mix target'))+
+ fld('voiceNote','Direct the performance','Start quietly and build to the reveal.','area')+
+ more('Language, pronunciation & mix',grid(fld('accent','Accent'),fld('tone','Tone')),fld('pronounce','Pronunciations','Spell unfamiliar terms phonetically.','area'),grid(fld('sampleRate','Sample rate'),fld('mix','Channels')),fld('audioRate','Audio bitrate'),fld('music','Sound direction','Ambient sounds only'))+
+ '<p>Delivery, pauses, pronunciation and mix settings apply to the production request. Ask in chat to hear a fresh take.</p>'
+}
+function videoView(){return grid(fld('framing','Aspect ratio'),fld('resolution','Resolution'),fld('fps','Frame rate'),fld('quality','Quality'),fld('codec','Codec'),fld('colors','Color space'))+
+ fld('bitrate','Video bitrate')+fld('captions','Captions')+grid(fld('palette','Palette','Ink and amber'),fld('typography','Type','Editorial serif'))+
+ fld('renderNote','Custom picture & export settings','Specify lenses, transitions, motion, container, custom dimensions or caption styling.','area')+
+ '<p>These are production targets. ChatGPT checks the actual export and flags any limits.</p>'}
+function agentsView(){
+ return fld('mode','Creative team')+'<p>One creative lead makes decisions by default. Roles give ChatGPT specific responsibilities. Separate agents depend on the tools available in your chat.</p>'+
+ (p.mode==='Creative lead'?'':roles.map((r,i)=>'<div class="box"><div class="row"><input data-role="active" data-i="'+i+'" type="checkbox" aria-label="Enable role '+(i+1)+'" '+(r.active?'checked':'')+'><input data-role="name" aria-label="Role name" maxlength="60" class="fill" data-i="'+i+'" value="'+esc(r.name)+'"><button class="flat" data-remove="'+i+'">Remove</button></div><textarea aria-label="Assignment" data-i="'+i+'" data-role="task" maxlength="350">'+esc(r.task)+'</textarea><button data-run="'+i+'">'+(web?'Copy assignment':'Run in chat')+'</button></div>').join('')+'<button id="add">+ Add role</button>')+
+ fld('teamNote','How should they work?','Suggest alternatives, challenge weak ideas, or work as a single creative team.','area')+
+ grid(fld('passes','Review passes'),fld('retries','Production retries'))+
+ fld('cadence','Production schedule')+(p.cadence!=='Manual'?grid(fld('when','Date or timing','Friday at 9 AM'),fld('zone','Time zone'))+'<button id="schedule">'+(web?'Copy schedule request':'Request schedule in ChatGPT')+'</button><p>Runs only after ChatGPT confirms a task. Publishing requires a separate review.</p>':'')
+}
+function jobsView(){
+ const locked=current&&!['paused','draft','ready'].includes(current.state);
+ const cards=jobs.map((j,i)=>'<div class="job"><button class="'+(j.id===current?.id?'selected':'')+'" data-job="'+i+'">'+esc(j.preferences.title||j.topic)+'<small>'+esc(j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button><button class="flat" data-del="'+i+'">Remove</button></div>').join('');
+ let local=p.releaseAt?new Date(p.releaseAt):null;local=local&&!isNaN(local)?new Date(local.getTime()-local.getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+ return '<div class="row"><h3>Release queue</h3><button id="refresh" class="flat">Refresh</button><button id="new">New draft</button></div>'+
+ (cards?'<div class="stack">'+cards+'</div>':'<p>'+ (read?'Your queue is empty. Each job saves its own brief and release settings.':'Refresh to load your saved jobs.')+'</p>')+
+ (locked?'<p>'+esc(current.state==='transferred'?'Video transferred. Manage it in YouTube Studio.':'Check this upload in YouTube Studio before trying again.')+'</p>':
+ '<div class="box"><h3>'+(current?'Edit job · '+esc(current.state):'New release')+'</h3>'+fld('title','YouTube title','Add a title or save a topic as a draft')+fld('description','Description','Chapters, links and credits','area')+grid(fld('channel','Channel','Name, handle or ID'),fld('visibility','Visibility'))+
+ (p.visibility==='scheduled'?'<label>Public release · '+esc(tz)+'<input type="datetime-local" id="release" value="'+local+'"></label>':'')+
+ grid(fld('category','Category'),fld('notify','Notify subscribers'),fld('kids','Made for kids?'),fld('disclose','Altered or synthetic?'))+fld('tags','Tags','Separate tags with commas')+
+ more('Manual finishing steps',fld('playlist','Playlist for YouTube Studio'),fld('releaseNote','Release checklist','Add a thumbnail, subtitles or an end screen.','area'))+
+ '<div class="row"><button id="jobSave" class="primary fill">'+(current?'Save edits':'Save draft')+'</button>'+(current?'<button data-state="'+(current.state==='ready'?'draft':'ready')+'">'+(current.state==='ready'?'Reopen':'Mark ready')+'</button><button data-state="'+(current.state==='paused'?'draft':'paused')+'">'+(current.state==='paused'?'Resume':'Pause')+'</button>':'')+'</div><p>Saving a draft or marking it ready never publishes it. Scheduling takes effect after YouTube accepts an approved upload.</p></div>')+
+ (web?uploadView():'<button class="fill" id="openupload">Open YouTube uploader ↗</button><p>Open the web workspace to select a file and review the destination. Files stay on your device until upload.</p>')
+}
+async function refreshJobs(){
+ const r=await call('list_jobs');jobs=r.jobs;read=true;
+ if(current&&!dirty){const fresh=jobs.find(x=>x.id===current.id);if(fresh)loadJob(fresh);else current=null}
+ if(tab==='jobs')render()
+}
+function loadJob(j){current=j;p=choices(j.preferences);topic=j.topic;hydrate();dirty=false;$('#prompt').hidden=true}
+async function saveJob(state){
+ if(state==='ready'&&(!p.title.trim()||p.kids.startsWith('Choose')||p.disclose.startsWith('Choose')||p.visibility==='scheduled'&&!(Date.parse(p.releaseAt)>Date.now())))throw Error('Set a title, audience, synthetic disclosure and any scheduled time before marking ready.');
+ const result=await call(current?'update_job':'create_job',{...targets(),topic,...current?{id:current.id,updated:current.updated,state:state||current.state}:{}});
+ loadJob(result.job);note('Job saved · '+current.state);await refreshJobs()
+}
+function bindJobs(){
+ $('#refresh').onclick=guard(refreshJobs);$('#new').onclick=guard(async()=>{
+ if(dirty&&!await ask('Leave unsaved changes and start another job?'))return;
+ current=null;for(const k of [...jobFields,'kids','disclose','notify','visibility'])p[k]=defaults[k];dirty=false;render()
+ });
+ for(const b of $$('[data-job]'))b.onclick=guard(async()=>{if(dirty&&!await ask('Replace the current brief with this saved job?'))return;loadJob(jobs[b.dataset.job]);render()});
+ for(const b of $$('[data-del]'))b.onclick=guard(async()=>{const j=jobs[b.dataset.del];if(!await ask('Remove “'+(j.preferences.title||j.topic)+'” from FrameLab? YouTube is unaffected.'))return;
+ await call('remove_job',{id:j.id,updated:j.updated});if(j.id===current?.id)current=null;await refreshJobs();note('Record removed. YouTube is unchanged.')});
+ if($('#release'))$('#release').oninput=e=>{const d=new Date(e.target.value);p.releaseAt=isNaN(d)?'':d.toISOString();edited()};
+ if($('#jobSave'))$('#jobSave').onclick=guard(()=>saveJob());
+ for(const b of $$('[data-state]'))b.onclick=guard(()=>saveJob(b.dataset.state));
+ if(web)bindUpload();else $('#openupload').onclick=guard(async()=>{const url=host+'/#jobs';if(ready&&bridge?.openLinks)await rpc('ui/open-link',{url});else if(window.openai?.openExternal)window.openai.openExternal({href:url});else if(!window.open(url,'_blank','noopener'))preview(url)})
+}
+// Preview speed and pitch independently using a pitch-preserving media player and a resampled WAV.
+let ac,player,level,sourceAudio,active='',playSeq=0,blobURL;
+const clips={};
+function playUI(){for(const b of $$('[data-play]')){const hit=active===b.dataset.play;b.setAttribute('aria-pressed',String(hit));b.setAttribute('aria-label',(hit?'Stop ':'Play ')+labels[b.dataset.play]);b.textContent=hit?'■ Stop':'▶ Play'}}
+function stop(){playSeq++;if(player){player.onended=null;player.pause();player.removeAttribute('src');sourceAudio?.disconnect();level?.disconnect()}if(blobURL)URL.revokeObjectURL(blobURL);
+ active='';player=null;blobURL=null;playUI()}
+function wave(buffer,factor){
+ const a=buffer.getChannelData(0),n=a.length,rate=Math.round(buffer.sampleRate*factor),raw=new ArrayBuffer(44+n*2),dv=new DataView(raw),str=(s,k)=>[...s].forEach((c,i)=>dv.setUint8(k+i,c.charCodeAt(0))),i32=(i,v)=>dv.setUint32(i,v,true),i16=(i,v)=>dv.setInt16(i,v,true);
+ str('RIFF',0);i32(4,36+n*2);str('WAVEfmt ',8);i32(16,16);i16(20,1);i16(22,1);i32(24,rate);i32(28,rate*2);i16(32,2);i16(34,16);str('data',36);i32(40,n*2);for(let i=0;i<n;i++)i16(44+2*i,Math.max(-1,Math.min(1,a[i]))*32767);
+ return URL.createObjectURL(new Blob([raw],{type:'audio/wav'}))
+}
+async function listen(k,restart=false){
+ let pos=restart&&player?player.currentTime*Number(player.dataset.factor):0;const same=k===active;stop();if(same&&!restart)return;
+ active=k;playUI();let serial=playSeq;
+ try{
+ ac??=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
+ clips[k]??=await ac.decodeAudioData(Uint8Array.from(atob(sounds[k]),c=>c.charCodeAt(0)).buffer);if(playSeq!==serial)return;
+ const factor=2**(p.pitch/12);blobURL=wave(clips[k],factor);player=new Audio(blobURL);player.dataset.factor=factor;player.preservesPitch=true;player.webkitPreservesPitch=true;
+ sourceAudio=ac.createMediaElementSource(player);level=ac.createGain();sourceAudio.connect(level).connect(ac.destination);level.gain.value=10**(p.gain/20);
+ player.onended=stop;player.playbackRate=p.rate/factor;if(pos)player.currentTime=pos/factor;await player.play();
+ }catch{
+ if(serial!==playSeq)return;stop();active=k;playUI();player=new Audio('data:audio/mpeg;base64,'+sounds[k]);player.dataset.factor=1;player.onended=stop;player.playbackRate=p.rate;player.volume=Math.min(1,10**(p.gain/20));try{await player.play();note('Basic playback. Pitch and gain boost unavailable here.')}catch{stop();note('Playback unavailable here. Try the web workspace.')}}
+}
+function edited(){interacted=true;dirty=true;$('#prompt').hidden=true;$('#preview').textContent='Preview brief'}
+function render(){
+ $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<button aria-pressed="'+(tab===k)+'" data-tab="'+k+'">'+v+'</button>').join('');
+ area.innerHTML=({brief:briefView,voice:voiceView,video:videoView,agents:agentsView,jobs:jobsView})[tab]();
+ $('#send').textContent=web?'Copy brief':'Create in chat';$('#discuss').textContent=web?'Copy chat request':'Explain in chat';
+ $('#mode').textContent=web?'Paste a copied brief into ChatGPT. The in-chat panel sends it directly.':'You can also describe any change directly in this chat.';
+ for(let b of $$('[data-tab]'))b.onclick=guard(async()=>{interacted=true;stop();tab=b.dataset.tab;render();if(tab==='jobs'&&!read)await refreshJobs()});
+ for(const el of $$('[data-key]')){
+ const k=el.dataset.key;el.oninput=()=>{
+ if(k==='topic')topic=el.value;else p[k]=ranges[k]?Number(el.value):el.value;
+ if(ranges[k])$('#n-'+k).textContent=num(k);
+ if(player&&k==='rate')player.playbackRate=p.rate/Number(player.dataset.factor);
+ if(player&&k==='gain'&&level)level.gain.value=10**(p.gain/20);
+ edited();
+ };
+ el.onchange=()=>{
+ if(k==='pitch'&&active)listen(active,true);
+ 
+ if(['format','length','mode','cadence','visibility','voice'].includes(k))render()
+ }}
+ if($('#surprise'))$('#surprise').onclick=guard(()=>send('Discover a surprising topic with a strong visual payoff for this audience. Give me one standout pitch before production.\n'+makeBrief({...targets(),scope:'concept'},topic)));
+ for(const b of $$('[data-voice]'))b.onclick=()=>{p.voice=b.dataset.voice;edited();render()};
+ for(const b of $$('[data-play]'))b.onclick=()=>listen(b.dataset.play);playUI();
+ for(const el of $$('[data-role]'))el.oninput=()=>{roles[Number(el.dataset.i)][el.dataset.role]=el.type==='checkbox'?el.checked:el.value;edited()};
+ for(const b of $$('[data-remove]'))b.onclick=()=>{roles.splice(Number(b.dataset.remove),1);edited();render()};
+ for(const b of $$('[data-run]'))b.onclick=guard(()=>{let r=roles[Number(b.dataset.run)];return send('Work only on this assignment as '+r.name+' — '+r.task+'\nUse the following production brief for context only.\n'+makeBrief({...targets(),mode:'Creative lead'},topic))});
+ if($('#add'))$('#add').onclick=()=>{if(roles.length===12)return note('Up to 12 roles per project.');roles.push({name:'New role',task:'',active:true});edited();render()};
+ if($('#schedule'))$('#schedule').onclick=guard(()=>{if(!p.when.trim()||!p.zone.trim())throw Error('Add a time and time zone.');return send('Set up a ChatGPT task for this production. '+p.cadence+' · '+p.when+' · '+p.zone+'. Confirm scheduling only after it succeeds. No uploads.\n'+makeBrief(targets(),topic))});
+ if(tab==='jobs')bindJobs()
+}
+$('#preview').onclick=guard(()=>{if($('#prompt').hidden){dialogMode=false;preview(promptText())}else{$('#prompt').hidden=true;$('#preview').textContent='Preview brief'}});
+$('#send').onclick=guard(()=>{dialogMode=false;return send($('#prompt').hidden?promptText():$('#prompt').value)});
+$('#discuss').onclick=guard(()=>{dialogMode=true;return send(promptText())});
+$('#save').onclick=guard(async()=>{const save={...targets()};for(const k of jobFields)delete save[k];await call('save_preferences',save);note('Defaults saved. Topics and per-video details stay in jobs.')});
+$('#clear').onclick=guard(async()=>{if(!await ask('Clear your saved defaults and reset this brief? Jobs are unchanged.'))return;await call('reset_preferences');p={...defaults,zone:tz};current=null;hydrate();edited();stop();render();note('Defaults cleared.')});
+/*UPLOAD*/
+hydrate();render();
+if(web){
+ document.body.classList.add('web');call('show_studio').then(setup).catch(()=>{$('#login').hidden=false;if(location.hash==='#jobs'){tab='jobs';render()}note('Sign in to use saved defaults and jobs. You can still prepare a brief.')})
+}else{
+ window.addEventListener('message',onHost);
+ new ResizeObserver(()=>post('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
+ rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.0.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
+ .then(r=>{bridge=r.hostCapabilities||{};ctx(r.hostContext);ready=true;post('ui/notifications/initialized',{})}).catch(()=>setup(window.openai?.toolOutput))
+}
+</script></body></html>

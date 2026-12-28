@@ -1,24 +1,103 @@
-import {choices,defaults,schema,reference,keys,options,makeBrief} from './creative.mjs';
-const uri="ui://framelab/episode.html";
-const resource={uri,name:'FrameLab',description:'Compose a video brief and send it to ChatGPT.',mimeType:'text/html;profile=mcp-app'};
-const spec={type:'object',properties:{...schema,topic:{type:'string',maxLength:2000,description:'Optional episode idea or creative direction.'}},additionalProperties:false};
-const tools=[
- {name:'show_studio',title:'Open FrameLab',description:'Open the interactive video brief inside ChatGPT. Use when the user opens FrameLab with no specific request or asks for settings. For a direct creative request use production_context and start work immediately.',inputSchema:spec,annotations:{readOnlyHint:true,openWorldHint:false,destructiveHint:false},_meta:{ui:{resourceUri:uri},'openai/outputTemplate':uri,'openai/widgetAccessible':true}},
- {name:'production_context',title:'Read FrameLab direction',description:'Get the creator’s format preferences, teaching style, trusted filenames and continuity notes for a video, Short, lecture or YouTube packaging. Use as flexible guidance for your own creative work in ChatGPT. Does not generate video or publish it.',inputSchema:spec,annotations:{readOnlyHint:true,openWorldHint:false,destructiveHint:false}},
- {name:'save_preferences',title:'Save FrameLab defaults',description:'Change format, style, length, scope or narrator defaults for the current user on explicit request. Never saves a topic or conversation.',inputSchema:{type:'object',properties:schema,additionalProperties:false,minProperties:1},annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:true,openWorldHint:false},_meta:{ui:{visibility:['app','model']},'openai/widgetAccessible':true}}];
-export function html(source,logic,web){
- return source.replace('/*LOGIC*/',()=>logic.replace(/^export /gm,'')).replace('/*WEB*/false',web?'true':'false')
+import {choices,defaults,schema,makeBrief,compact} from './creative.mjs';
+const uri='ui://framelab/workbench-v2.html';
+const resource={uri,name:'FrameLab',description:'Video settings, narrator previews, creative team and YouTube release drafts.',mimeType:'text/html;profile=mcp-app'};
+const jobKey={type:'string',minLength:1,maxLength:80};
+const tools=[];
+function add(name,title,description,properties={},required=[],write=false,destructive=false,window=false){
+ const _meta=window?{ui:{resourceUri:uri},'openai/outputTemplate':uri}:{ui:{visibility:['app','model']},'openai/widgetAccessible':true};
+ tools.push({name,title,description,inputSchema:{type:'object',properties,additionalProperties:false,...required.length?{required}:{}},annotations:{readOnlyHint:!write,openWorldHint:false,destructiveHint:destructive,idempotentHint:name!=='create_job'},_meta});
 }
-const answer=(data,summary)=>({content:[{type:'text',text:summary}],structuredContent:data});
-export async function serve(request,DB,source,logic){
+const topic={type:'string',maxLength:2000};
+const tab={type:'string',enum:['brief','voice','video','agents','jobs']};
+add('show_studio','Open FrameLab','Open the settings panel or a named tab. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
+add('production_context','Read creative settings','Read production targets and the selected narrator. Use arguments as temporary overrides. Carry out the user’s creative brief with available ChatGPT tools. No rendering, schedule or upload happens in this call.',{topic,...schema});
+add('save_preferences','Save defaults','Save only the specified reusable settings, on explicit request. Per-video metadata stays in the draft.',schema,[],true);
+add('reset_preferences','Clear defaults','Clear my saved defaults only when explicitly requested. Does not change queued drafts.',{},[],true,true);
+add('create_job','Queue a draft','Save a production or YouTube release job for later review when asked. No publication or background process starts. Supply topic or title.',{topic,...schema},[],true);
+add('list_jobs','List drafts','List this user’s saved release and production jobs. Returns only metadata and creative briefs, never videos or credentials.');
+add('update_job','Edit release draft','Update an open job by ID. State is draft, ready or paused. No external action. Supply current revision stamp.',{id:jobKey,updated:jobKey,state:{type:'string',enum:['draft','ready','paused']},topic,...schema},['id','updated'],true);
+add('remove_job','Remove release draft','Delete the selected FrameLab record on explicit request. Does not delete or unschedule anything on YouTube.',{id:jobKey,updated:jobKey},['id','updated'],true,true);
+export function html(source,logic,web,assets={}){
+ const substitutions={ '/*LOGIC*/':logic.replace(/^export /gm,''),'/*WEB*/false':String(web),'__ART__':assets.art||'','/*AUDIO*/{}':assets.sounds||'{}','/*CLIENT*/""':JSON.stringify(web?assets.clientId||'':''),'/*HOST*/""':JSON.stringify(assets.host||''),'/*UPLOAD*/':web?assets.upload||'':''};
+ return source.replace(/\/\*LOGIC\*\/|\/\*WEB\*\/false|__ART__|\/\*AUDIO\*\/\{\}|\/\*CLIENT\*\/""|\/\*HOST\*\/""|\/\*UPLOAD\*\//g,x=>substitutions[x]);
+}
+const answer=(structuredContent,text)=>({structuredContent,content:[{type:'text',text}]});
+async function invoke(name,args,db,owner,web){
+ const tool=tools.find(t=>t.name===name);
+ const internal=web&&['begin','finish','failed','uncertain'].includes(name);
+ if(!tool&&!internal)throw Error('Unknown tool');
+ if(!args||typeof args!=='object'||Array.isArray(args))throw Error('Expected an object');
+ if(tool&&(Object.keys(args).some(k=>!Object.hasOwn(tool.inputSchema.properties,k))||tool.inputSchema.required?.some(k=>!args[k])))throw Error('Check required fields.');
+ if(!db||!owner)throw Error('Sign in to FrameLab to access settings and jobs.');
+ const sql=(q,...v)=>db.prepare(q).bind(...v);
+ const settings=async()=>{const row=await sql('SELECT preferences FROM studio_defaults WHERE owner = ?',owner).first();return row?choices(JSON.parse(row.preferences)):defaults};
+ const {topic='',tab='brief',state,id,updated,...patch}=args;
+ if(typeof topic!=='string'||topic.length>2000||!['brief','voice','video','agents','jobs'].includes(tab))throw Error('Invalid brief.');
+ if(name==='reset_preferences'){
+  await sql('DELETE FROM studio_defaults WHERE owner = ?',owner).run();return answer({preferences:defaults,saved:true},'Defaults cleared.');
+ }
+ if(name==='list_jobs'){
+  const rows=await sql('SELECT id,payload,state,updated,video FROM release_jobs WHERE owner = ? ORDER BY updated DESC LIMIT 50',owner).all();
+  const jobs=rows.results.map(({payload,...j})=>({...j,...JSON.parse(payload)}));
+  return answer({jobs},JSON.stringify(jobs.map(j=>({id:j.id,updated:j.updated,title:j.preferences.title||j.topic,state:j.state,video:j.video,releaseAt:j.preferences.releaseAt}))));
+ }
+ if(name==='update_job'||name==='remove_job'||internal){
+  if(typeof id!=='string'||typeof updated!=='string')throw Error('Choose a job.');
+  const row=await sql('SELECT * FROM release_jobs WHERE id = ? AND owner = ? AND updated = ?',id,owner,updated).first();
+  if(!row)throw Error('This job changed. Refresh jobs and try again.');
+  if(name==='remove_job'){
+    if(row.state==='uploading')throw Error('This upload is in progress.');
+    const del=await sql('DELETE FROM release_jobs WHERE id = ? AND owner = ? AND updated = ?',id,owner,updated).run();
+    if(!del.meta.changes)throw Error('Refresh jobs.');return answer({removed:true},'FrameLab record removed. YouTube is unchanged.');
+  }
+  const old=JSON.parse(row.payload);
+  let target=state||row.state,video=null,data=old;
+  if(name==='update_job'){
+   if(!['ready','paused','draft'].includes(row.state)||!['ready','paused','draft'].includes(target))throw Error('This release is locked. Check YouTube Studio.');
+   data={preferences:choices(patch,old.preferences),topic:args.topic??old.topic};
+  }else if(name==='begin'){
+   if(row.state!=='ready')throw Error('Review this job before upload.');target='uploading';
+  }else{
+   if(row.state!=='uploading')throw Error('Check YouTube Studio for the actual upload state.');
+   if(name==='finish'){
+    if(!/^[a-zA-Z0-9_-]{11}$/.test(args.video))throw Error('Invalid video ID.');
+    video=args.video;target='transferred';
+   }else target=name==='failed'?'draft':'verify';
+  }
+  const stamp=new Date(Math.max(Date.now(),Date.parse(updated)+1)).toISOString();
+  const change=await sql('UPDATE release_jobs SET payload=?,state=?,updated=?,video=? WHERE id=? AND owner=? AND updated=?',JSON.stringify(data),target,stamp,video,id,owner,updated).run();
+  if(!change.meta.changes)throw Error('Refresh jobs before continuing.');
+  return answer({job:{id,updated:stamp,state:target,video,...data}},'FrameLab record '+id+' is '+target+'. Revision '+stamp);
+ }
+ const preferences=choices(patch,await settings());
+ if(name==='save_preferences'){
+  if(!Object.keys(patch).length)throw Error('Choose a setting to save.');
+  const saved=compact(preferences);
+  await sql('INSERT INTO studio_defaults(owner,preferences) VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET preferences=excluded.preferences',owner,JSON.stringify(saved)).run();
+  return answer({preferences:choices(saved),saved:true},'Reusable defaults saved. Job metadata stays in the release queue.');
+ }
+ if(name==='create_job'){
+  if(!topic.trim()&&!preferences.title.trim())throw Error('Add a topic or title first.');
+  const id=crypto.randomUUID(),updated=new Date().toISOString();
+  const key=await sql("INSERT INTO release_jobs (id,owner,payload,state,updated) SELECT ?,?,?,'draft',? WHERE (SELECT COUNT(*) FROM release_jobs WHERE owner=?)<50",id,owner,JSON.stringify({topic,preferences}),updated,owner).run();
+  if(!key.meta.changes)throw Error('Remove an old record first. The limit is 50 jobs.');
+  return answer({job:{id,topic,preferences,updated,state:'draft'}},'Saved draft '+id+' at '+updated+'. No upload is scheduled.');
+ }
+ if(name==='show_studio')return answer({preferences,topic,tab},'FrameLab is ready. You can also describe anything you want to change in chat.');
+ const brief=makeBrief(preferences,topic);
+ return answer({preferences,topic,brief},brief);
+}
+export async function serve(request,DB,source,logic,assets={}){
+ const url=new URL(request.url),web=url.pathname==='/actions';
  if(request.method!=='POST')return new Response(null,{status:405,headers:{Allow:'POST'}});
+ if(web&&(request.headers.get('origin')!==url.origin||request.headers.get('x-frame-request')!=='1'))return new Response(null,{status:403});
  let input;try{input=await request.json()}catch{return Response.json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Invalid JSON'}})}
  const {id,method,params={}}=input??{};
  const result=r=>Response.json({jsonrpc:'2.0',id,result:r},{headers:{'Cache-Control':'no-store'}});
  const error=(code,message)=>Response.json({jsonrpc:'2.0',id:id??null,error:{code,message}});
  const fail=msg=>result({isError:true,content:[{type:'text',text:msg}]});
  const capabilities={tools:{},resources:{}};
- const serverInfo={name:'framelab',title:'FrameLab',version:'1.0.0'};
+ const serverInfo={name:'framelab',title:'FrameLab',version:'2.0.0'};
  if(method==='server/discover')return result({supportedVersions:['2026-07-28'],serverInfo,capabilities});
  if(method==='initialize')return result({protocolVersion:['2025-03-26','2025-06-18','2025-11-25','2026-07-28'].includes(params?.protocolVersion)?params.protocolVersion:'2025-11-25',serverInfo,capabilities});
  if(typeof method!=='string')return error(-32600,'Invalid request');
@@ -29,29 +108,9 @@ export async function serve(request,DB,source,logic){
  if(method==='resources/templates/list')return result({resourceTemplates:[]});
  if(method==='resources/read'){
   if(params?.uri!==uri)return error(-32002,'Unknown resource');
-  return result({contents:[{...resource,text:html(source,logic,false),_meta:{ui:{prefersBorder:false,csp:{connectDomains:[],resourceDomains:[]}},'openai/ui':{preferredDisplayMode:'inline',availableDisplayModes:['inline','fullscreen']},'openai/widgetDescription':'A compact video brief for a lecture, explainer or Short. The creator can choose an original topic or leave it to ChatGPT.'}}]})
+  return result({contents:[{...resource,text:html(source,logic,false,assets),_meta:{ui:{prefersBorder:false,csp:{connectDomains:[],resourceDomains:[]}},'openai/ui':{preferredDisplayMode:'inline',availableDisplayModes:['inline','fullscreen']},'openai/widgetDescription':'A configurable video brief, voice auditions, optional creative roles and release jobs.'}}]})
  }
  if(method!=='tools/call')return error(-32601,'Method not found');
- const name=params?.name,args=params?.arguments??{};
- if(!tools.some(t=>t.name===name))return error(-32602,'Unknown tool');
- const save=name==='save_preferences';
- if(typeof args!=='object'||Array.isArray(args)||Object.keys(args).some(k=>!keys.includes(k)&&(save||k!=='topic'))||('topic'in args&&(typeof args.topic!=='string'||args.topic.length>2000))||(save&&!Object.keys(args).length))return fail('Invalid FrameLab options.');
- const owner=request.headers.get('oai-authenticated-user-id');
- let base=defaults;
- if(owner&&DB){
-  try{const row=await DB.prepare('SELECT preferences FROM studio_defaults WHERE owner = ?').bind(owner).first();if(row)base=choices(JSON.parse(row.preferences))}
-  catch{return fail('Saved preferences could not be read. Try again or use the directions in the conversation.')}
- }
- let preferences;
- try{preferences=choices(args,base)}catch{return fail('Choose a valid format, style, length, scope and voice.')}
- if(save){
-  if(!owner||!DB)return fail('Saving requires a connected FrameLab account.');
-  try{await DB.prepare('INSERT INTO studio_defaults(owner,preferences) VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET preferences=excluded.preferences').bind(owner,JSON.stringify(preferences)).run()}
-  catch{return fail('Could not save the requested settings.')}
-  return result(answer({preferences,saved:true},'Saved FrameLab defaults for future briefs.'));
- }
- const topic=args.topic?.trim()||'';
- if(name==='show_studio')return result(answer({preferences,topic},'FrameLab is ready. In a text-only chat, describe your video or say “surprise me” to start.'));
- const profile={preferences,topic,reference,brief:makeBrief(preferences,topic),labels:options};
- return result(answer(profile,JSON.stringify({preferences,reference,scope:options.scope[preferences.scope],guidance:'The actual request takes priority. Use these as creative references, not a required process. Use available ChatGPT tools to create the requested deliverable.'})));
+ try{return result(await invoke(params?.name,params?.arguments??{},DB,request.headers.get('oai-authenticated-user-id'),web))}
+ catch(err){return fail(/D1_|SQLITE|TypeError|undefined|column|constraint/i.test(err.message)?'Settings service unavailable. Refresh and retry.':err.message)}
 }

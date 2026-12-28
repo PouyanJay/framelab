@@ -1,3 +1,6 @@
+import sounds from './voices.txt?raw';
+import art from './banner.txt?raw';
+import upload from './upload.mjs?raw';
 import {serve,html} from './server.mjs';
 import panel from './panel.html?raw';
 import logic from './creative.mjs?raw';
@@ -8,8 +11,9 @@ import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const path = new URL(request.url).pathname;
-    if (path === '/mcp' || path === '/mcp/') return serve(request,env.DB,panel,logic);
-    if(path === '/' || path === '/brief') return new Response(html(panel,logic,true), {headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
+    const assets={sounds,art,upload,host:new URL(request.url).origin,clientId:(env as {YOUTUBE_CLIENT_ID?:string}).YOUTUBE_CLIENT_ID};
+    if (path === '/mcp' || path === '/mcp/' || path==='/actions') return serve(request,env.DB,panel,logic,assets);
+    if(path === '/' || path === '/brief') return new Response(html(panel,logic,true,assets), {headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.

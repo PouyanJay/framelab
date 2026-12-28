@@ -1,30 +1,55 @@
 import {serve,html} from './server.mjs';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {Script} from 'node:vm';
+import {Script,runInNewContext} from 'node:vm';
+import {defaults,namedVoices,choices,makeBrief,schema} from './creative.mjs';
 const mem=new DatabaseSync(':memory:');
-mem.exec(readFileSync('drizzle/0000_majestic_marvel_zombies.sql','utf8'));
-const db={prepare(q){return {bind(...args){const stmt=mem.prepare(q);return {first(){return stmt.get(...args)},run(){return stmt.run(...args)}}}}}};
-const source=readFileSync('worker/panel.html','utf8'), logic=readFileSync('worker/creative.mjs','utf8');
-async function rpc(method,params,owner='owner'){
- const response=await serve(new Request('https://test/mcp',{method:'POST',headers:owner?{'oai-authenticated-user-id':owner}:{},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}),db,source,logic);
+for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())mem.exec(readFileSync('drizzle/'+f,'utf8'));
+const db={prepare(q){return {bind(...args){const stmt=mem.prepare(q);return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})}}}}};
+const read=f=>readFileSync('worker/'+f,'utf8');
+const source=read('panel.html'), logic=read('creative.mjs'),assets={art:read('banner.txt'),sounds:read('voices.txt'),upload:read('upload.mjs'),clientId:'example',host:'https://test'};
+async function rpc(method,params,owner='owner',web=false){
+ const response=await serve(new Request('https://test/'+(web?'actions':'mcp'),{method:'POST',headers:{...owner?{'oai-authenticated-user-id':owner}:{},origin:'https://test','x-frame-request':'1'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}),db,source,logic,assets);
  const data=await response.json();assert(!data.error,JSON.stringify(data.error));return data.result;
 }
-const call=(name,args,who)=>rpc('tools/call',{name,arguments:args},who);
+const call=(name,args={},who,web)=>rpc('tools/call',{name,arguments:args},who,web);
+const ok=async(...args)=>{const r=await call(...args);assert(!r.isError,r.content[0].text);return r.structuredContent};
+const bad=async(...args)=>assert((await call(...args)).isError);
 assert((await rpc('server/discover')).capabilities.tools);
 const tools=(await rpc('tools/list')).tools;
-assert.deepEqual(tools.map(t=>t.name),['show_studio','production_context','save_preferences']);
+assert.deepEqual(tools.map(t=>t.name),['show_studio','production_context','save_preferences','reset_preferences','create_job','list_jobs','update_job','remove_job']);
+for(const t of tools)for(const k of ['readOnlyHint','openWorldHint','destructiveHint'])assert.equal(typeof t.annotations[k],'boolean');
 const doc=(await rpc('resources/read',{uri:tools[0]._meta.ui.resourceUri})).contents[0];
-for(const content of [doc.text,html(source,logic,true)]){new Script(content.split('<script>')[1].split('</script>')[0]);assert(content.includes('function makeBrief'))}
-const init=(await call('production_context',{})).structuredContent;
-assert.equal(init.preferences.style,'series');assert.equal(init.reference.continuity.length,0);
-assert((await call('save_preferences',{format:'short',scope:'opening'})).structuredContent.saved);
-assert.equal((await call('show_studio',{})).structuredContent.preferences.format,'short');
-assert.equal((await call('show_studio',{},'other')).structuredContent.preferences.format,'lecture');
-assert((await call('production_context',{})).structuredContent.brief.includes('10 seconds'));
-assert((await call('save_preferences',{voice:'invalid'})).isError);
-assert((await call('save_preferences',{topic:'store'})).isError);
-assert((await call('save_preferences',{style:'custom'},null)).isError);
-assert((await call('production_context',{format:'explainer',scope:'concept',style:'custom',topic:'Test the sound of a jet engine'})).structuredContent.brief.includes('Stop before production'));
-console.log('FrameLab contracts, resources, profile isolation and prompt tests passed');
+assert(!doc.text.includes('googleapis.com'));
+for(const content of [doc.text,html(source,logic,true,assets)]){
+ new Script(content.split('<script>')[1].split('</script>')[0]);assert(content.includes('function makeBrief'));assert(!/Pouyan|Rarefied|RGD-Part|__ART__/.test(content));assert(content.length>240000)
+}
+const sample=JSON.parse(assets.sounds);for(const name in namedVoices)assert(Buffer.from(sample[name],'base64').length>28000);
+assert.equal((await ok('show_studio',{tab:'voice'})).tab,'voice');
+assert((await ok('save_preferences',{format:'short',scope:'opening',voice:'mira',title:'private title'})).saved);
+assert.equal((await ok('show_studio')).preferences.title,'');
+assert.equal((await ok('show_studio',{},'other')).preferences.format,'explainer');
+assert((await ok('production_context')).brief.includes(namedVoices.mira.id));
+assert((await ok('production_context')).brief.includes('9:16'));
+await bad('save_preferences',{voice:'invalid'});await bad('save_preferences',{topic:'store'});await bad('save_preferences',{style:'custom'},null);
+await bad('save_preferences',{rate:1.555});await bad('save_preferences',{roles:'{}'});await bad('create_job');
+await ok('reset_preferences');assert.equal((await ok('production_context')).preferences.voice,'natural');
+const j=(await ok('create_job',{topic:'How to see sound',title:'Waves'})).job;
+const ref=x=>({id:x.id,updated:x.updated});assert.equal((await ok('list_jobs',{},'other')).jobs.length,0);
+await bad('update_job',{...ref(j),state:'ready'},'other');await bad('begin',ref(j),'owner',true);
+const paused=(await ok('update_job',{...ref(j),state:'paused'})).job;
+await bad('remove_job',ref(j));await bad('update_job',{...ref(j),state:'ready'});
+const ready=(await ok('update_job',{...ref(paused),state:'ready'})).job;
+await bad('begin',ref(ready));const transfer=(await ok('begin',ref(ready),'owner',true)).job;
+await bad('remove_job',ref(transfer));await bad('begin',ref(ready),'owner',true);
+let recorded=(await ok('finish',{...ref(transfer),video:'abcdefghijk'},'owner',true)).job;
+assert.equal(recorded.state,'transferred');await bad('update_job',{...ref(recorded),state:'ready'});
+await ok('remove_job',ref(recorded));assert.equal((await ok('list_jobs')).jobs.length,0);
+const meta=runInNewContext(assets.upload+';metadata',{TextEncoder});
+const s={...defaults,title:'Film',disclose:'Yes',kids:'No',visibility:'scheduled',releaseAt:'2031-09-10T14:00:00.000Z'};
+assert.throws(()=>meta({...s,kids:'Choose before upload'}));assert.throws(()=>meta({...s,releaseAt:'2010-01-01T00:00:00Z'}));assert.equal(meta(s).status.publishAt,s.releaseAt);assert.equal(meta(s).status.privacyStatus,'private');assert.equal(meta({...s,visibility:'unlisted'}).status.publishAt,undefined);
+assert.equal((await serve(new Request('https://test/actions',{method:'POST'}),db)).status,403);
+let brief=makeBrief(choices({voice:'reed',roles:JSON.stringify([{active:true,name:'My role',task:'narrative'}]),mode:'Pick roles',direction:'original',resolution:'2160p'}),'Prototype');
+for(const t of ['My role','2160p','original',namedVoices.reed.id])assert(brief.includes(t));
+console.log('Verified resources, '+Object.keys(schema).length+' settings, 8 tools, user isolation, job locks, YouTube metadata and voice selection.');
