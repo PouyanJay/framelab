@@ -155,19 +155,12 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.ok(tools.every((item) => item.securitySchemes[0].scopes.includes(SCOPE)))
   const resources = await run('resources/list')
   const widget = (await run('resources/read', { uri: resources.resources[0].uri })).contents[0]
-  assert.equal(widget._meta.ui?.domain || widget._meta['openai/widgetDomain'], ORIGIN)
+  assert.equal(widget._meta.ui.domain, ORIGIN)
   assert.equal(widget.uri, tools.find((tool) => tool.name === 'show_studio')._meta.ui.resourceUri)
-  assert.equal(
-    widget.mimeType,
-    process.env.DEPLOY_TARGET === 'vercel' ? 'text/html+skybridge' : 'text/html;profile=mcp-app',
-  )
+  assert.equal(widget.mimeType, 'text/html;profile=mcp-app')
   if (process.env.DEPLOY_TARGET === 'vercel') {
     assert(Buffer.byteLength(widget.text) < 4096)
-    assert.deepEqual(widget._meta['openai/widgetCSP'], {
-      connect_domains: [ORIGIN],
-      resource_domains: [ORIGIN],
-      redirect_domains: [ORIGIN],
-    })
+    assert.deepEqual(widget._meta.ui.csp, { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] })
     const referenced = [
       ...widget.text.matchAll(/(?:src|href)="([^"]+)" integrity="sha384-([^"]+)"/g),
     ]
@@ -190,7 +183,25 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.doesNotMatch(widget.text, /signin-with-chatgpt|99999-example|chatgpt\.site/)
   const call = (name, args = {}) =>
     run('tools/call', { name, arguments: args }).then((d) => d.structuredContent)
-  assert.equal((await call('show_studio', { tab: 'voice' })).tab, 'voice')
+  const voicePanel = await call('show_studio', { tab: 'voice', topic: 'A city in the rain' })
+  assert.equal(voicePanel.tab, 'voice')
+  if (process.env.DEPLOY_TARGET === 'vercel') {
+    assert.equal(voicePanel.studioUrl, ORIGIN + '/#voice')
+    const legacy = 'ui://framelab/workbench-v2.html'
+    assert.equal((await run('resources/read', { uri: legacy })).contents[0].uri, legacy)
+    const stream = await good(
+      await fetch(
+        '/mcp',
+        json(rpc('resources/read', { uri: widget.uri }), {
+          authorization: 'Bearer ' + token.access_token,
+          accept: 'application/json, text/event-stream',
+        }),
+      ),
+    )
+    assert.match(stream.headers.get('content-type'), /^text\/event-stream/)
+    const event = await stream.text()
+    assert.equal(JSON.parse(event.split('data: ')[1]).result.contents[0].uri, widget.uri)
+  }
   await call('save_preferences', { resolution: '1440p', fps: '24', rate: 0.6 })
   assert.equal((await call('production_context')).preferences.resolution, '1440p')
   await call('reset_preferences')

@@ -60,10 +60,6 @@ await build({
         b.onLoad({ filter: /studio\/worker\/server\.mjs$/ }, ({ path }) => {
           const input = readFileSync(path, 'utf8')
           const contents = input
-            .replace(
-              "mimeType:'text/html;profile=mcp-app'",
-              vercel ? "mimeType:'text/html+skybridge'" : "mimeType:'text/html;profile=mcp-app'",
-            )
             .replaceAll('https://studio.framelab.pouyan.ai', ORIGIN)
             .replaceAll('https://framelab-pj.jahangiri-pouyan.chatgpt.site', ORIGIN)
             .replace("version:'2.0.1'", "version:'" + VERSION + "'")
@@ -78,6 +74,23 @@ await build({
           contents: readFileSync(path, 'utf8')
             .replaceAll('Sign in with ChatGPT', 'Sign in to FrameLab')
             .replaceAll('/signin-with-chatgpt', '/login')
+            // Only the tab name travels in the fragment, never a creator's topic or settings.
+            .replace(
+              'const jobsLanding=',
+              "const requestedTab = web && /^#(brief|voice|video|agents|jobs)$/.test(location.hash) ? location.hash.slice(1) : ''; const jobsLanding=",
+            )
+            .replace(
+              "tab=jobsLanding?'jobs':data.tab||'brief'",
+              "tab=requestedTab||(jobsLanding?'jobs':data.tab||'brief')",
+            )
+            .replace(
+              "if(jobsLanding)tab='jobs'",
+              "if(requestedTab)tab=requestedTab;else if(jobsLanding)tab='jobs'",
+            )
+            .replace(
+              "document.body.classList.add('web');",
+              "if(requestedTab){tab=requestedTab;render()}document.body.classList.add('web');",
+            )
             .replace(
               '</footer>',
               '<a class="link" id="account-link" href="/account" hidden>Manage account</a></footer>',

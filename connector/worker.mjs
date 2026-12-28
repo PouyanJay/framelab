@@ -104,23 +104,47 @@ async function authorize(req, env, user) {
   return new Response(null, { status: 303, headers: grant.headers })
 }
 
-function widgetResponse(payload) {
+const widgetURI = 'ui://widget/framelab-v3.html'
+const previousURI = 'ui://framelab/workbench-v2.html'
+
+function widgetResponse(payload, uri, req) {
   if (payload.error) {
     console.warn('FrameLab resource request failed', payload.error.code)
     return Response.json(payload)
   }
-  const { uri, mimeType, text } = payload.result.contents[0]
-  // ChatGPT's compatibility renderer reads the widget-specific keys.
+  const { mimeType, text } = payload.result.contents[0]
+  // Advertise one domain and one policy through the MCP Apps resource.
+  const ui = {
+    domain: ORIGIN,
+    prefersBorder: true,
+    csp: { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] },
+  }
   const _meta = {
-    'openai/widgetDomain': ORIGIN,
-    'openai/widgetPrefersBorder': true,
+    ui,
     'openai/widgetCSP': {
       connect_domains: [ORIGIN],
       resource_domains: [ORIGIN],
       redirect_domains: [ORIGIN],
     },
+    'openai/widgetDescription': 'A video brief, narrator previews and private release drafts.',
   }
   payload.result.contents = [{ uri, mimeType, text, _meta }]
+  // Support both transports for single-result resource reads. Do not log
+  // parameters, authentication headers, user details or the document itself.
+  const stream = /(?:^|,)\s*text\/event-stream\s*(?:;|,|$)/i.test(req.headers.get('accept') || '')
+  console.info(
+    'FrameLab resource',
+    uri === widgetURI ? 'v3' : 'v2',
+    stream ? 'sse' : 'json',
+    typeof payload.id,
+  )
+  if (stream)
+    return new Response('event: message\ndata: ' + JSON.stringify(payload) + '\n\n', {
+      headers: {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-store, no-transform',
+      },
+    })
   return Response.json(payload, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
 }
 
@@ -134,7 +158,13 @@ async function callStudio(req, env, owner, web) {
   if (body.length > 131072) return invalid(413)
   const data = JSON.parse(body)
   if (!data || typeof data !== 'object' || Array.isArray(data)) return invalid()
-  const widget = env.HOSTING === 'vercel' && data.method === 'resources/read'
+  const hosted = env.HOSTING === 'vercel' && !web
+  const widget = hosted && data.method === 'resources/read'
+  const requestedURI = widget && data.params?.uri
+  const rpcBody =
+    requestedURI === widgetURI
+      ? JSON.stringify({ ...data, params: { ...data.params, uri: previousURI } })
+      : body
   if (web && data.method !== 'tools/call') return invalid(403)
   if (
     owner.startsWith('review-') &&
@@ -147,16 +177,47 @@ async function callStudio(req, env, owner, web) {
     headers['X-Frame-Request'] = '1'
   }
   const result = await serve(
-    new Request(ORIGIN + (web ? '/actions' : '/mcp'), { method: 'POST', body, headers }),
+    new Request(ORIGIN + (web ? '/actions' : '/mcp'), { method: 'POST', body: rpcBody, headers }),
     env.DB,
     widget ? FRAME_WIDGET : panel,
     logic,
     widget ? {} : assets,
   )
-  if (widget) return widgetResponse(await result.json())
+  if (widget) return widgetResponse(await result.json(), requestedURI, req)
+  if (hosted && data.method === 'resources/list') {
+    const json = await result.json()
+    json.result.resources[0].uri = widgetURI
+    return Response.json(json)
+  }
+  if (hosted && data.method === 'tools/call' && data.params?.name === 'show_studio') {
+    const json = await result.json()
+    const studio = json.result?.structuredContent
+    if (studio && !json.result.isError) {
+      const tab = studio.tab
+      studio.studioUrl = ORIGIN + '/#' + tab
+      json.result.content = [
+        {
+          type: 'text',
+          text:
+            '[Open ' +
+            tab +
+            ' controls in FrameLab](' +
+            studio.studioUrl +
+            '). The link opens this tab in the web studio. Only the tab name is included. No defaults or drafts changed.',
+        },
+      ]
+    }
+    return Response.json(json)
+  }
   if (data.method !== 'tools/list') return result
   const json = await result.json()
   for (const tool of json.result.tools) {
+    if (hosted && tool.name === 'show_studio') {
+      tool._meta.ui.resourceUri = widgetURI
+      tool._meta['openai/outputTemplate'] = widgetURI
+      tool.description =
+        'Show video settings or compare narrators. Also give the user the returned studioUrl as a link to the same web controls. For production requests use production_context.'
+    }
     tool.securitySchemes = [{ type: 'oauth2', scopes: [SCOPE] }]
     tool._meta.securitySchemes = tool.securitySchemes
   }
@@ -276,7 +337,7 @@ export default {
       else res = invalid(503)
     }
     const out = new Response(res.body, res)
-    out.headers.set('Cache-Control', 'no-store')
+    if (!out.headers.has('Cache-Control')) out.headers.set('Cache-Control', 'no-store')
     out.headers.set('X-Frame-Options', 'DENY')
     out.headers.set('X-Content-Type-Options', 'nosniff')
     out.headers.set('Referrer-Policy', 'strict-origin')

@@ -112,6 +112,8 @@ try {
   await tab.waitForURL(ORIGIN + '/')
   assert.deepEqual(sessions, ['/session/start', '/session/start', '/session/verify'])
   await tab.waitForSelector('#account-link')
+  await tab.goto(ORIGIN + '/brief#voice')
+  await tab.getByRole('button', { name: 'Play Mira' }).waitFor()
   await tab.click('[data-tab="jobs"]')
   await tab.waitForSelector('#screen')
   assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
