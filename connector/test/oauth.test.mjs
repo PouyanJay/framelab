@@ -150,11 +150,21 @@ test('independent OAuth connection and private Studio', async (t) => {
   }
   const init = await run('initialize', { protocolVersion: '2025-11-25' })
   assert.equal(init.serverInfo.icons[0].src, ORIGIN + '/icon/framelab-64.png')
-  const { tools } = await run('tools/list')
+  const discovery = await run('server/discover')
+  assert.ok(discovery.supportedVersions.includes('2026-07-28'))
+  const catalog = await run('tools/list')
+  const { tools } = catalog
   assert.equal(tools.length, 8)
   assert.ok(tools.every((item) => item.securitySchemes[0].scopes.includes(SCOPE)))
   const resources = await run('resources/list')
-  const widget = (await run('resources/read', { uri: resources.resources[0].uri })).contents[0]
+  const read = await run('resources/read', { uri: resources.resources[0].uri })
+  const checkHints = (result) => {
+    assert.equal(result.ttlMs, 0)
+    assert.equal(result.cacheScope, 'private')
+  }
+  for (const result of [discovery, catalog, resources, await run('resources/templates/list'), read])
+    checkHints(result)
+  const widget = read.contents[0]
   assert.equal(widget._meta.ui.domain, ORIGIN)
   assert.equal(widget.uri, tools.find((tool) => tool.name === 'show_studio')._meta.ui.resourceUri)
   assert.equal(widget.mimeType, 'text/html;profile=mcp-app')
@@ -216,7 +226,9 @@ test('independent OAuth connection and private Studio', async (t) => {
     )
     assert.match(stream.headers.get('content-type'), /^text\/event-stream/)
     const event = await stream.text()
-    assert.equal(JSON.parse(event.split('data: ')[1]).result.contents[0].uri, widget.uri)
+    const streamed = JSON.parse(event.split('data: ')[1]).result
+    checkHints(streamed)
+    assert.equal(streamed.contents[0].uri, widget.uri)
   }
   const before = (await call('production_context')).preferences
   const brief = (

@@ -125,8 +125,17 @@ function originalId(body, data) {
   return token === undefined ? undefined : JSON.rawJSON(token)
 }
 
+// MCP 2026-07-28 requires cache hints on the result itself, including
+// resources/read. Older clients can ignore these additive fields.
+const cacheableMethods = new Set([
+  'server/discover',
+  'tools/list',
+  'resources/list',
+  'resources/templates/list',
+  'resources/read',
+])
+
 function widgetResponse(payload, uri, req, id) {
-  if (id !== undefined) payload.id = id
   if (payload.error) {
     console.warn('FrameLab resource request failed', payload.error.code)
     return Response.json(payload)
@@ -203,12 +212,18 @@ async function callStudio(req, env, owner, web) {
     logic,
     widget ? {} : assets,
   )
-  if (widget) return widgetResponse(await result.json(), requestedURI, req, id)
+  if (result.status === 202) return result
+  const cacheable = cacheableMethods.has(data.method)
   const response = async () => {
     const message = await result.json()
     if (id !== undefined) message.id = id
+    if (cacheable && message.result) {
+      message.result.ttlMs = 0
+      message.result.cacheScope = 'private'
+    }
     return message
   }
+  if (widget) return widgetResponse(await response(), requestedURI, req, id)
   if (hosted && data.method === 'resources/list') {
     const json = await response()
     json.result.resources[0].uri = widgetURI
@@ -235,7 +250,7 @@ async function callStudio(req, env, owner, web) {
     return Response.json(json)
   }
   if (data.method !== 'tools/list')
-    return id === undefined || result.status === 202 ? result : Response.json(await response())
+    return id === undefined && !cacheable ? result : Response.json(await response())
   const json = await response()
   for (const tool of json.result.tools) {
     if (hosted && tool.name === 'show_studio') {
