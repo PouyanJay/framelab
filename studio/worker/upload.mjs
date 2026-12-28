@@ -1,6 +1,6 @@
 // Only included in the top-level, same-origin workspace. No model-callable upload.
 let token='',expiry=0,channel=null,loadingGIS;
-const googleAPI='https://www.googleapis.com/',infoURL='https://framelab-info.jahangiri-pouyan.chatgpt.site';
+const googleAPI='https://www.googleapis.com/',infoURL='https://framelab.pouyan.ai';
 function metadata(s,now=Date.now()){
  if(!s.title.trim()||s.title.length>100||/[<>]/.test(s.title+s.description)||new TextEncoder().encode(s.description).length>5000)throw Error('Check the video title and description. Angle brackets are not supported.');
  if(!['Yes','No'].includes(s.kids)||!['Yes','No'].includes(s.disclose))throw Error('Choose audience and synthetic content disclosures first.');
@@ -13,17 +13,21 @@ function metadata(s,now=Date.now()){
  }
  return {snippet,status}
 }
+const publicClient = /^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(clientID);
 function uploadView(){
- let good=token&&channel&&expiry>Date.now();
- return '<div class="box"><h3>YouTube</h3><p>Connect your channel to upload a ready job. Choose your own account in Google. <a target="_blank" rel="noopener" href="'+infoURL+'/privacy/">Privacy</a> · <a target="_blank" rel="noopener" href="'+infoURL+'/terms/">Terms</a></p>'+
- (good?'<div class="row"><strong>'+esc(channel.title)+'</strong><button id="disconnect">Disconnect</button></div>':
- clientID?'<button id="connect">Connect YouTube</button>':'<p>Google sign-in is awaiting publisher setup. You can still prepare a release or upload in YouTube Studio.</p><details><summary>Developer test connection</summary><p>Use a public Google web client ID with the YouTube Data API v3 enabled. The authorized JavaScript origin must be '+esc(location.origin)+'. Never enter a secret.</p><input aria-label="Google web client ID" id="testID" placeholder="…apps.googleusercontent.com"><button id="connect">Connect YouTube</button></details>')+
- '<a class="link" href="https://studio.youtube.com/" target="_blank" rel="noopener">Open YouTube Studio ↗</a>'+
- (good&&current?.state==='ready'?'<label>Final video file<input type="file" id="file" accept="video/*"></label><button class="primary" id="inspect">Review upload</button>':'')+'</div>'
+ const good=token&&channel&&expiry>Date.now()+60000;
+ const account=good?'<div class="row"><strong>'+esc(channel.title)+'</strong><button id="disconnect">Disconnect</button></div><p>'+esc(channel.handle||channel.id)+'</p>':
+ !publicClient?'<p>Direct upload is awaiting Google setup. You can use YouTube Studio now.</p>':
+ !$('#login').hidden?'<p>Connecting YouTube is optional. You’ll choose your own Google account and channel.</p>':
+ '<p>Choose the channel for this upload. FrameLab uses Google access to check your channel and send a video only after your approval. Access lasts for this browser session and can expire.</p><button class="primary" id="connect">'+(channel?'Reconnect YouTube':'Connect YouTube')+'</button>';
+ return '<div class="box"><h3>YouTube</h3>'+account+
+ (good&&current?.state==='ready'?'<label>Final video file<input type="file" id="file" accept="video/*"></label><button class="primary" id="inspect">Review upload</button>':'')+
+ '<p><a class="link" href="https://studio.youtube.com/" target="_blank" rel="noopener">Open YouTube Studio</a></p><p><a target="_blank" rel="noopener" href="'+infoURL+'/privacy/">Privacy</a> · <a target="_blank" rel="noopener" href="'+infoURL+'/terms/">Terms</a></p></div>'
 }
 function googleLogin(){
- if(!$('#login').hidden)throw Error('Sign in with ChatGPT to manage your jobs.');const cid=clientID||$('#testID')?.value.trim();
- if(!/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(cid))throw Error('Enter the public Google web client ID.');
+ if(!$('#login').hidden)throw Error('Sign in with ChatGPT to manage your jobs.');
+ if(!publicClient)throw Error('Google sign-in is awaiting publisher setup.');
+ const cid=clientID;
  if(!window.google?.accounts?.oauth2){
   if(loadingGIS)return;
   loadingGIS=true;const el=document.createElement('script');el.src='https://accounts.google.com/gsi/client';
@@ -34,22 +38,27 @@ function googleLogin(){
  error_callback:()=>note('Google sign-in closed. Check popup permissions.'),
  callback:async r=>{
  try{
+ if(r.error){note('YouTube was not connected. Your draft is still available.');return}
  if(!r.access_token||!google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/youtube.readonly','https://www.googleapis.com/auth/youtube.upload'))throw Error('Channel and upload permissions are needed.');
  let channels=await fetch(googleAPI+'youtube/v3/channels?part=snippet&mine=true',{headers:{Authorization:'Bearer '+r.access_token},redirect:'error'});
  const items=(await channels.json()).items;if(!channels.ok||items?.length!==1)throw Error('Select one Google account with an active YouTube channel.');
- const item=items[0];channel={id:item.id,title:item.snippet.title,handle:item.snippet.customUrl||''};token=r.access_token;expiry=Date.now()+Number(r.expires_in)*1000;
+ const item=items[0];if(!item.id||!item.snippet?.title||!(Number(r.expires_in)>60))throw Error('Check the selected channel and reconnect.');channel={id:item.id,title:item.snippet.title,handle:item.snippet.customUrl||''};token=r.access_token;expiry=Date.now()+Number(r.expires_in)*1000;
  render();note('Connected to '+channel.title);
  }catch(e){note(e.message)}
  }});
  auth.requestAccessToken({prompt:'select_account'});
 }
 function bindUpload(){
- if(clientID&&!window.google?.accounts?.oauth2&&!loadingGIS&&$('#login').hidden){
+ if(publicClient&&!window.google?.accounts?.oauth2&&!loadingGIS&&$('#login').hidden){
   const b=$('#connect');loadingGIS=true;if(b)b.disabled=true;const tag=document.createElement('script');
   tag.src='https://accounts.google.com/gsi/client';tag.onload=tag.onerror=()=>{loadingGIS=false;if($('#connect'))$('#connect').disabled=false};document.head.append(tag)
  }
  $('#connect')?.addEventListener('click',guard(googleLogin));
- $('#disconnect')?.addEventListener('click',()=>{const t=token;token='';expiry=0;channel=null;render();google.accounts.oauth2.revoke(t,()=>note('Check your Google permissions to confirm revocation.'));note('Disconnected in this browser.')});
+ $('#disconnect')?.addEventListener('click',()=>{
+  const t=token;token='';expiry=0;channel=null;render();
+  note('Disconnected in this browser.');
+  google.accounts.oauth2.revoke(t,r=>note(r.successful?'Google access revoked.':'Check your Google Account permissions to finish revoking access.'));
+ });
  $('#inspect')?.addEventListener('click',guard(reviewUpload));
 }
 function reviewUpload(){

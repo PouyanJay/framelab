@@ -46,10 +46,32 @@ await bad('remove_job',ref(transfer));await bad('begin',ref(ready),'owner',true)
 let recorded=(await ok('finish',{...ref(transfer),video:'abcdefghijk'},'owner',true)).job;
 assert.equal(recorded.state,'transferred');await bad('update_job',{...ref(recorded),state:'ready'});
 await ok('remove_job',ref(recorded));assert.equal((await ok('list_jobs')).jobs.length,0);
-const meta=runInNewContext(assets.upload+';metadata',{TextEncoder});
+const meta=runInNewContext(assets.upload+';metadata',{TextEncoder,clientID:''});
 const s={...defaults,title:'Film',disclose:'Yes',kids:'No',visibility:'scheduled',releaseAt:'2031-09-10T14:00:00.000Z'};
 assert.throws(()=>meta({...s,kids:'Choose before upload'}));assert.throws(()=>meta({...s,releaseAt:'2010-01-01T00:00:00Z'}));assert.equal(meta(s).status.publishAt,s.releaseAt);assert.equal(meta(s).status.privacyStatus,'private');assert.equal(meta({...s,visibility:'unlisted'}).status.publishAt,undefined);
 assert.equal((await serve(new Request('https://test/actions',{method:'POST'}),db)).status,403);
 let brief=makeBrief(choices({voice:'reed',roles:JSON.stringify([{active:true,name:'My role',task:'narrative'}]),mode:'Pick roles',direction:'original',resolution:'2160p'}),'Prototype');
 for(const t of ['My role','2160p','original',namedVoices.reed.id])assert(brief.includes(t));
 console.log('Verified resources, '+Object.keys(schema).length+' settings, 8 tools, user isolation, job locks, YouTube metadata and voice selection.');
+// Publisher config and viewer consent use separate flows. Never load a client ID from a visitor.
+const uploadHtml=(clientID,signedIn,extra={})=>runInNewContext(assets.upload+';uploadView()',{
+ clientID,current:null,esc:v=>v,$:s=>s==='#login'?{hidden:signedIn}:null,...extra
+});
+const fake='0123456789-example.apps.googleusercontent.com';
+assert.match(uploadHtml('',true),/awaiting Google setup/);
+assert.doesNotMatch(uploadHtml('',true),/testID|client ID|id="connect"/);
+assert.match(uploadHtml(fake,false),/Connecting YouTube is optional/);
+assert.match(uploadHtml(fake,true),/Connect YouTube/);
+let requested,details,connectedMessage;
+const google={accounts:{oauth2:{initTokenClient:options=>{details=options;return {requestAccessToken:r=>{requested=r}}},hasGrantedAllScopes:()=>true}}};
+const isolated={clientID:fake,window:{google},google,$:()=>({hidden:true}),esc:s=>s,current:null,render:()=>{},note:m=>connectedMessage=m,
+ fetch:async(url,opts)=>{assert(url.endsWith('channels?part=snippet&mine=true'));assert.equal(opts.headers.Authorization,'Bearer test-only');return {ok:true,json:async()=>({items:[{id:'abc',snippet:{title:'Example',customUrl:'@example'}}]})}}};
+const sampleApi=runInNewContext(assets.upload+';({googleLogin,uploadView})',isolated);
+sampleApi.googleLogin();assert.equal(requested.prompt,'select_account');assert.equal(details.client_id,fake);
+assert.equal(details.scope.split(' ').length,2);
+assert(details.scope.endsWith('/youtube.readonly')&&details.scope.includes('/youtube.upload '));
+await details.callback({error:'access_denied'});assert.match(connectedMessage,/not connected/);
+await details.callback({access_token:'test-only',expires_in:3600});assert.match(sampleApi.uploadView(),/@example/);
+assert.doesNotMatch(sampleApi.uploadView(),/Review upload/);isolated.current={state:'ready'};assert.match(sampleApi.uploadView(),/Review upload/);
+assert.match(doc.text,/Open YouTube uploader/);assert.doesNotMatch(doc.text,/initTokenClient/);
+console.log('Passed simulated Google selection, declined access, channel identity, and ready-job checks. No live uploads.');

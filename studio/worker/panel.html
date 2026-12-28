@@ -21,6 +21,7 @@ const web=/*WEB*/false,clientID=/*CLIENT*/"",host=/*HOST*/"",sounds=/*AUDIO*/{};
 const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const area=$('#screen'),tabs={brief:'Brief',voice:'Voice',video:'Video',agents:'Agents',jobs:'Jobs'},tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 let tab='brief',topic='',p={...defaults,zone:tz},roles=[],jobs=[],current=null,dirty=false,interacted=false,bridge,ready=false,seq=0,read=false,msgTimer,dialogMode=false;
+const jobsLanding=web&&(location.hash==='#jobs'||new URLSearchParams(location.search).get('view')==='jobs');
 const pending=new Map(),note=t=>{clearTimeout(msgTimer);$('#msg').textContent=t;msgTimer=setTimeout(()=>$('#msg').textContent='',12500)};
 function guard(fn){return async e=>{const b=e?.currentTarget;if(b)b.disabled=true;try{await fn(e)}catch(err){note(err.message||'Could not complete this action.')}finally{if(b)b.disabled=false}}}
 function ask(msg){const d=$('#confirm');d.querySelector('p').textContent=msg;return new Promise(r=>{const done=x=>{d.close();r(x)};$('#no').onclick=()=>done(false);$('#yes').onclick=()=>done(true);d.oncancel=()=>done(false);d.showModal()})}
@@ -35,7 +36,7 @@ async function call(name,args={}){
  if(!result?.structuredContent||result.isError)throw Error(result?.content?.[0]?.text||'Could not confirm. Refresh before retrying.');
  return result.structuredContent
 }
-function setup(data){if(!data?.preferences||interacted)return;p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;topic=data.topic||'';tab=web&&location.hash==='#jobs'?'jobs':data.tab||'brief';hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
+function setup(data){if(!data?.preferences||interacted)return;p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;topic=data.topic||'';tab=jobsLanding?'jobs':data.tab||'brief';hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
 function hydrate(){roles=p.roles?JSON.parse(p.roles):roleSamples.map(([name,task])=>({name,task,active:false}))}
 function ctx(c){if(!c)return;if(['light','dark'].includes(c.theme))document.documentElement.style.colorScheme=c.theme;
  if(c.safeAreaInsets)for(const s of ['top','right','bottom','left'])document.body.style.setProperty('padding-'+s,(Number(c.safeAreaInsets[s])||0)+'px')}
@@ -98,10 +99,11 @@ function jobsView(){
  const locked=current&&!['paused','draft','ready'].includes(current.state);
  const cards=jobs.map((j,i)=>'<div class="job"><button class="'+(j.id===current?.id?'selected':'')+'" data-job="'+i+'">'+esc(j.preferences.title||j.topic)+'<small>'+esc(j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button><button class="flat" data-del="'+i+'">Remove</button></div>').join('');
  let local=p.releaseAt?new Date(p.releaseAt):null;local=local&&!isNaN(local)?new Date(local.getTime()-local.getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+ if(web&&!$('#login').hidden)return '<div class="box"><h3>Release queue</h3><p>Sign in with ChatGPT to see your private drafts. You can choose your YouTube channel when you’re ready to upload.</p><a class="link" target="_top" href="/signin-with-chatgpt?return_to=%2F%3Fview%3Djobs">Sign in with ChatGPT</a></div>'+uploadView();
  return '<div class="row"><h3>Release queue</h3><button id="refresh" class="flat">Refresh</button><button id="new">New draft</button></div>'+
  (cards?'<div class="stack">'+cards+'</div>':'<p>'+ (read?'Your queue is empty. Each job saves its own brief and release settings.':'Refresh to load your saved jobs.')+'</p>')+
  (locked?'<p>'+esc(current.state==='transferred'?'Video transferred. Manage it in YouTube Studio.':'Check this upload in YouTube Studio before trying again.')+'</p>':
- '<div class="box"><h3>'+(current?'Edit job · '+esc(current.state):'New release')+'</h3>'+fld('title','YouTube title','Add a title or save a topic as a draft')+fld('description','Description','Chapters, links and credits','area')+grid(fld('channel','Channel','Name, handle or ID'),fld('visibility','Visibility'))+
+ '<div class="box"><h3>'+(current?'Edit job · '+esc(current.state):'New release')+'</h3>'+fld('title','YouTube title','Add a title or save a topic as a draft')+fld('description','Description','Chapters, links and credits','area')+grid(fld('channel','Channel','Optional channel name, handle or ID'),fld('visibility','Visibility'))+
  (p.visibility==='scheduled'?'<label>Public release · '+esc(tz)+'<input type="datetime-local" id="release" value="'+local+'"></label>':'')+
  grid(fld('category','Category'),fld('notify','Notify subscribers'),fld('kids','Made for kids?'),fld('disclose','Altered or synthetic?'))+fld('tags','Tags','Separate tags with commas')+
  more('Manual finishing steps',fld('playlist','Playlist for YouTube Studio'),fld('releaseNote','Release checklist','Add a thumbnail, subtitles or an end screen.','area'))+
@@ -120,6 +122,7 @@ async function saveJob(state){
  loadJob(result.job);note('Job saved · '+current.state);await refreshJobs()
 }
 function bindJobs(){
+ if(web&&!$('#login').hidden){bindUpload();return}
  $('#refresh').onclick=guard(refreshJobs);$('#new').onclick=guard(async()=>{
  if(dirty&&!await ask('Leave unsaved changes and start another job?'))return;
  current=null;for(const k of [...jobFields,'kids','disclose','notify','visibility'])p[k]=defaults[k];dirty=false;render()
@@ -157,11 +160,13 @@ async function listen(k,restart=false){
 }
 function edited(){interacted=true;dirty=true;$('#prompt').hidden=true;$('#preview').textContent='Preview brief'}
 function render(){
+ if(web)$('#login a').style.display=tab==='jobs'?'none':'';
+ if(web)$('#login a').href='/signin-with-chatgpt?return_to='+encodeURIComponent(tab==='jobs'?'/?view=jobs':'/');
  $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<button aria-pressed="'+(tab===k)+'" data-tab="'+k+'">'+v+'</button>').join('');
  area.innerHTML=({brief:briefView,voice:voiceView,video:videoView,agents:agentsView,jobs:jobsView})[tab]();
  $('#send').textContent=web?'Copy brief':'Create in chat';$('#discuss').textContent=web?'Copy chat request':'Explain in chat';
  $('#mode').textContent=web?'Paste a copied brief into ChatGPT. The in-chat panel sends it directly.':'You can also describe any change directly in this chat.';
- for(let b of $$('[data-tab]'))b.onclick=guard(async()=>{interacted=true;stop();tab=b.dataset.tab;render();if(tab==='jobs'&&!read)await refreshJobs()});
+ for(let b of $$('[data-tab]'))b.onclick=guard(async()=>{interacted=true;stop();tab=b.dataset.tab;render();if(tab==='jobs'&&!read&&(!web||$('#login').hidden))await refreshJobs()});
  for(const el of $$('[data-key]')){
  const k=el.dataset.key;el.oninput=()=>{
  if(k==='topic')topic=el.value;else p[k]=ranges[k]?Number(el.value):el.value;
@@ -193,7 +198,7 @@ $('#clear').onclick=guard(async()=>{if(!await ask('Clear your saved defaults and
 /*UPLOAD*/
 hydrate();render();
 if(web){
- document.body.classList.add('web');call('show_studio').then(setup).catch(()=>{$('#login').hidden=false;if(location.hash==='#jobs'){tab='jobs';render()}note('Sign in to use saved defaults and jobs. You can still prepare a brief.')})
+ document.body.classList.add('web');call('show_studio').then(setup).catch(()=>{$('#login').hidden=false;if(jobsLanding)tab='jobs';render();note('Sign in to use saved defaults and jobs. You can still prepare a brief.')})
 }else{
  window.addEventListener('message',onHost);
  new ResizeObserver(()=>post('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
