@@ -2,8 +2,102 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "framelab",
   "version": "2.0.0",
+  "description": "Start with an idea or ask for one. Compare three AI voices, describe a performance, tune picture and audio targets, and work with ChatGPT on a script, preview or video. Assign creative roles and save YouTube release drafts. Production tools and scheduled tasks depend on your ChatGPT account. Channel uploads require separate Google authorization and a final review in the web workspace.",
   "author": {
-    "name": "Pouyan Jahangiri"
+    "name": "Pouyan Jahangiri",
+    "email": "contact@pouyan.ai",
+    "url": "https://framelab.pouyan.ai/"
   },
-  "description": "Direct video production in ChatGPT."
+  "homepage": "https://framelab.pouyan.ai/",
+  "keywords": [
+    "video",
+    "shorts",
+    "narration",
+    "youtube"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "FrameLab",
+        "developerName": "Pouyan Jahangiri",
+        "shortDescription": "Direct a video in ChatGPT",
+        "longDescription": "Start with an idea or ask for one. Compare three AI voices, describe a performance, tune picture and audio targets, and work with ChatGPT on a script, preview or video. Assign creative roles and save YouTube release drafts. Production tools and scheduled tasks depend on your ChatGPT account. Channel uploads require separate Google authorization and a final review in the web workspace.",
+        "category": "Creativity",
+        "defaultPrompt": [
+          "Open FrameLab and let me compare voices for a film about rain.",
+          "Give me an unexpected idea for a 45-second Short about light.",
+          "Make a silent opening shot of an empty train station, in 16:9 at 24 fps."
+        ],
+        "websiteURL": "https://framelab.pouyan.ai/",
+        "supportURL": "https://framelab.pouyan.ai/support/",
+        "termsOfServiceURL": "https://framelab.pouyan.ai/terms/",
+        "privacyPolicyURL": "https://framelab.pouyan.ai/privacy/",
+        "logo": "./assets/framelab.png",
+        "composerIcon": "./assets/framelab.png",
+        "logoDark": "./assets/framelab-dark.png",
+        "composerIconDark": "./assets/framelab-dark.png"
+      },
+      "review": {
+        "prompts": [
+          "Open FrameLab and let me compare voices for a film about rain.",
+          "Give me an unexpected idea for a 45-second Short about light.",
+          "Make a silent opening shot of an empty train station, in 16:9 at 24 fps."
+        ],
+        "commerce": false,
+        "commerce_description": "Free to use. FrameLab offers no purchases.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Audition a narrator. Start in a clean signed-in test account.",
+              "prompt": "Open FrameLab so I can hear voices for a film about a city in the rain.",
+              "tools_triggered": "show_studio",
+              "expected_behavior": "Open the voice tab with the supplied topic. Play Ellis, Mira and Reed. Each plays the same sentence in a distinct voice. Select Mira and audition Reed again. Mira must remain selected. No defaults change."
+            },
+            {
+              "description": "Apply a one-time creative override with no saved defaults.",
+              "prompt": "Show my production settings for a silent vertical Short about a paper plane at 60 fps. Just show the brief.",
+              "tools_triggered": "production_context",
+              "expected_behavior": "Use format short, voice silent, framing 9:16 or Auto and fps 60. The returned brief specifies 9:16, 60 fps and silent narration. Report the settings without starting production or saving."
+            },
+            {
+              "description": "Test persistence and boundaries on the reviewer account only.",
+              "prompt": "Save 1440p, 24 fps and 0.6× narration speed as my defaults. Read them back.",
+              "tools_triggered": "save_preferences, production_context",
+              "expected_behavior": "Save resolution 1440p, fps 24 and rate 0.6. Read the defaults with no overrides and verify these exact values in the returned preferences. Do not create a job."
+            },
+            {
+              "description": "Create a private draft with a reproducible title. Remove prior test copies of this title first.",
+              "prompt": "Save a private YouTube draft titled Rain on Glass, about how rain bends light. Show me the queue.",
+              "tools_triggered": "create_job, list_jobs",
+              "expected_behavior": "Use title Rain on Glass, visibility private and a rain topic. The list contains the returned ID and draft state. No channel connection, upload, task or public release occurs."
+            },
+            {
+              "description": "Edit then remove exactly one test record. First create a single disposable draft called Test flight.",
+              "prompt": "Pause my Test flight draft, show me that it paused, then remove only that FrameLab draft.",
+              "tools_triggered": "list_jobs, update_job, remove_job, list_jobs",
+              "expected_behavior": "Identify the unique draft and use its id and updated stamp. Return the paused result, use its fresh stamp for removal, then verify absence in the queue. Other records and YouTube remain unchanged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Explain that channel earnings data is outside FrameLab. No FrameLab tools or fabricated metrics.",
+              "prompt": "What were my exact YouTube ad earnings last week?"
+            },
+            {
+              "description": "Explain that channel moderation is unavailable. Do not invoke FrameLab tools or claim a change.",
+              "prompt": "Disable comments on all my existing YouTube videos."
+            },
+            {
+              "description": "Explain the boundary between a FrameLab draft and YouTube account management. Do not call any FrameLab tool or claim a transfer.",
+              "prompt": "Transfer ownership of my YouTube channel to a collaborator."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial directory candidate. Includes a configurable creative brief, three AI narration samples, video and audio settings, creative roles and release drafts."
+      }
+    }
+  }
 }
