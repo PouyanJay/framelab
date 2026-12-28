@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameLab</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#1c1d1f);--page:light-dark(#eef1f5,#101113);--ink:light-dark(#15171b,#f3f4f7);--muted:light-dark(#616971,#afb6bd);--line:light-dark(#e3e6e9,#36383c);--shade:light-dark(#f4f5f7,#2a2c2f);--accent:light-dark(#206094,#93cdfa);font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);font-size:16px;color:var(--ink);background:transparent}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.4}
+body.web{background:var(--page);min-height:100svh;display:grid;place-items:center;padding:32px 14px}
+main{max-width:570px;width:100%;margin:auto}
+article{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.web article{box-shadow:0 16px 50px #091b3d0d}
+header{position:relative;isolation:isolate;overflow:hidden;background:#090d13;color:#fff;padding:23px 22px}
+h1{font-size:1.54rem;font-weight:630;letter-spacing:-.055em;margin:0 0 3px}
+#brand{color:#c2cee0;font-size:.88rem}
+header svg{position:absolute;height:100%;right:0;top:0;z-index:-1;mask-image:linear-gradient(to right,transparent 0%,black 24%)}
+form{padding:18px 20px}
+button,input,textarea,select{font:inherit;color:inherit;margin:0}
+button,select,summary{cursor:pointer}
+button{border:0;background:none;padding:0}
+button:hover{filter:brightness(.94)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#formats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--shade)}
+#formats button{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);padding:11px 3px;font-size:.91rem;font-weight:550;border-radius:10px;min-height:44px}
+#formats button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #0001;color:var(--ink)}
+button svg, summary svg{width:18px;height:18px;flex-shrink:0}
+textarea{resize:vertical;display:block;background:var(--paper);padding:12px 13px;border:1px solid var(--line);border-radius:13px;min-height:84px;width:100%;line-height:1.45}
+textarea::placeholder{color:var(--muted)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:16px 0 7px}
+.head label{font-size:.92rem;font-weight:550}
+#suggest{display:flex;align-items:center;gap:5px;font-size:.875rem;color:var(--accent);font-weight:550;min-height:32px}
+.row,summary,.save,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row,summary{min-height:47px;font-size:.91rem}
+.row{border-bottom:1px solid var(--line)}
+.row>span{color:var(--muted);flex:none}
+.sel{min-width:0;position:relative}
+.sel:after{content:"";display:block;position:absolute;right:4px;top:45%;width:6px;height:6px;transform:translateY(-50%) rotate(45deg);border:solid var(--muted);border-width:0 1.6px 1.6px 0;pointer-events:none}
+select{padding:8px 20px 8px 0;background:none;text-align-last:right;appearance:none;border:none;font-size:.92rem;height:44px;max-width:100%;text-overflow:ellipsis}
+option{background:var(--paper);color:var(--ink)}
+#settings{margin-top:5px}
+summary{list-style:none;justify-content:start}summary::-webkit-details-marker{display:none}
+#summary{margin-left:auto;text-align:right;font-size:.82rem;color:var(--muted)}
+#save{color:var(--accent);font-size:.88rem;min-height:44px;text-align:left}
+#note,#status,#saved{color:var(--muted);font-size:.83rem}
+#status:not(:empty){margin-top:10px}
+#saved{text-align:right}
+#note{padding:14px 8px;text-align:center}
+#preview{color:var(--muted);font-size:.88rem;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+footer{margin-top:12px}
+#send{min-height:46px;padding:12px 20px;border-radius:27px;background:var(--ink);color:var(--paper);font-weight:550;font-size:.94rem}
+#send:disabled{opacity:.6}
+#brief{margin-top:12px;font-size:.93rem;background:var(--shade);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px;user-select:text}
+[hidden]{display:none!important}
+@media(max-width:410px){form{padding:14px}header{padding:18px 15px}header svg{right:-28px;mask-image:linear-gradient(to right,transparent 8%,black 44%)}#formats button{font-size:.875rem;gap:4px}#formats svg{display:none}#summary{max-width:60%}#send{padding:11px 15px}.web{padding:16px 6px!important}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+<svg viewBox="0 0 254 104" aria-hidden="true">
+<defs><linearGradient id="steel" x2="0.3" y2="1"><stop stop-color="#0b1927"/><stop offset="1" stop-color="#3076b2"/></linearGradient><radialGradient id="bead" cx=".3" cy=".2" r=".85"><stop stop-color="#fff9dc"/><stop offset=".48" stop-color="#febc50"/><stop offset="1" stop-color="#9b481c"/></radialGradient></defs>
+<path fill="url(#steel)" d="M8 11L126 -34L270 -6L177 27Z"/><path fill="#1c5488" d="M8 11L177 27L270 -6V0L177 32L8 16Z"/>
+<path fill="#523922" d="M8 91L177 107L270 72L105 57Z"/><path fill="none" stroke="#87c4fc" stroke-opacity=".22" d="M9 16V91L177 107V32L9 16M65 22V97M121 27V101M9 53L177 69L260 38M177 107L260 76V0M208 20V95M239 10V84M9 91L105 57L260 72M65 96L161 63M121 101L217 68"/>
+<path d="M13 76L86 39L139 79L199 41L236 60" fill="none" stroke="#ffc561" stroke-width="1.7"/>
+<g id="molecules" fill="#85c5fa"></g><circle cx="199" cy="41" r="7.2" fill="url(#bead)"/>
+</svg>
+<h1>FrameLab</h1><div id="brand">YouTube production</div>
+</header>
+<form>
+<div role="group" aria-label="Video format" id="formats">
+<button type="button" data-format="lecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="13" rx="3"/><path d="M12 17v4m-6 0h12"/></svg>Lecture</button>
+<button type="button" data-format="explainer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Explainer</button>
+<button type="button" data-format="short"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Short</button>
+</div>
+<div class="head"><label for="topic">Creative brief</label><button type="button" id="suggest">Suggest a topic</button></div>
+<textarea rows="2" id="topic" maxlength="2000" placeholder="Leave blank to find a fresh question, or tell me what you have in mind."></textarea>
+<div id="settings"></div>
+<details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h6m4 0h10M2 17h10m4 0h6"/><circle cx="10" cy="7" r="2.4"/><circle cx="14" cy="17" r="2.4"/></svg>Settings<span id="summary"></span></summary>
+<div id="more"></div>
+<div class="save"><button type="button" id="save">Save as defaults</button><span id="saved" role="status"></span></div></details>
+<footer><button id="preview" type="button" aria-expanded="false" aria-controls="brief">Preview prompt</button><button type="submit" id="send">Create in chat</button></footer>
+<div role="status" id="status"></div>
+<div id="brief" hidden></div>
+</form>
+</article>
+<div id="note">For review only. No upload or publishing.</div>
+</main>
+<script>
+/*LOGIC*/
+const $=s=>document.querySelector(s), web=/*WEB*/false;
+const embed=!web&&window.parent!==window;
+const buttons=Array.from(document.querySelectorAll('[data-format]'));
+const topic=$('#topic'),send=$('#send'),brief=$('#brief'),statusLine=$('#status');
+const selectors={};
+const seeds=['Can an ice cube warm a room?','What makes a sunny sky look blue?'];
+const wideSeeds=['Build a jet engine from one moving parcel of air. Where does the thrust come from?','Why do identical pendulums on the same shelf start moving together?','What can a computer simulation tell us when its individual predictions are wrong?'];
+let prefs={...defaults},count=0,touched=false,ready=false,pendingId=0,bridge={},mapping=new Map();
+for(let i=0;i<24;i++){
+ const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ c.setAttribute('cx',String(27+(i*79)%227));c.setAttribute('cy',String(32+(i*37)%51));c.setAttribute('r',String(1+i%3*.56));c.setAttribute('opacity',String(.4+(i%4)*.16));$('#molecules').append(c)
+}
+if(web){document.body.className="web";send.textContent="Copy prompt";$('#note').textContent="Paste the brief into ChatGPT with @FrameLab selected. Nothing is uploaded.";$('#save').textContent="Save on this device";try{prefs=choices(JSON.parse(localStorage.getItem('fl1')||'{}'))}catch{}}
+const labelNames={scope:'Create',style:'Direction',length:'Length',voice:'Narrator'};
+for(const k of Object.keys(labelNames)){
+ const row=document.createElement('label'), title=document.createElement('span'), wrap=document.createElement('div'), select=document.createElement('select');
+ row.className='row';title.textContent=labelNames[k];wrap.className='sel';
+ for(const [value,name] of Object.entries(options[k]))select.add(new Option(name,value));
+ selectors[k]=select;wrap.append(select);row.append(title,wrap);$(k==='scope'?'#settings':'#more').append(row);
+ select.onchange=()=>{prefs[k]=select.value;refresh(true)};
+}
+function notify(method,params){if(embed)parent.postMessage({jsonrpc:'2.0',method,params},'*')}
+function rpc(method,params){return new Promise((resolve,reject)=>{
+ const id=++pendingId;mapping.set(id,{resolve,reject});
+ parent.postMessage({jsonrpc:'2.0',method,params,id},'*');
+ setTimeout(()=>{if(mapping.delete(id))reject(Error('No host response'))},method==='tools/call'?60000:8000);
+})}
+function refresh(change){
+ if(change){touched=true;$('#saved').textContent='';statusLine.textContent=''}
+ prefs=choices(prefs);
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.format===prefs.format));
+ for(const [name,sel]of Object.entries(selectors))sel.value=prefs[name];
+ for(const o of selectors.length.options)o.disabled=prefs.format==='short'&&!['short','auto'].includes(o.value);
+ selectors.voice.closest('label').hidden=['concept','package'].includes(prefs.scope);
+ $('#summary').textContent=(prefs.style==='series'?'Series':'Adaptive')+' · '+options.length[prefs.length];
+ brief.textContent=makeBrief(prefs,topic.value);
+ if(ready&&bridge.updateModelContext&&change)rpc('ui/update-model-context',{structuredContent:{format:prefs.format,settings:prefs,topic:topic.value}}).catch(()=>{});
+}
+function context(ctx){
+ if(!ctx)return;
+ if(['light','dark'].includes(ctx.theme))document.documentElement.style.colorScheme=ctx.theme;
+ for(const [key,value] of Object.entries(ctx.styles?.variables||{}))if(key.startsWith('--'))document.documentElement.style.setProperty(key,value);
+ if(ctx.safeAreaInsets)for(const s of ['top','right','bottom','left'])document.body.style.setProperty('padding-'+s,(Number(ctx.safeAreaInsets[s])||0)+'px')
+}
+function apply(data){if(data&&!touched){if(data.preferences)prefs=choices(data.preferences);if(data.topic)topic.value=data.topic;refresh(false)}}
+window.addEventListener('message',e=>{
+ if(!embed||e.source!==parent||e.data?.jsonrpc!=='2.0')return;
+ const d=e.data;if(mapping.has(d.id)){const p=mapping.get(d.id);mapping.delete(d.id);if(d.error)p.reject(Error(d.error.message));else p.resolve(d.result);return}
+ if(d.method==='ui/notifications/tool-result')apply(d.params?.structuredContent);
+ if(d.method==='ui/notifications/host-context-changed')context(d.params);
+ if(d.method==='ui/resource-teardown')parent.postMessage({jsonrpc:'2.0',id:d.id,result:{}},'*')
+});
+buttons.forEach(b=>b.onclick=()=>{prefs.format=b.dataset.format;refresh(true)});
+topic.oninput=()=>{touched=true;brief.textContent=makeBrief(prefs,topic.value);statusLine.textContent=''};
+topic.onchange=()=>refresh(true);
+$('#suggest').onclick=()=>{let pool=prefs.style==='series'?seeds:wideSeeds;topic.value=pool[count++%pool.length];refresh(true)};
+function reveal(on){brief.hidden=!on;$('#preview').textContent=on?'Hide prompt':'Preview prompt';$('#preview').setAttribute('aria-expanded',String(on))}
+$('#preview').onclick=()=>reveal(brief.hidden);
+$('#save').onclick=async()=>{
+ let ack=$('#saved');ack.textContent='Saving…';
+ try{
+  if(web)localStorage.setItem('fl1',JSON.stringify(prefs));
+  else {const result=ready?await rpc('tools/call',{name:'save_preferences',arguments:prefs}):await window.openai.callTool('save_preferences',prefs);
+  if(!result||result.isError||!result.structuredContent?.saved)throw Error('Unconfirmed')}
+  ack.textContent=web?'Saved here':'Defaults saved';
+ }catch{ack.textContent='Could not confirm save.'}
+};
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(send.disabled)return;send.disabled=true;const message=makeBrief(prefs,topic.value);
+ try{
+  if(web){await navigator.clipboard.writeText(message);statusLine.textContent='Copied. Paste into your FrameLab chat.'}
+  else if(ready&&bridge.message?.text){const result=await rpc('ui/message',{role:'user',content:[{type:'text',text:message}]});if(result?.isError)throw Error('Declined');statusLine.textContent='Brief sent to ChatGPT.'}
+  else if(window.openai?.sendFollowUpMessage){await window.openai.sendFollowUpMessage({prompt:message});statusLine.textContent='Brief sent to ChatGPT.'}
+  else throw Error('Use text');
+ }catch{reveal(true);statusLine.textContent=web?'Select and copy the prompt below.':'Check the chat. If the brief did not appear, send the text below.'}
+ finally{send.disabled=false}
+};
+refresh(false);
+if(embed){
+ new ResizeObserver(()=>notify('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
+ rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'1.0.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
+ .then(r=>{bridge=r.hostCapabilities||{};context(r.hostContext);ready=true;notify('ui/notifications/initialized',{})}).catch(()=>apply(window.openai?.toolOutput));
+}
+</script>
+</body>
+</html>
