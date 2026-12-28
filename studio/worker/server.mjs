@@ -1,5 +1,12 @@
 import {choices,defaults,schema,makeBrief,compact} from './creative.mjs';
 const uri='ui://framelab/workbench-v2.html';
+export const studioOrigin='https://studio.framelab.pouyan.ai';
+const panelMetadata={
+  ui:{domain:studioOrigin,prefersBorder:false,csp:{connectDomains:[],resourceDomains:[]}},
+  'openai/widgetCSP':{connect_domains:[],resource_domains:[],redirect_domains:[studioOrigin]},
+  'openai/ui':{preferredDisplayMode:'inline',availableDisplayModes:['inline','fullscreen']},
+  'openai/widgetDescription':'A configurable video brief, voice auditions, optional creative roles and release jobs.'
+};
 // Keep the icons on the origin serving the MCP endpoint. No account or token is required to fetch them.
 const iconRoot='https://framelab-pj.jahangiri-pouyan.chatgpt.site/icon/';
 const icons=[
@@ -18,11 +25,11 @@ const topic={type:'string',maxLength:2000};
 const tab={type:'string',enum:['brief','voice','video','agents','jobs']};
 add('show_studio','Open FrameLab','Open the settings panel or a named tab. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
 add('production_context','Read creative settings','Read production targets and the selected narrator. Use arguments as temporary overrides. Carry out the user’s creative brief with available ChatGPT tools. No rendering, schedule or upload happens in this call.',{topic,...schema});
-add('save_preferences','Save defaults','Save only the specified reusable settings, on explicit request. Per-video metadata stays in the draft.',schema,[],true);
+add('save_preferences','Save defaults','Replace only the specified reusable settings on explicit request. Per-video metadata stays in the draft.',schema,[],true,true);
 add('reset_preferences','Clear defaults','Clear my saved defaults only when explicitly requested. Does not change queued drafts.',{},[],true,true);
 add('create_job','Queue a draft','Save a production or YouTube release job for later review when asked. No publication or background process starts. Supply topic or title.',{topic,...schema},[],true);
 add('list_jobs','List drafts','List this user’s saved release and production jobs. Returns only metadata and creative briefs, never videos or credentials.');
-add('update_job','Edit release draft','Update an open job by ID. State is draft, ready or paused. No external action. Supply current revision stamp.',{id:jobKey,updated:jobKey,state:{type:'string',enum:['draft','ready','paused']},topic,...schema},['id','updated'],true);
+add('update_job','Edit release draft','Replace selected fields of an existing draft by ID. State is draft, ready or paused. Supply the current revision stamp. No upload occurs.',{id:jobKey,updated:jobKey,state:{type:'string',enum:['draft','ready','paused']},topic,...schema},['id','updated'],true,true);
 add('remove_job','Remove release draft','Delete the selected FrameLab record on explicit request. Does not delete or unschedule anything on YouTube.',{id:jobKey,updated:jobKey},['id','updated'],true,true);
 export function html(source,logic,web,assets={}){
  const webHead=web?`
@@ -130,7 +137,7 @@ export async function serve(request,DB,source,logic,assets={}){
  if(method==='resources/templates/list')return result({resourceTemplates:[]});
  if(method==='resources/read'){
   if(params?.uri!==uri)return error(-32002,'Unknown resource');
-  return result({contents:[{...resource,text:html(source,logic,false,assets),_meta:{ui:{prefersBorder:false,csp:{connectDomains:[],resourceDomains:[]}},'openai/ui':{preferredDisplayMode:'inline',availableDisplayModes:['inline','fullscreen']},'openai/widgetDescription':'A configurable video brief, voice auditions, optional creative roles and release jobs.'}}]})
+  return result({contents:[{...resource,text:html(source,logic,false,assets),_meta:panelMetadata}]})
  }
  if(method!=='tools/call')return error(-32601,'Method not found');
  try{return result(await invoke(params?.name,params?.arguments??{},DB,request.headers.get('oai-authenticated-user-id'),web))}

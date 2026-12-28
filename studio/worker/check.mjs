@@ -22,6 +22,15 @@ assert.deepEqual(tools.map(t=>t.name),['show_studio','production_context','save_
 for(const t of tools)for(const k of ['readOnlyHint','openWorldHint','destructiveHint'])assert.equal(typeof t.annotations[k],'boolean');
 const doc=(await rpc('resources/read',{uri:tools[0]._meta.ui.resourceUri})).contents[0];
 assert(!doc.text.includes('googleapis.com'));
+assert.equal(doc._meta.ui.domain,'https://studio.framelab.pouyan.ai');
+assert.deepEqual(doc._meta.ui.csp,{connectDomains:[],resourceDomains:[]});
+assert.deepEqual(doc._meta['openai/widgetCSP'].redirect_domains,[doc._meta.ui.domain]);
+for(const t of tools){
+  assert.equal(t.annotations.readOnlyHint,['show_studio','production_context','list_jobs'].includes(t.name),t.name);
+  assert.equal(t.annotations.destructiveHint,['save_preferences','reset_preferences','update_job','remove_job'].includes(t.name),t.name);
+  assert.equal(t.annotations.openWorldHint,false,t.name);
+}
+console.log('Verified widget domain, explicit external destination, and read, overwrite and delete annotations.');
 const discovered=(await rpc('server/discover')).serverInfo,initialized=(await rpc('initialize',{})).serverInfo;
 assert.deepEqual(discovered,initialized);
 assert.deepEqual(discovered.icons.map(i=>i.theme||'any'),['any','light','dark']);
