@@ -15,7 +15,7 @@ try {
     viewport: { width: 390, height: 844 },
     serviceWorkers: 'block',
   })
-  await context.route('**/*', async (route) => {
+  const serveOffline = async (route) => {
     const req = route.request()
     const url = new URL(req.url())
     if (url.origin !== ORIGIN) return route.abort()
@@ -51,7 +51,8 @@ try {
       headers,
       body: Buffer.from(await response.arrayBuffer()),
     })
-  })
+  }
+  await context.route('**/*', serveOffline)
   const tab = await context.newPage()
   tab.setDefaultTimeout(5000)
   const errors = []
@@ -74,8 +75,42 @@ try {
   })
   await tab.goto(ORIGIN + '/login')
   if (process.env.QA_DIR) await tab.screenshot({ path: process.env.QA_DIR + '/mobile.png' })
+  // A browser can reject the request without ever offering a passkey dialog.
+  // Exercise that state in the local test page, then retry with the virtual authenticator.
+  const sessions = []
+  tab.on('request', (request) => {
+    const path = new URL(request.url()).pathname
+    if (path.startsWith('/session/')) sessions.push(path)
+  })
+  await tab.evaluate(() => {
+    Object.defineProperty(navigator.credentials, 'create', {
+      configurable: true,
+      value: async () => {
+        throw new DOMException('No provider', 'NotAllowedError')
+      },
+    })
+  })
+  await tab.click('#create')
+  await tab.getByText('Passkey setup didn’t finish.').waitFor()
+  assert.match(await tab.innerText('#passkey-help'), /Safari or Chrome/)
+  assert.equal(await tab.isEnabled('#create'), true)
+  assert.deepEqual(sessions, ['/session/start'])
+  await tab.evaluate(() => {
+    delete navigator.credentials.create
+    Object.defineProperty(navigator, 'userActivation', {
+      configurable: true,
+      value: { isActive: false },
+    })
+  })
+  await tab.click('#create')
+  await tab.getByRole('button', { name: 'Save passkey' }).waitFor()
+  assert.equal(await tab.isHidden('#passkey-help'), true)
+  await tab.evaluate(() => {
+    delete navigator.userActivation
+  })
   await tab.click('#create')
   await tab.waitForURL(ORIGIN + '/')
+  assert.deepEqual(sessions, ['/session/start', '/session/start', '/session/verify'])
   await tab.waitForSelector('#account-link')
   await tab.click('[data-tab="jobs"]')
   await tab.waitForSelector('#screen')
@@ -114,13 +149,28 @@ try {
     resource: RESOURCE,
     scope: SCOPE,
   })
+  const blocked = await browser.newContext({ viewport: { width: 320, height: 640 } })
+  const page = await blocked.newPage()
+  await blocked.route('**/*', serveOffline)
+  page.setDefaultTimeout(5000)
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'PublicKeyCredential', { value: undefined })
+  })
+  await page.goto(ORIGIN + '/authorize?' + auth)
+  await page.click('#create')
+  await page.getByText('Passkeys are unavailable in this browser.').waitFor({ timeout: 5000 })
+  assert.match(await page.innerText('#passkey-help'), /ChatGPT Plugins/)
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  if (process.env.QA_DIR)
+    await page.screenshot({ path: process.env.QA_DIR + '/help.png', fullPage: true })
+  await blocked.close()
   await tab.goto(ORIGIN + '/authorize?' + auth)
   if (process.env.QA_DIR) await tab.screenshot({ path: process.env.QA_DIR + '/consent.png' })
   await tab.getByRole('button', { name: 'Allow access' }).click()
   await tab.getByText('Connected').waitFor()
   assert.deepEqual(errors, [])
   console.log(
-    'PASS virtual passkey enrollment, Jobs at 390px, sign-out, return to same account and consent at 1280px',
+    'PASS unavailable passkeys at 320px, interrupted signup, fresh tap, virtual passkey enrollment, Jobs at 390px, sign-out, return to same account and consent at 1280px',
   )
 } finally {
   await browser.close()

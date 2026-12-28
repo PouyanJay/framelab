@@ -19,6 +19,7 @@ a{color:#f3ad78;text-underline-offset:.25em}b,strong{color:#fff;overflow-wrap:an
 button,input,.action{display:block;width:100%;height:3.1rem;padding:0 1.1rem;border:0;border-radius:.85rem;font:inherit;font-weight:680;margin:.6rem 0}
 button,.action{display:grid;place-items:center;background:#202023;cursor:pointer;color:#fff;text-decoration:none}
 button.primary,.action{background:#ff964f;color:#140900}button:disabled{opacity:.55}
+[hidden]{display:none!important}#status:not(:empty){margin:.5rem 0}#passkey-help{color:#c7c4c1}
 button:hover,a:hover{filter:brightness(1.14)}:focus-visible{outline:2px solid #ffa877;outline-offset:3px}
 input{background:#111;border:1px solid #454546;color:white}summary{cursor:pointer;color:#b6b6bb}
 details{margin:1rem 0}footer,small{font-size:.885rem;color:#afacaa}footer{margin-top:2rem;display:flex;gap:1.15rem;flex-wrap:wrap}
@@ -33,12 +34,14 @@ footer a{color:inherit}form,section{margin:.55rem 0}output{color:#ffc08d}code{wo
 export function login(demo) {
   return page(
     'Open your studio',
-    `<p>Use a passkey to keep your settings and drafts together in ChatGPT and on the web.</p>
+    `<p>Use a passkey to keep your drafts in sync with ChatGPT.</p>
 <button id="signin" class="primary">Sign in with a passkey</button>
 <button id="create">Create a new studio</button>
-<small>A new studio starts empty. Keep your passkey in a synced password manager to sign in on another device. Your private beta drafts stay separate.</small>
+<output role="status" id="status"></output>
+<small id="passkey-help" hidden></small>
+<small id="setup-note">Creating a studio? Save its passkey on your device. Your private beta drafts stay separate.</small>
 ${demo ? '<details><summary>OpenAI reviewer access</summary><form id="review"><label>Review code<input type="password" id="review-key" autocomplete="off" required maxlength="128"></label><button>Open sample studio</button></form></details>' : ''}
-<output role="status" id="status"></output><script type="module" src="/sign-in.js"></script>`,
+<script type="module" src="/sign-in.js"></script>`,
   )
 }
 function label(user) {
