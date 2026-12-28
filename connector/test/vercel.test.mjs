@@ -41,6 +41,11 @@ vercelTest('Postgres grant expiration, paging, isolation and registration limits
   assert.equal((await create('192.0.2.2', '192.0.2.250')).status, 201)
 })
 vercelTest('Vercel publishes only public assets and exact discovery responses', async () => {
+  // The Vercel builder reads the API entry's package scope. Local Node can
+  // infer ESM even if the builder would convert the import to require().
+  const root = JSON.parse(readFileSync('../package.json', 'utf8'))
+  assert.equal(root.type, 'module')
+  assert.equal(root.engines.node, '24.x')
   const config = JSON.parse(readFileSync('../vercel.json', 'utf8'))
   assert.equal(config.outputDirectory, 'connector/dist/public')
   const { dispatch } = await import('../dist/handler.mjs')
