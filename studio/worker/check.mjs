@@ -3,7 +3,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {Script,runInNewContext} from 'node:vm';
-import {defaults,namedVoices,choices,makeBrief,schema} from './creative.mjs';
+import {defaults,namedVoices,choices,makeBrief,schema,presets,term} from './creative.mjs';
 const mem=new DatabaseSync(':memory:');
 for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())mem.exec(readFileSync('drizzle/'+f,'utf8'));
 const db={prepare(q){return {bind(...args){const stmt=mem.prepare(q);return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})}}}}};
@@ -25,6 +25,24 @@ assert(!doc.text.includes('googleapis.com'));
 for(const content of [doc.text,html(source,logic,true,assets)]){
  new Script(content.split('<script>')[1].split('</script>')[0]);assert(content.includes('function makeBrief'));assert(!/Pouyan|Rarefied|RGD-Part|__ART__/.test(content));assert(content.length>240000)
 }
+const page=html(source,logic,true,assets);
+assert(page.includes('href="/media/slate.svg"') && page.includes('/media/manrope.woff2'));
+assert(!doc.text.includes('href="/media/') && !page.includes('<!--WEB_HEAD-->'));
+assert(readFileSync('public/media/slate.svg').equals(readFileSync('public/favicon.svg')));
+for(const output of [doc.text,page]){
+ assert(!output.includes('<select') && output.includes('role="combobox"') && output.includes('role="listbox"'));
+ assert(output.includes('aria-activedescendant') && output.includes('aria-selected'));
+}
+// Every choice must round-trip through the same settings schema as the chat tool.
+let total=0;
+for(const [k,values] of Object.entries(presets)){
+ assert(source.includes("fld('"+k+"'"),k+' missing in studio');
+ for(const value of values){
+  assert(term(k,value).trim());
+  assert.equal(choices({[k]:value})[k],value); total++;
+ }
+}
+console.log('Checked the shared icon and',total,'options across',Object.keys(presets).length,'menus.');
 const sample=JSON.parse(assets.sounds);for(const name in namedVoices)assert(Buffer.from(sample[name],'base64').length>28000);
 assert.equal((await ok('show_studio',{tab:'voice'})).tab,'voice');
 assert((await ok('save_preferences',{format:'short',scope:'opening',voice:'mira',title:'private title'})).saved);

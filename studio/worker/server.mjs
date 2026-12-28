@@ -18,8 +18,15 @@ add('list_jobs','List drafts','List this user’s saved release and production j
 add('update_job','Edit release draft','Update an open job by ID. State is draft, ready or paused. No external action. Supply current revision stamp.',{id:jobKey,updated:jobKey,state:{type:'string',enum:['draft','ready','paused']},topic,...schema},['id','updated'],true);
 add('remove_job','Remove release draft','Delete the selected FrameLab record on explicit request. Does not delete or unschedule anything on YouTube.',{id:jobKey,updated:jobKey},['id','updated'],true,true);
 export function html(source,logic,web,assets={}){
- const substitutions={ '/*LOGIC*/':logic.replace(/^export /gm,''),'/*WEB*/false':String(web),'__ART__':assets.art||'','/*AUDIO*/{}':assets.sounds||'{}','/*CLIENT*/""':JSON.stringify(web?assets.clientId||'':''),'/*HOST*/""':JSON.stringify(assets.host||''),'/*UPLOAD*/':web?assets.upload||'':''};
- return source.replace(/\/\*LOGIC\*\/|\/\*WEB\*\/false|__ART__|\/\*AUDIO\*\/\{\}|\/\*CLIENT\*\/""|\/\*HOST\*\/""|\/\*UPLOAD\*\//g,x=>substitutions[x]);
+ const webHead=web?`
+ <meta name="theme-color" content="#000000">
+ <meta name="color-scheme" content="dark">
+ <link rel="icon" type="image/svg+xml" href="/media/slate.svg">
+ <link rel="apple-touch-icon" href="/media/slate-touch.png">
+ <link rel="preload" as="font" href="/media/manrope.woff2" type="font/woff2" crossorigin>
+ <style>@font-face{font-family:Manrope;src:url(/media/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>`:'';
+ const substitutions={ '<!--WEB_HEAD-->':webHead,'/*LOGIC*/':logic.replace(/^export /gm,''),'/*WEB*/false':String(web),'__ART__':assets.art||'','/*AUDIO*/{}':assets.sounds||'{}','/*CLIENT*/""':JSON.stringify(web?assets.clientId||'':''),'/*HOST*/""':JSON.stringify(assets.host||''),'/*UPLOAD*/':web?assets.upload||'':''};
+ return source.replace(/<!--WEB_HEAD-->|\/\*LOGIC\*\/|\/\*WEB\*\/false|__ART__|\/\*AUDIO\*\/\{\}|\/\*CLIENT\*\/""|\/\*HOST\*\/""|\/\*UPLOAD\*\//g,x=>substitutions[x]);
 }
 const answer=(structuredContent,text)=>({structuredContent,content:[{type:'text',text}]});
 async function invoke(name,args,db,owner,web){
