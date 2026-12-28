@@ -1,4 +1,4 @@
 interface:
   display_name: "FrameLab"
-  short_description: "Create a science video"
-  default_prompt: "Use FrameLab to find a surprising science question and make an original opening preview."
+  short_description: "Direct a video in ChatGPT"
+  default_prompt: "Open FrameLab and let me audition the narrators for my next video."
