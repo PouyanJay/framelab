@@ -24,9 +24,9 @@ FrameLab is a free video workspace for ChatGPT. Start with a question, a line of
 
 > Follow one raindrop from a rooftop to the river. Give me a 45-second vertical film. Let the sound change every time the surface changes. Hold the first line of narration until we hit the street.
 
-1. Paste the idea into **Brief**. Leave the visual direction open or describe a particular shot.
+1. Type or dictate your idea in **Brief**. Check the transcript before inserting it. Open **Customize** for format, length, style, audience, language and extras. If the prompt and settings disagree, choose which value to keep.
 2. In **Voice**, compare Ellis, Mira, and Reed. Playing a sample leaves the selected narrator in place.
-3. In **Video**, choose 9:16, 1080p, and 60 fps. Preview the brief, then choose **Copy brief** and paste it into ChatGPT.
+3. In **Video**, choose 9:16, 1080p, and 60 fps. Preview the brief, then choose **Copy for ChatGPT** and paste it into ChatGPT.
 4. Ask for just the opening five seconds. When the cut works, develop the rest in the same conversation.
 
 The connected version also opens these controls inside ChatGPT. Rendering, speech generation, and scheduling depend on the tools available in the chat. Export settings describe the intended result. Check the finished file before release.
@@ -53,6 +53,10 @@ The browser and the in-chat panel share a [settings schema](studio/worker/creati
 | Revise or remove a release | `update_job`, `remove_job` | Checks ownership and revision before writing |
 
 A release draft contains metadata. Saving one never starts a render, schedules a background job, or uploads a file. Removing a draft leaves YouTube unchanged.
+
+### Brief preferences
+
+The three-dot menu lets you refine a request in conversation or manage defaults without saving the current prompt. Customize remembers its open or closed state on supported devices. Speech recognition is optional. A browser may process audio through its speech service. FrameLab receives the text you choose to insert and does not store recordings. If microphone access is unavailable, use keyboard dictation.
 
 ### YouTube and privacy
 

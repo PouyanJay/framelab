@@ -217,6 +217,10 @@ test('independent OAuth connection and private Studio', async (t) => {
         )
       }
     }
+    assert.equal(init.serverInfo.version, '3.1.0')
+    assert.equal(widget.uri, 'ui://widget/framelab-v3-1.html')
+    const previous = 'ui://widget/framelab-v3.html'
+    assert.equal((await run('resources/read', { uri: previous })).contents[0].uri, previous)
     const legacy = 'ui://framelab/workbench-v2.html'
     assert.equal((await run('resources/read', { uri: legacy })).contents[0].uri, legacy)
     const stream = await good(

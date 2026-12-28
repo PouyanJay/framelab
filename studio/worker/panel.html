@@ -118,10 +118,123 @@ body.web main:has(#channel-desk){overflow:clip}
 .yt-visibility input{width:100%;height:100%}
 .yt-stack [data-remove-image]{display:block;margin-top:6px}
 body:has(#channel-desk) #login{display:none!important}
+/* Brief */
+.fl-icon{flex:none;width:19px;height:19px;vertical-align:middle}
+.fl-line,.brief-head,.fl-tools,.quiet,#preview,#send,#extras,#customize>summary,.resolve-card h3,#voice-input button,.fl-list button{display:flex;align-items:center;gap:9px}
+.fl-line,.brief-head{justify-content:space-between}
+.brief-head{margin:-8px 0 -8px}
+.brief-head label{font-size:1.025rem;letter-spacing:-.018em;font-weight:610}
+.quiet{border:0;background:transparent;justify-content:center;min-width:44px;min-height:44px;padding:6px;color:var(--muted)}
+.quiet:hover,.quiet:focus-visible{color:var(--fg);background:var(--well)}
+#brief-more{margin-right:-9px}
+#brief-more svg{width:22px;height:22px}
+#screen[data-panel=brief]{gap:14px}
+#composer{border:1px solid var(--line);border-radius:18px;padding:14px 14px 9px;transition:border-color .15s}
+.web #composer{background:#09090a}
+#composer:focus-within,.typed-value:focus-within{border-color:var(--accent)}
+#composer #idea{background:transparent;outline:none;margin:0;padding:0 2px;resize:none;width:100%;line-height:1.55;min-height:72px;border:none;font-size:1.025rem;font-weight:450;border-radius:0}
+#idea::placeholder{color:var(--muted)}
+.fl-tools{justify-content:flex-end;margin-top:4px;gap:8px}
+#surprise{font-size:.87rem;font-weight:550;gap:6px;padding-inline:10px}
+#surprise:hover{color:var(--accent)}
+.mic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--fg);background:var(--well)}
+.mic:hover{border-color:var(--accent);color:var(--accent)}
+.mic svg{width:21px;height:21px}
+#customize{border:0;padding:0;border-radius:0}
+#customize summary{list-style:none;cursor:pointer}
+#customize summary::-webkit-details-marker{display:none}
+#customize>summary{min-height:44px;margin:0;padding:0 2px;font-size:.94rem}
+#customize[open]>summary{margin-bottom:10px}
+#customize summary>svg:last-child{width:17px;height:17px;color:var(--muted);flex:none;margin-left:4px}
+#customize[open]>summary>svg:last-child{transform:rotate(180deg)}
+#fl-summary,#extras span{font-size:.82rem;font-weight:450;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;color:var(--muted)}
+#customize[open] #fl-summary{visibility:hidden}
+#customize.flagged>summary .fl-icon{color:var(--accent)}
+.brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.brief-grid>div{align-self:start}
+.brief-grid .picker{font-size:.94rem;font-weight:480;min-height:46px;text-align:left}
+.brief-grid .picker span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#extras{margin-top:10px;width:100%;justify-content:flex-start;min-height:49px}
+.style-add{border:0;background:transparent;padding:0;margin-top:10px}
+.style-add summary{color:var(--muted);font-size:.86rem;min-height:34px;padding-block:6px}
+.style-add summary:before{content:"+ ";font-size:1rem}
+.style-add[open] summary:before{content:"− "}
+.fl-free{position:relative;margin-top:9px}
+.fl-free label textarea{resize:none;padding:11px 51px 10px 12px;font-size:1rem;min-height:76px}
+.fl-free .mic{position:absolute;bottom:4px;right:4px;border:0;background:transparent}
+#resolve[hidden],#voice-input [hidden],#fl-sheet [hidden],.brief-mode #login{display:none!important}
+#resolve{display:grid;gap:12px}
+.resolve-card{padding:16px;border-radius:15px;background:color-mix(in srgb,var(--accent) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 27%,var(--bg))}
+.resolve-card h3{font-size:.99rem;letter-spacing:-.015em}
+.resolve-card h3 svg{color:var(--accent)}
+.replies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.replies button{display:grid;gap:1px;overflow-wrap:anywhere;justify-items:center;align-content:center}
+.replies button:hover,.picker.mismatch{border-color:var(--accent)}
+.replies small{font-size:.74rem;color:var(--muted);font-weight:450}
+footer .fl-line{gap:12px}
+#preview,#send{justify-content:center;min-height:46px;border-radius:12px}
+#send{min-width:42%;padding-inline:17px}
+#preview:hover{text-decoration:none;color:var(--fg)}
+#preview .fl-icon{width:18px}
+footer #brief-more{margin:0}
+#fl-sheet,#voice-input{width:min(420px,94%);max-height:90dvh;overflow:auto}
+#fl-sheet::backdrop,#voice-input::backdrop{background:rgba(0,0,0,.66)}
+#fl-sheet[open],#voice-input[open]{display:grid;gap:15px}
+#fl-sheet>* ,#voice-input>*{margin:0}
+#fl-sheet>.fl-line{margin:-8px -9px -5px 0}
+#fl-sheet h3,#voice-input h3{font-size:1.1rem}
+.fl-list{display:grid;gap:4px}
+.fl-list button{border:0;text-align:left;padding-inline:10px;overflow-wrap:anywhere;min-height:45px}
+.fl-list button:hover,.fl-list button:focus-visible{background:var(--well)}
+.fl-list button[aria-pressed=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+.fl-list.words{max-height:min(36dvh,310px);overflow:auto;overscroll-behavior:contain}
+.words button{justify-content:space-between}
+.words svg{width:17px}
+.typed-value{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:2px}
+.typed-value input{border:none;background:none!important;outline:none}
+.typed-value .mic{background:none;border:0}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.checks label{flex-direction:row;gap:9px;align-items:center;min-height:43px;cursor:pointer}
+.checks input{flex:none}
+#voice-input button{justify-content:center}
+#voice-input .primary{min-width:50%}
+#mic-live{max-height:35dvh;overflow:auto;color:var(--fg)}
+#extra-error:empty,#mic-hint:empty,#mic-live:empty{display:none}
+.listening{display:flex;align-items:center;gap:4px;min-height:42px}
+.listening i{width:3px;height:20px;border-radius:2px;background:var(--accent);animation:pulse .85s infinite alternate}
+.listening i:nth-child(2n){animation-delay:-.55s;height:30px}
+.listening i:nth-child(3){animation-delay:-.28s}
+.listening span{margin-left:10px}
+@keyframes pulse{from{transform:scaleY(.32)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.listening i{animation:none}}
+@media(max-width:520px){
+ #surprise span{display:none}
+ #surprise .fl-icon{width:22px;height:22px}
+ .brief-grid{gap:12px 10px}
+ .brief-grid .picker{font-size:.865rem}
+ #composer{padding:12px 10px 8px}
+ #preview,#send{font-size:.85rem}
+ footer .fl-line{gap:6px}
+ #send{padding-inline:12px}
+ #extras span{font-size:.78rem}
+}
+@media(max-width:410px){
+ #preview span{display:none}
+ #preview{min-width:44px}
+ #send{flex:1}
+ .brief-grid{grid-template-columns:1fr}
+ #fl-summary{font-size:.76rem}
+ .checks{grid-template-columns:1fr}
+}
+@media(max-width:350px){
+ #send .fl-icon{display:none}
+ #extras span{max-width:40%}
+ .brief-head label{font-size:.925rem}
+}
 </style></head>
 <body><main><header><div><h1>FrameLab</h1><p>From an idea to a video.</p></div></header>
 <nav aria-label="Studio"></nav><section id="screen"></section>
-<footer><div class="row"><button class="fill" id="discuss">Explain in chat</button><button class="primary fill" id="send"></button></div><div class="row"><button class="flat" id="preview">Preview brief</button><button class="flat" id="save">Save defaults</button><button class="flat" id="clear">Clear defaults</button></div><p id="mode" class="mini"></p></footer>
+<footer></footer>
 <div class="row" style="margin:0 4%" id="login" hidden><a class="link" target="_top" href="/signin-with-chatgpt?return_to=%2F">Sign in with ChatGPT to save your work ↗</a></div><textarea id="prompt" rows="8" aria-label="Editable prompt" hidden></textarea><output role="status" id="msg"></output></main>
 <div id="choices" role="listbox" hidden></div>
 <dialog id="review"></dialog><dialog id="confirm"><p></p><div class="row"><button id="no">Cancel</button><button id="yes">Confirm</button></div></dialog>
@@ -131,7 +244,7 @@ body:has(#channel-desk) #login{display:none!important}
 const web=/*WEB*/false,clientID=/*CLIENT*/"",host=/*HOST*/"",sounds=/*AUDIO*/{};
 const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const area=$('#screen'),tabs={brief:'Brief',voice:'Voice',video:'Video',agents:'Agents',jobs:'Jobs',channel:'Channel'},tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
-let tab='brief',topic='',p={...defaults,zone:tz},roles=[],jobs=[],current=null,dirty=false,interacted=false,bridge,ready=false,seq=0,read=false,msgTimer,dialogMode=false;
+let tab='brief',topic='',p={...defaults,zone:tz},roles=[],jobs=[],current=null,dirty=false,interacted=false,bridge,ready=false,seq=0,read=false,msgTimer;
 const channelLanding=web&&(location.hash==='#channel'||new URLSearchParams(location.search).get('view')==='channel');
 const jobsLanding=web&&(location.hash==='#jobs'||new URLSearchParams(location.search).get('view')==='jobs');
 const pending=new Map(),note=t=>{clearTimeout(msgTimer);$('#msg').textContent=t;msgTimer=setTimeout(()=>$('#msg').textContent='',12500)};
@@ -148,7 +261,7 @@ async function call(name,args={}){
  if(!result?.structuredContent||result.isError)throw Error(result?.content?.[0]?.text||'Could not confirm. Refresh before retrying.');
  return result.structuredContent
 }
-function setup(data){if(!data?.preferences||interacted)return;p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;topic=data.topic||'';tab=channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief';hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
+function setup(data){if(!data?.preferences||interacted)return;p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;adoptTopic(data.topic||'');tab=channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief';hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
 function hydrate(){roles=p.roles?JSON.parse(p.roles):roleSamples.map(([name,task])=>({name,task,active:false}))}
 function ctx(c){if(!c)return;if(['light','dark'].includes(c.theme))document.documentElement.style.colorScheme=c.theme;
  if(c.safeAreaInsets)for(const s of ['top','right','bottom','left'])document.body.style.setProperty('padding-'+s,(Number(c.safeAreaInsets[s])||0)+'px')}
@@ -157,11 +270,11 @@ function onHost(e){
  if(pending.has(d.id)){const cb=pending.get(d.id);pending.delete(d.id);return d.error?cb.reject(Error(d.error.message)):cb.resolve(d.result)}
  if(d.method==='ui/notifications/tool-result')setup(d.params?.structuredContent);
  if(d.method==='ui/notifications/host-context-changed')ctx(d.params);
- if(d.method==='ui/resource-teardown'){stop();parent.postMessage({jsonrpc:'2.0',id:d.id,result:{}},'*')}
+ if(d.method==='ui/resource-teardown'){stopDictation();stop();parent.postMessage({jsonrpc:'2.0',id:d.id,result:{}},'*')}
 }
 function targets(){if(p.mode!=='Creative lead'||p.roles)p.roles=JSON.stringify(roles);return choices(p)}
-function promptText(){return (dialogMode?'Help me refine this idea in conversation. Ask one useful question at a time and wait to produce anything until I say go. Treat the following as draft notes.\n\n':'')+makeBrief(targets(),topic)}
-function preview(v){$('#prompt').hidden=false;$('#prompt').value=v;$('#preview').textContent='Hide brief'}
+function promptText(discuss=false){return (discuss?'Help me refine this idea in conversation. Ask one useful question at a time and wait to produce anything until I say go. Treat the following as draft notes.\n\n':'')+makeBrief(targets(),topic,{discuss})}
+function preview(v){$('#prompt').hidden=false;$('#prompt').value=v;previewLabel();$('#prompt').focus();$('#prompt').scrollIntoView({block:'nearest'})}
 async function send(v){
  try{
  if(web){await navigator.clipboard.writeText(v);note('Copied. Paste into your FrameLab chat.');return}
@@ -293,19 +406,253 @@ window.visualViewport?.addEventListener('resize',positionMenu);
 window.visualViewport?.addEventListener('scroll',positionMenu);
 
 function fld(k,title,hint='',kind='text'){
- const a=' data-key="'+k+'"',v=k==='topic'?topic:p[k],label='<label><span>'+title,attr=' maxlength="'+(texts[k]||2000)+'" placeholder="'+esc(hint)+'"';
+ const a=' data-key="'+k+'"',v=k==='topic'?topic:p[k],label='<label><span>'+title,attr=' maxlength="'+(texts[k]||4000)+'" placeholder="'+esc(hint)+'"';
  if(presets[k])return picker(k,title,v);
  if(ranges[k]){const [lo,hi,step]=ranges[k];return label+'<output id="n-'+k+'">'+num(k)+'</output></span><input type="range" aria-label="'+esc(title)+'"'+a+' min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+v+'"></label>'}
  return label+'</span>'+(kind==='area'?'<textarea'+a+attr+' rows="'+(k==='description'?5:3)+'">'+esc(v)+'</textarea>':'<input'+a+attr+' value="'+esc(v)+'">')+'</label>'
 }
-function briefView(){
- return fld('topic','What do you want to make?','A 45-second film following one raindrop into a city…','area')+
- '<div class="row"><button id="surprise">Find a topic for me</button><span class="meta">'+esc(p.resolution)+' · '+esc(p.fps)+' fps · '+esc(term('voice',p.voice))+'</span></div>'+
- grid(fld('format','Format'),fld('scope','Deliverable'),fld('length','Length'),fld('style','Visual style'))+
- (p.format==='custom'?fld('customFormat','Describe your format'):'')+(p.length==='custom'?fld('duration','Running time','12 minutes, in two acts'):'')+
- fld('direction','In your own words','Anything goes. Share a reference, break a preset or explain an idea.','area')+
- more('Audience, language & extras',grid(fld('audience','Audience','Curious beginners'),fld('language','Language')),fld('deliver','Other deliverables','A cover and a companion exercise'),fld('styleNote','Visual direction','An architectural cutaway in pencil','area'))
+// Hugeicons free stroke icons, MIT (media/hugeicons-license.txt).
+const glyphs={"mic":"<path d=\"M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z\"/><path d=\"M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22\"/>","lamp":"<path d=\"M17.2916 16C18.9525 14.5341 20 12.3894 20 10C20 5.58173 16.4182 2 12 2C7.58173 2 4 5.58173 4 10C4 12.3894 5.04751 14.5341 6.70836 16\"/><path d=\"M12 11V16\"/><path d=\"M8.5 19H15.5\"/><path d=\"M10 22H14\"/>","eye":"<path d=\"M2 8C2 8 6.47715 3 12 3C17.5228 3 22 8 22 8\"/><path d=\"M21.544 13.045C21.848 13.4713 22 13.6845 22 14C22 14.3155 21.848 14.5287 21.544 14.955C20.1779 16.8706 16.6892 21 12 21C7.31078 21 3.8221 16.8706 2.45604 14.955C2.15201 14.5287 2 14.3155 2 14C2 13.6845 2.15201 13.4713 2.45604 13.045C3.8221 11.1294 7.31078 7 12 7C16.6892 7 20.1779 11.1294 21.544 13.045Z\"/><path d=\"M15 14C15 12.3431 13.6569 11 12 11C10.3431 11 9 12.3431 9 14C9 15.6569 10.3431 17 12 17C13.6569 17 15 15.6569 15 14Z\"/>","copy":"<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\"/><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\"/>","more":"<path d=\"M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z\"/>","yes":"<path d=\"M5 14L8.5 17.5L19 6.5\"/>","stop":"<path d=\"M4 12C4 8.72077 4 7.08116 4.81382 5.91891C5.1149 5.48891 5.48891 5.1149 5.91891 4.81382C7.08116 4 8.72077 4 12 4C15.2792 4 16.9188 4 18.0811 4.81382C18.5111 5.1149 18.8851 5.48891 19.1862 5.91891C20 7.08116 20 8.72077 20 12C20 15.2792 20 16.9188 19.1862 18.0811C18.8851 18.5111 18.5111 18.8851 18.0811 19.1862C16.9188 20 15.2792 20 12 20C8.72077 20 7.08116 20 5.91891 19.1862C5.48891 18.8851 5.1149 18.5111 4.81382 18.0811C4 16.9188 4 15.2792 4 12Z\"/>","close":"<path d=\"M18.9991 19L5 5.00098\"/><path d=\"M19 5L5.00092 18.999\"/>","edit":"<path d=\"M2.99982 12.0002H10.9998\"/><path d=\"M13.9998 5.00015L20.9998 5.00015\"/><path d=\"M11.9998 19.0002L20.9998 19.0002\"/><path d=\"M2.99982 5.00015H9.99982M9.99982 5.00015V3.00015M9.99982 5.00015V7.00015\"/><path d=\"M2.99982 19.0002H7.99982M7.99982 19.0002V17.0002M7.99982 19.0002V21.0002\"/><path d=\"M14.9998 12.0002L20.9998 12.0002M14.9998 12.0002V10.0002M14.9998 12.0002V14.0002\"/>","plus":"<path d=\"M12 4V20M20 12H4\"/>","send":"<path d=\"M21.0477 3.05293C18.8697 0.707363 2.48648 6.4532 2.50001 8.551C2.51535 10.9299 8.89809 11.6617 10.6672 12.1581C11.7311 12.4565 12.016 12.7625 12.2613 13.8781C13.3723 18.9305 13.9301 21.4435 15.2014 21.4996C17.2278 21.5892 23.1733 5.342 21.0477 3.05293Z\"/><path d=\"M11.4999 12.5L14.9999 9\"/>","choice":"<path d=\"M6 8C7.10457 8 8 7.10457 8 6C8 4.89543 7.10457 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z\"/><path d=\"M12 20C13.1046 20 14 19.1046 14 18C14 16.8954 13.1046 16 12 16C10.8954 16 10 16.8954 10 18C10 19.1046 10.8954 20 12 20Z\"/><path d=\"M18 8C19.1046 8 20 7.10457 20 6C20 4.89543 19.1046 4 18 4C16.8954 4 16 4.89543 16 6C16 7.10457 16.8954 8 18 8Z\"/><path d=\"M6.01734 8.74067C6.01734 10.4142 5.77537 12.1995 9.22051 11.9855H12.0053M17.9929 8.57617C18.1259 11.9855 16.9199 11.7648 15.7861 11.9855H12.0053M12.0053 15.7001V11.9855\"/>","chat":"<path d=\"M16 22C12.6863 22 10 19.3137 10 16C10 12.6863 12.6863 10 16 10C19.3137 10 22 12.6863 22 16C22 16.8449 21.8966 17.6171 21.6091 18.3339C21.1679 19.4341 21.2535 20.3731 22 21.3684C21.1401 21.7881 19.8728 21.7739 19.1579 21.0984C18.2401 21.6683 17.1598 22 16 22Z\"/><path d=\"M8 19.5C7.38818 19.2825 6.80668 18.9851 6.26316 18.6476C5.19084 19.6608 3.28981 19.6821 2 19.0526C3.11974 17.5596 3.24821 16.1512 2.58633 14.5009C2.1551 13.4257 2 12.2673 2 11C2 6.02944 6.02944 2 11 2C14.7292 2 18.1345 4.26806 19.5 7.5\"/>","save":"<path d=\"M8 22V19C8 17.1144 8 16.1716 8.58579 15.5858C9.17157 15 10.1144 15 12 15C13.8856 15 14.8284 15 15.4142 15.5858C16 16.1716 16 17.1144 16 19V22\"/><path d=\"M10 7H14\"/><path d=\"M3 11.8584C3 7.28199 3 4.99376 4.38674 3.54394C4.43797 3.49038 4.49038 3.43797 4.54394 3.38674C5.99376 2 8.28199 2 12.8584 2C13.943 2 14.4655 2.00376 14.9628 2.18936C15.4417 2.3681 15.8429 2.70239 16.6452 3.37099L18.8411 5.20092C19.9027 6.08561 20.4335 6.52795 20.7168 7.13266C21 7.73737 21 8.42833 21 9.81025V13C21 16.7497 21 18.6246 20.0451 19.9389C19.7367 20.3634 19.3634 20.7367 18.9389 21.0451C17.6246 22 15.7497 22 12 22C8.25027 22 6.3754 22 5.06107 21.0451C4.6366 20.7367 4.26331 20.3634 3.95491 19.9389C3 18.6246 3 16.7497 3 13V11.8584Z\"/>","reset":"<path d=\"M20.4879 15C19.2524 18.4956 15.9187 21 12 21C7.02943 21 3 16.9706 3 12C3 7.02943 7.02943 3 12 3C15.7292 3 18.9286 5.26806 20.2941 8.5\"/><path d=\"M15 9H18C19.4142 9 20.1213 9 20.5607 8.56066C21 8.12132 21 7.41421 21 6V3\"/>"};
+const glyph=k=>'<svg class="fl-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+glyphs[k]+'</svg>';
+const audiences=['General audience','Curious beginners','High school students','University students','Advanced learners','Professionals','Researchers','Experts','Children']
+const languages='English|Spanish|French|Persian|Arabic|Chinese (Mandarin)|German|Portuguese|Italian|Japanese|Korean|Hindi|Bengali|Dutch|Greek|Hebrew|Indonesian|Polish|Punjabi|Russian|Swedish|Tamil|Thai|Turkish|Ukrainian|Urdu|Vietnamese|Multilingual'.split('|')
+const extras=['Thumbnail','Chapters','Study guide','Transcript','Quiz','Exercises','Short trailer','YouTube description','Source list']
+const storageKey='framelab.brief.customize'
+function recall(key){try{return window.localStorage.getItem(key)}catch{return null}}
+function remember(key,v){try{window.localStorage.setItem(key,v)}catch{}}
+let expanded=(recall(storageKey)??window.openai?.widgetState?.customize)==='open'
+function rememberCustomize(e){
+ if(!e.currentTarget.isConnected||e.currentTarget.open===expanded)return
+ expanded=e.currentTarget.open
+ const state=expanded?'open':'closed'
+ remember(storageKey,state)
+ try{window.openai?.setWidgetState?.({...window.openai.widgetState,customize:state})?.catch?.(()=>{})}catch{}
 }
+function adoptTopic(value){
+ topic=[value,p.direction].filter(Boolean).join('\n\n')
+ p.direction=''
+}
+const moreButton='<button id="brief-more" type="button" aria-label="More brief actions" title="More brief actions" aria-haspopup="dialog" class="quiet">'+glyph('more')+'</button>'
+const sheet=document.createElement('dialog')
+sheet.id='fl-sheet'
+sheet.setAttribute('aria-labelledby','sheet-label')
+document.body.append(sheet)
+function showSheet(title,content){
+ dismiss()
+ sheet.innerHTML='<div class="fl-line"><h3 id="sheet-label">'+esc(title)+'</h3><button type="button" class="quiet" id="sheet-close" aria-label="Close">'+glyph('close')+'</button></div>'+content
+ $('#sheet-close').onclick=()=>sheet.close()
+ if(!sheet.open)sheet.showModal()
+}
+function showActions(){
+ showSheet('Brief actions','<div class="fl-list">'+[
+  ['discuss','chat',web?'Copy a request to refine in chat':'Refine in chat'],
+  ['save','save','Save as my defaults'],['clear','reset','Reset saved defaults']
+ ].map(([id,ic,title])=>'<button id="'+id+'">'+glyph(ic)+title+'</button>').join('')+'</div>'+/*ACCOUNT*/''+
+ (web&&!$('#login').hidden?'<p><a class="link" href="'+esc($('#login a').getAttribute('href'))+'" target="_top">'+esc($('#login a').textContent)+'</a> to manage defaults.</p>':'')+'<p class="mini">Your prompt stays with this project.</p>')
+ $('#discuss').onclick=guard(()=>{sheet.close();return send(promptText(true))})
+ $('#save').onclick=guard(async()=>{
+   if(!validateBrief(false))return
+   const save=targets()
+   for(const k of [...jobFields,'direction'])delete save[k]
+   await call('save_preferences',save)
+   sheet.close();note('Saved your defaults. Your prompt is unchanged.')
+ })
+ $('#clear').onclick=guard(async()=>{
+  sheet.close()
+  if(!await ask('Reset saved defaults for future projects? Your current brief and saved drafts will stay as they are.'))return
+  await call('reset_preferences');note('Saved defaults reset.')
+ })
+ if(web&&!$('#login').hidden){$('#save').disabled=true;$('#clear').disabled=true}
+}
+const microphone=(k,title)=>'<button type="button" class="quiet mic" data-dictate="'+k+'" aria-label="Dictate '+esc(title)+'" title="Dictate '+esc(title)+'">'+glyph('mic')+'</button>'
+function manualField(k,label,hint){
+ return '<div class="fl-free">'+fld(k,label,hint,'area')+microphone(k,label)+'</div>'
+}
+function wordPicker(k,label){
+ return '<div class="field"><label id="label-'+k+'" for="pick-'+k+'">'+label+'</label><button class="picker" id="pick-'+k+'" aria-haspopup="dialog" aria-labelledby="label-'+k+' value-'+k+'" type="button"><span id="value-'+k+'">'+esc(p[k]||'Choose for me')+'</span>'+chevron+'</button></div>'
+}
+function pickWords(k,label,values){
+ const raw=values.includes(p[k])?'':p[k]
+ showSheet(label,'<div class="typed-value"><input type="text" id="choose-word" placeholder="Search or type your own" maxlength="'+texts[k]+'" aria-label="Search or enter a custom '+label.toLowerCase()+'" value="'+esc(raw)+'">'+microphone('choose-word',label)+'</div><div class="fl-list words"></div><button class="flat" id="word-reset">Choose for me</button>')
+ const input=$('#choose-word'),menu=sheet.querySelector('.words')
+ function set(v){p[k]=v;edited();sheet.close();render();$('#pick-'+k).focus({preventScroll:true})}
+ function filter(){
+  const t=input.value.trim(),opts=values.filter(x=>x.toLowerCase().includes(t.toLowerCase()))
+  if(t&&!opts.some(x=>x.toLowerCase()===t.toLowerCase()))opts.unshift(t)
+  menu.innerHTML=opts.map((v,i)=>'<button type="button" data-option="'+i+'" aria-pressed="'+(v===p[k])+'"><span>'+esc(!values.includes(v)?'Use “'+v+'”':v)+'</span>'+(p[k]===v?tick:'')+'</button>').join('')
+  for(const b of menu.querySelectorAll('button'))b.onclick=()=>set(opts[+b.dataset.option])
+  menu.scrollTop=0
+ }
+ input.oninput=filter
+ input.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&input.value.trim()){e.preventDefault();menu.firstElementChild?.click()}else if(e.key==='ArrowDown'){e.preventDefault();menu.firstElementChild?.focus()}}
+ $('#word-reset').onclick=()=>set('')
+ sheet.querySelector('[data-dictate]').onclick=()=>dictate(input)
+ filter();input.focus();input.select()
+}
+function pickExtras(){
+ const saved=p.deliver.split('\n')
+ const custom=saved.filter(x=>!extras.includes(x)).join('\n')
+ showSheet('Add extras','<div class="checks">'+extras.map((v,i)=>'<label><input type="checkbox" value="'+i+'" '+(saved.includes(v)?'checked':'')+'>'+esc(v)+'</label>').join('')+'</div><div class="fl-free"><label>Other deliverables<textarea id="extra-custom" rows="2" maxlength="450" placeholder="Describe anything else">'+esc(custom)+'</textarea></label>'+microphone('extra-custom','other deliverables')+'</div><p id="extra-error" role="alert"></p><button class="primary" id="extra-done">Done</button>')
+ sheet.querySelector('[data-dictate]').onclick=()=>dictate($('#extra-custom'))
+ $('#extra-done').onclick=()=>{
+  const result=[...$$('.checks input:checked').map(x=>extras[+x.value]),$('#extra-custom').value.trim()].filter(Boolean).join('\n')
+  if(result.length>texts.deliver){$('#extra-error').textContent='Shorten the extras by '+(result.length-texts.deliver)+' characters.';return}
+  p.deliver=result;edited();sheet.close();render();$('#extras').focus({preventScroll:true})
+ }
+}
+function briefView(){
+ const custom=(key,v,field,title,hint)=>p[key]===v?manualField(field,title,hint):''
+ return '<div class="brief-head"><label for="idea">What do you want to make?</label>'+moreButton+'</div>'+
+ '<div id="composer"><textarea id="idea" rows="2" data-key="topic" maxlength="4000" placeholder="Describe your idea, add a reference, or tell me what to try…">'+esc(topic)+'</textarea>'+
+ '<div class="fl-tools"><button id="surprise" type="button" class="quiet" aria-label="Find a topic for me" title="Find a topic for me">'+glyph('lamp')+'<span>Find a topic</span></button>'+microphone('topic','prompt')+'</div></div>'+
+ '<details id="customize" '+(expanded?'open':'')+'><summary>'+glyph('edit')+'Customize<span id="fl-summary"></span>'+chevron+'</summary>'+
+ '<div class="brief-grid"><div>'+fld('format','Format')+custom('format','custom','customFormat','Custom format','A field experiment')+'</div>'+
+ '<div>'+fld('scope','Deliverable')+custom('scope','custom','customScope','Custom deliverable','A narrated lesson plan')+'</div>'+
+ '<div>'+fld('length','Length')+custom('length','custom','duration','Running time','45 seconds')+'</div>'+
+ '<div>'+fld('style','Visual style')+custom('style','bespoke','styleNote','Visual direction','Architectural cutaway in pencil')+'</div>'+
+ wordPicker('audience','Audience')+wordPicker('language','Language')+'</div>'+
+ (p.style!=='bespoke'?'<details class="style-add" '+(p.styleNote?'open':'')+'><summary>Visual direction</summary>'+manualField('styleNote','Style notes','A reference, camera angle or color palette')+'</details>':'')+
+ '<button id="extras">'+glyph('plus')+'Add extras<span>'+esc(p.deliver.replaceAll('\n',' · ')||'Thumbnail, chapters, study guide')+'</span></button></details>'+
+ '<section id="resolve" aria-live="polite" hidden></section>'
+}
+function autoSize(el){el.style.height='auto';el.style.height=Math.min(320,el.scrollHeight+2)+'px'}
+function reviewSettings(){
+ if(tab!=='brief'||!$('#resolve'))return
+ $('#fl-summary').textContent=[p.format==='custom'?(p.customFormat||'Custom'):term('format',p.format),p.length==='custom'?p.duration:p.length==='auto'?'':term('length',p.length),p.language].filter(Boolean).join(' · ')
+ const issues=briefConflicts(p,topic),box=$('#resolve')
+ for(const el of $$('.mismatch'))el.classList.remove('mismatch')
+ $('#customize').classList.toggle('flagged',issues.length>0)
+ for(const x of issues)$('#pick-'+x.k)?.classList.add('mismatch')
+ const signature=JSON.stringify(issues)
+ if(box.dataset.conflicts===signature)return
+ box.dataset.conflicts=signature;box.hidden=!issues.length
+ box.innerHTML=issues.map((x,i)=>'<div class="resolve-card"><h3>'+glyph('choice')+'Which '+x.label+' should we use?</h3><div class="replies"><button data-side="prompt" data-issue="'+i+'"><small>Prompt</small>'+esc(x.word)+'</button><button data-side="settings" data-issue="'+i+'"><small>Settings</small>'+esc(x.setting)+'</button></div></div>').join('')
+ for(const b of box.querySelectorAll('button'))b.onclick=guard(()=>{
+  const x=issues[+b.dataset.issue],useWords=b.dataset.side==='prompt'
+  const result=resolveBriefConflict(p,topic,x,useWords)
+  p=result.preferences;topic=result.topic;edited();render()
+  const next=$('#resolve button')||$('#idea')
+  next.focus({preventScroll:true});next.scrollIntoView({block:'nearest'})
+  note(useWords?'Setting updated to match your prompt.':'Prompt updated to match your setting.')
+ })
+}
+function validateBrief(check=true){
+ const incomplete=[['format','custom','customFormat'],['scope','custom','customScope'],['length','custom','duration'],['style','bespoke','styleNote']].find(([k,v,key])=>p[k]===v&&!p[key].trim())
+ if(!incomplete&&(!check||!briefConflicts(p,topic).length))return true
+ sheet.close()
+ if(tab!=='brief'){tab='brief';stop();render()}
+ if(incomplete){
+   $('#customize').open=true
+   const target=$('[data-key="'+incomplete[2]+'"]')
+   target?.focus();target?.scrollIntoView({block:'center'})
+   note('Complete this custom setting or choose a preset.')
+ }else{
+   reviewSettings();$('#resolve button')?.focus();$('#resolve').scrollIntoView({block:'center'})
+ }
+ return false
+}
+function bindBrief(){
+ $('#customize').ontoggle=rememberCustomize
+ $('#pick-audience').onclick=()=>pickWords('audience','Audience',audiences)
+ $('#pick-language').onclick=()=>pickWords('language','Language',languages)
+ $('#extras').onclick=pickExtras
+ $('#idea').oncompositionend=reviewSettings
+ autoSize($('#idea'))
+ for(const b of area.querySelectorAll('[data-dictate]')){
+  const el=area.querySelector('[data-key="'+b.dataset.dictate+'"]')
+  b.onclick=()=>dictate(el)
+ }
+ $('#surprise').onclick=guard(()=>send('Suggest one original video topic with a strong visual payoff. Use any notes below as context. Pitch only and wait for my choice. Do not produce a video.\n'+makeBrief({...targets(),scope:'concept'},topic,{discuss:true})))
+ reviewSettings()
+}
+// Dictation uses the browser's speech service. Only confirmed text is inserted.
+const voiceDialog=document.createElement('dialog')
+voiceDialog.id='voice-input'
+voiceDialog.setAttribute('aria-labelledby','voice-label')
+document.body.append(voiceDialog)
+let stopDictation=()=>{},micNoticeSeen=false
+function dictate(input){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
+ const allowed=document.permissionsPolicy||document.featurePolicy
+ const possible=Recognition&&window.isSecureContext&&(!allowed?.allowsFeature||allowed.allowsFeature('microphone'))
+ const start=input.selectionStart??input.value.length,end=input.selectionEnd??start
+ const original=input.value
+ let recognition,closed=false,stopping=false,timer,confirmed='',partial=''
+ const title='<h3 id="voice-label">Dictate</h3>'
+ const focus=()=>{if(input.isConnected){input.focus();input.setSelectionRange(start,end)}}
+ const cancel=()=>{
+  if(closed)return
+  closed=true;clearTimeout(timer)
+  if(recognition){recognition.onend=recognition.onerror=recognition.onresult=null;try{recognition.abort()}catch{}}
+  voiceDialog.close();voiceDialog.replaceChildren();focus()
+ }
+ stopDictation=cancel
+ voiceDialog.oncancel=e=>{e.preventDefault();cancel()}
+ const set=(body,actions)=>{
+  voiceDialog.innerHTML=title+body+'<div class="fl-line"><button id="cancel-mic">Cancel</button>'+actions+'</div>'
+  $('#cancel-mic').onclick=cancel
+  if(!voiceDialog.open)voiceDialog.showModal()
+ }
+ const fallback=msg=>{
+  set('<p role="status">'+esc(msg)+' Use your keyboard’s microphone to dictate directly in the field, or type instead.</p>','<button class="primary" id="focus-input">Go to field</button>')
+  $('#focus-input').onclick=cancel
+ }
+ const review=msg=>{
+  if(closed)return
+  clearTimeout(timer)
+  if(recognition)recognition.onresult=recognition.onend=recognition.onerror=null
+  const transcript=(confirmed+' '+partial).trim()
+  if(!transcript)return fallback(msg||'No speech was detected.')
+  set('<label>Review your words<textarea rows="5" id="transcript">'+esc(transcript)+'</textarea></label><p role="status" id="mic-hint">'+esc(msg||'')+'</p>','<button class="primary" id="insert-words">Insert text</button>')
+  $('#insert-words').onclick=()=>{
+   const words=$('#transcript').value.trim()
+   if(!words){$('#mic-hint').textContent='Enter text or cancel.';return}
+   const pre=original.slice(0,start),post=original.slice(end)
+   const value=(/\S$/.test(pre)?' ':'')+words+(/^\S/.test(post)?' ':'')
+   if(input.maxLength>=0&&pre.length+value.length+post.length>input.maxLength){
+    $('#mic-hint').textContent='Shorten by '+(pre.length+value.length+post.length-input.maxLength)+' characters.';return
+   }
+   cancel();input.setRangeText(value,start,end,'end')
+   input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()
+  }
+ }
+ if(!possible)return fallback('Dictation is unavailable in this view.')
+ const begin=()=>{
+  if(closed||recognition)return
+  micNoticeSeen=true;stop()
+  set('<div class="listening"><i></i><i></i><i></i><i></i><i></i><span id="mic-state" role="status">Starting…</span></div><p id="mic-live"></p>','<button class="primary" id="stop-mic">'+glyph('stop')+' Stop</button>')
+  try{
+   recognition=new Recognition()
+   recognition.lang=navigator.language||'en-US'
+   recognition.continuous=true;recognition.interimResults=true
+   recognition.onstart=()=>{if(!closed&&!stopping)$('#mic-state').textContent='Listening…'}
+   recognition.onresult=e=>{
+    if(closed)return
+    const parts=Array.from(e.results)
+    const combine=final=>parts.filter(x=>x.isFinal===final).map(x=>x[0].transcript.trim()).join(' ')
+    confirmed=combine(true);partial=combine(false)
+    $('#mic-live').textContent=(confirmed+' '+partial).trim()
+   }
+   recognition.onerror=e=>review(['not-allowed','service-not-allowed'].includes(e.error)?'Microphone access is unavailable.':e.error==='no-speech'?'No speech detected.':'Dictation was interrupted.')
+   recognition.onend=()=>review()
+   const finish=()=>{
+    if(stopping||closed)return
+    stopping=true;$('#stop-mic').disabled=true;$('#mic-state').textContent='Finishing…'
+    clearTimeout(timer)
+    timer=setTimeout(()=>{review();try{recognition.abort()}catch{}},3500)
+    try{recognition.stop()}catch{review()}
+   }
+   $('#stop-mic').onclick=finish
+   timer=setTimeout(finish,120000)
+   recognition.start()
+  }catch{clearTimeout(timer);fallback('Speech recognition could not start.')}
+ }
+ if(micNoticeSeen)return begin()
+ set('<p>Your browser may send speech to its transcription service. FrameLab keeps no audio. Review the words before inserting them.</p>','<button class="primary" id="start-mic">'+glyph('mic')+' Start dictation</button>')
+ $('#start-mic').onclick=begin
+}
+window.addEventListener('pagehide',()=>stopDictation())
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&voiceDialog.open&&$('#stop-mic'))stopDictation()})
 function voiceView(){
  const tags=['Understated','Clear','Energetic'];
  return '<div class="voices">'+Object.keys(namedVoices).map((k,i)=>'<div><button class="'+(p.voice===k?'selected':'')+'" data-voice="'+k+'" aria-pressed="'+(p.voice===k)+'"><strong>'+labels[k]+'</strong><small>'+tags[i]+'</small></button><button class="play" data-play="'+k+'" aria-label="Play '+labels[k]+'" aria-pressed="false">▶ Play</button></div>').join('')+'</div>'+
@@ -347,8 +694,9 @@ async function refreshJobs(){
  if(current&&!dirty){const fresh=jobs.find(x=>x.id===current.id);if(fresh)loadJob(fresh);else current=null}
  if(tab==='jobs')render()
 }
-function loadJob(j){current=j;p=choices(j.preferences);topic=j.topic;hydrate();dirty=false;$('#prompt').hidden=true}
+function loadJob(j){current=j;p=choices(j.preferences);adoptTopic(j.topic);hydrate();dirty=false;$('#prompt').hidden=true}
 async function saveJob(state){
+ if(state==='ready'&&!validateBrief())return
  if(state==='ready'&&(!p.title.trim()||p.kids.startsWith('Choose')||p.disclose.startsWith('Choose')||p.visibility==='scheduled'&&!(Date.parse(p.releaseAt)>Date.now())))throw Error('Set a title, audience, synthetic disclosure and any scheduled time before marking ready.');
  const result=await call(current?'update_job':'create_job',{...targets(),topic,...current?{id:current.id,updated:current.updated,state:state||current.state}:{}});
  loadJob(result.job);note('Job saved · '+current.state);await refreshJobs()
@@ -390,13 +738,37 @@ async function listen(k,restart=false){
  }catch{
  if(serial!==playSeq)return;stop();active=k;playUI();player=new Audio('data:audio/mpeg;base64,'+sounds[k]);player.dataset.factor=1;player.onended=stop;player.playbackRate=p.rate;player.volume=Math.min(1,10**(p.gain/20));try{await player.play();note('Basic playback. Pitch and gain boost unavailable here.')}catch{stop();note('Playback unavailable here. Try the web workspace.')}}
 }
-function edited(){interacted=true;dirty=true;$('#prompt').hidden=true;$('#preview').textContent='Preview brief'}
+function edited(){interacted=true;dirty=true;$('#prompt').hidden=true;previewLabel();reviewSettings()}
+function previewLabel(){
+ const b=$('#preview')
+ if(!b)return
+ const title=$('#prompt').hidden?'Preview brief':'Hide brief'
+ b.setAttribute('aria-label',title);b.title=title;b.innerHTML=glyph('eye')+'<span>'+title+'</span>'
+}
+function footerActions(){
+ const foot=$('footer')
+ foot.innerHTML='<div class="fl-line"><button class="flat" id="preview"></button>'+(tab==='brief'?'':moreButton)+'<button class="primary" id="send">'+(web?glyph('copy')+'Copy for ChatGPT':glyph('send')+'Create in ChatGPT')+'</button></div>'
+ $('#brief-more').onclick=showActions
+ previewLabel()
+ $('#preview').onclick=guard(()=>{
+   if(!$('#prompt').hidden){$('#prompt').hidden=true;previewLabel();return}
+   if(validateBrief())preview(promptText())
+ })
+ $('#send').onclick=guard(()=>{
+   if(!validateBrief())return
+   const message=$('#prompt').hidden?promptText():$('#prompt').value
+   if(!message.trim())throw Error('Add a brief first.')
+   return send(message)
+ })
+}
 function channelView(){
  if(web&&typeof channelDesk!=='undefined'&&window.top===window.self)return channelDesk.view();
  return '<div class="yt-stack"><div class="yt-intro"><h2>Manage your YouTube videos</h2><p>Select videos, refine titles and descriptions, update thumbnails or plan a release. You approve changes in Studio.</p></div><button class="primary" id="open-channel">Open Channel in Studio</button><p>Connect your own Google account. Channel access stays in the web browser.</p></div>'
 }
 function render(){
- dismiss();
+ dismiss();if(voiceDialog.open)stopDictation()
+ document.body.classList.toggle('brief-mode',tab==='brief')
+ area.dataset.panel=tab;
  if(web)$('#login a').style.display=tab==='jobs'?'none':'';
  if(web)$('#login a').href='/signin-with-chatgpt?return_to='+encodeURIComponent(tab==='jobs'?'/?view=jobs':'/');
  $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<button aria-pressed="'+(tab===k)+'" data-tab="'+k+'">'+v+'</button>').join('');
@@ -416,8 +788,8 @@ function render(){
    else channelDesk.bind();
    return
  }
- $('#send').textContent=web?'Copy brief':'Create in chat';$('#discuss').textContent=web?'Copy chat request':'Explain in chat';
- $('#mode').textContent=web?'Paste a copied brief into ChatGPT. The in-chat panel sends it directly.':'You can also describe any change directly in this chat.';
+ footerActions()
+ if(tab==='brief')bindBrief()
  for(const el of $$('[data-key]')){
  const k=el.dataset.key;
  if(presets[k]){
@@ -425,7 +797,7 @@ function render(){
   el.onkeydown=pickerKeys
  }
  el.oninput=()=>{
- if(k==='topic')topic=el.value;else p[k]=ranges[k]?Number(el.value):el.value;
+ if(k==='topic'){topic=el.value;autoSize(el)}else p[k]=ranges[k]?Number(el.value):el.value;
  if(ranges[k])$('#n-'+k).textContent=num(k);
  if(player&&k==='rate')player.playbackRate=p.rate/Number(player.dataset.factor);
  if(player&&k==='gain'&&level)level.gain.value=10**(p.gain/20);
@@ -434,31 +806,25 @@ function render(){
  el.onchange=()=>{
  if(k==='pitch'&&active)listen(active,true);
  
- if(['format','length','mode','cadence','visibility','voice'].includes(k))render()
+ if(['format','scope','style','length','mode','cadence','visibility','voice'].includes(k))render()
  }}
- if($('#surprise'))$('#surprise').onclick=guard(()=>send('Discover a surprising topic with a strong visual payoff for this audience. Give me one standout pitch before production.\n'+makeBrief({...targets(),scope:'concept'},topic)));
  for(const b of $$('[data-voice]'))b.onclick=()=>{p.voice=b.dataset.voice;edited();render()};
  for(const b of $$('[data-play]'))b.onclick=()=>listen(b.dataset.play);playUI();
  for(const el of $$('[data-role]'))el.oninput=()=>{roles[Number(el.dataset.i)][el.dataset.role]=el.type==='checkbox'?el.checked:el.value;edited()};
  for(const b of $$('[data-remove]'))b.onclick=()=>{roles.splice(Number(b.dataset.remove),1);edited();render()};
- for(const b of $$('[data-run]'))b.onclick=guard(()=>{let r=roles[Number(b.dataset.run)];return send('Work only on this assignment as '+r.name+' — '+r.task+'\nUse the following production brief for context only.\n'+makeBrief({...targets(),mode:'Creative lead'},topic))});
+ for(const b of $$('[data-run]'))b.onclick=guard(()=>{if(!validateBrief())return;let r=roles[Number(b.dataset.run)];return send('Work only on this assignment as '+r.name+' — '+r.task+'\nUse the following production brief for context only.\n'+makeBrief({...targets(),mode:'Creative lead'},topic))});
  if($('#add'))$('#add').onclick=()=>{if(roles.length===12)return note('Up to 12 roles per project.');roles.push({name:'New role',task:'',active:true});edited();render()};
- if($('#schedule'))$('#schedule').onclick=guard(()=>{if(!p.when.trim()||!p.zone.trim())throw Error('Add a time and time zone.');return send('Set up a ChatGPT task for this production. '+p.cadence+' · '+p.when+' · '+p.zone+'. Confirm scheduling only after it succeeds. No uploads.\n'+makeBrief(targets(),topic))});
+ if($('#schedule'))$('#schedule').onclick=guard(()=>{if(!validateBrief())return;if(!p.when.trim()||!p.zone.trim())throw Error('Add a time and time zone.');return send('Set up a ChatGPT task for this production. '+p.cadence+' · '+p.when+' · '+p.zone+'. Confirm scheduling only after it succeeds. No uploads.\n'+makeBrief(targets(),topic))});
  if(tab==='jobs')bindJobs()
 }
-$('#preview').onclick=guard(()=>{if($('#prompt').hidden){dialogMode=false;preview(promptText())}else{$('#prompt').hidden=true;$('#preview').textContent='Preview brief'}});
-$('#send').onclick=guard(()=>{dialogMode=false;return send($('#prompt').hidden?promptText():$('#prompt').value)});
-$('#discuss').onclick=guard(()=>{dialogMode=true;return send(promptText())});
-$('#save').onclick=guard(async()=>{const save={...targets()};for(const k of jobFields)delete save[k];await call('save_preferences',save);note('Defaults saved. Topics and per-video details stay in jobs.')});
-$('#clear').onclick=guard(async()=>{if(!await ask('Clear your saved defaults and reset this brief? Jobs are unchanged.'))return;await call('reset_preferences');p={...defaults,zone:tz};current=null;hydrate();edited();stop();render();note('Defaults cleared.')});
 /*UPLOAD*/
 hydrate();render();
 if(web){
- if(channelLanding){tab='channel';render()}document.body.classList.add('web');call('show_studio').then(setup).catch(()=>{$('#login').hidden=false;if(interacted)return;if(jobsLanding)tab='jobs';if(channelLanding)tab='channel';render();if(tab!=='channel')note('Sign in to use saved defaults and jobs. You can still prepare a brief.')})
+ if(channelLanding){tab='channel';render()}document.body.classList.add('web');call('show_studio').then(setup).catch(()=>{$('#login').hidden=false;if(interacted)return;if(jobsLanding)tab='jobs';if(channelLanding)tab='channel';render();if(!['channel','brief'].includes(tab))note('Sign in to use saved defaults and jobs.')})
 }else{
  window.addEventListener('message',onHost);
  new ResizeObserver(()=>post('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
- rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.0.1'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
+ rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.1.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
  .then(r=>{bridge=r.hostCapabilities||{};ctx(r.hostContext);ready=true;post('ui/notifications/initialized',{})}).catch(()=>setup(window.openai?.toolOutput))
 }
 </script></body></html>

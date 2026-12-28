@@ -104,7 +104,8 @@ async function authorize(req, env, user) {
   return new Response(null, { status: 303, headers: grant.headers })
 }
 
-const widgetURI = 'ui://widget/framelab-v3.html'
+const widgetURI = 'ui://widget/framelab-v3-1.html'
+const legacyWidgetURI = 'ui://widget/framelab-v3.html'
 const previousURI = 'ui://framelab/workbench-v2.html'
 
 // JSON-RPC callers may use 64-bit integer IDs. An ordinary parse/stringify
@@ -191,7 +192,7 @@ async function callStudio(req, env, owner, web) {
   const widget = hosted && data.method === 'resources/read'
   const requestedURI = widget && data.params?.uri
   const rpcBody =
-    requestedURI === widgetURI
+    requestedURI === widgetURI || requestedURI === legacyWidgetURI
       ? JSON.stringify({ ...data, params: { ...data.params, uri: previousURI } })
       : body
   if (web && data.method !== 'tools/call') return invalid(403)

@@ -1,8 +1,8 @@
 export const presets={
  format:['explainer','lecture','short','documentary','tutorial','interview','trailer','custom'],
- style:['custom','series','cinematic','animation','minimal','screen','mixed'],
- length:['auto','short','brief','medium','hour','deep','custom'],
- scope:['film','opening','concept','script','storyboard','package','revision'],
+ style:['custom','threeD','bespoke','series','cinematic','animation','minimal','screen','mixed'],
+ length:['auto','thirtySec','fortyFiveSec','short','fiveMin','tenMin','brief','medium','hour','deep','custom'],
+ scope:['film','opening','concept','script','storyboard','package','revision','custom'],
  voice:['match','natural','silent','custom'],
  framing:['Auto','16:9','9:16','1:1','4:5','2.39:1','Custom'],
  resolution:['720p','1080p','1440p','2160p','4320p','Custom'],
@@ -19,9 +19,9 @@ export const presets={
  category:['27 Education','28 Science & Technology','22 People & Blogs','24 Entertainment','26 Howto & Style','1 Film & Animation','20 Gaming','10 Music','17 Sports','19 Travel & Events','23 Comedy','2 Autos & Vehicles','15 Pets & Animals','25 News & Politics','29 Nonprofits & Activism'],
  notify:['No','Yes']
 };
-export const labels={explainer:'Explainer',lecture:'Lecture',short:'Short',film:'Full video',opening:'Opening preview',concept:'Concept only',script:'Script',storyboard:'Storyboard',package:'YouTube packaging',revision:'Revise existing video',custom:'Custom',series:'Science series',cinematic:'Cinematic',animation:'Animation',minimal:'Minimal',screen:'Screen recording',mixed:'Mixed media',auto:'Let the story decide',brief:'5–10 minutes',medium:'15–30 minutes',hour:'About one hour',deep:'About two hours',match:'Match previous narrator',natural:'Choose for me',silent:'No narration',private:'Private',public:'Public',unlisted:'Unlisted',scheduled:'Schedule public release'};
+export const labels={thirtySec:'30 seconds',fortyFiveSec:'45 seconds',fiveMin:'5 minutes',tenMin:'10 minutes',threeD:'3D animation',bespoke:'Custom',explainer:'Explainer',lecture:'Lecture',short:'Short',film:'Full video',opening:'Opening preview',concept:'Concept only',script:'Script',storyboard:'Storyboard',package:'YouTube packaging',revision:'Revise existing video',custom:'Custom',series:'Science series',cinematic:'Cinematic',animation:'Animation',minimal:'Minimal',screen:'Screen recording',mixed:'Mixed media',auto:'Let the story decide',brief:'5–10 minutes',medium:'15–30 minutes',hour:'About one hour',deep:'About two hours',match:'Match previous narrator',natural:'Choose for me',silent:'No narration',private:'Private',public:'Public',unlisted:'Unlisted',scheduled:'Schedule public release'};
 export const ranges={rate:[0.6,1.6,.05,1],pitch:[-6,6,.5,0],gain:[-18,6,1,0],pause:[0,2,.05,.35],emotion:[0,100,1,50],loudness:[-30,-10,1,-16],audioRate:[64,512,16,192],bitrate:[0,300,1,0],passes:[0,5,1,1],retries:[0,5,1,2]};
-export const texts={direction:1400,customFormat:100,duration:64,audience:240,language:60,voiceNote:1000,pronounce:600,accent:120,customVoice:180,tone:120,renderNote:1000,palette:180,typography:160,music:240,styleNote:800,deliver:450,teamNote:1200,roles:6000,zone:80,when:100,channel:130,title:100,description:5000,tags:400,releaseAt:40,playlist:130,releaseNote:600};
+export const texts={customScope:220,direction:1400,customFormat:100,duration:64,audience:240,language:60,voiceNote:1000,pronounce:600,accent:120,customVoice:180,tone:120,renderNote:1000,palette:180,typography:160,music:240,styleNote:800,deliver:450,teamNote:1200,roles:6000,zone:80,when:100,channel:130,title:100,description:5000,tags:400,releaseAt:40,playlist:130,releaseNote:600};
 export const namedVoices={"ellis":{"name":"Ellis","id":"voice_vc_e73ffe29789c_1991c593580b4498bd48c787eb8fb68c"},"mira":{"name":"Mira","id":"voice_vc_e73ffe29789c_e16ed06f9f774feaa7985205e650d0d6"},"reed":{"name":"Reed","id":"voice_vc_e73ffe29789c_106ea2dfe16240f69327b650461479ff"}};
 export const addVoices=()=>{for(const [k,v]of Object.entries(namedVoices)){presets.voice.push(k);labels[k]=v.name}};
 addVoices();
@@ -43,12 +43,69 @@ export function choices(input={},base=defaults){
 export function term(k,v){if(k==='style'&&v==='custom')return 'Adapt to subject';if(k==='length'&&v==='short')return 'Under 60 seconds';return labels[v]||v[0]?.toUpperCase()+v.slice(1)}
 export const roleSamples=[['Researcher','Find credible sources and test the key claims.'],['Writer','Make the opening earn attention and simplify difficult ideas.'],['Visual director','Design original demonstrations and check legibility.'],['Sound editor','Check pronunciation, mix and timing.'],['Reviewer','Check the actual cut, calculations and captions.'],['Channel editor','Prepare honest YouTube metadata and release notes.']];
 export const jobFields=['channel','title','description','tags','playlist','releaseAt','releaseNote','when','kids','disclose','visibility','notify'];
-export function compact(p){return Object.fromEntries(Object.entries(p).filter(([k,v])=>!jobFields.includes(k)&&v!==''))}
-export function makeBrief(p,topic){
- const deliverable={film:'Produce and inspect a playable video and its YouTube title, cover and description.',concept:'Pitch the concept and payoff only.',script:'Deliver the script only.',storyboard:'Create the storyboard.',package:'Prepare packaging for the supplied video. Use actual timings for chapters.',opening:'Render an opening preview.',revision:'Revise the supplied work and preserve unaffected parts.'}[p.scope];
+export function compact(p){return Object.fromEntries(Object.entries(p).filter(([k,v])=>!jobFields.includes(k)&&k!=='direction'&&v!==''))}
+// Compare only single, explicit instructions. Leave ambiguous creative intent to the conversation.
+export function briefConflicts(p,topic=''){
+ const items=[]
+ function add(k,label,re,resolve,setting){
+  const hits=[...topic.matchAll(re)].filter(m=>!/(?:\b(?:not|no|avoid|without|instead of|rather than)\s+(?:an? )?)$/i.test(topic.slice(0,m.index)))
+  if(hits.length!==1||!setting)return
+  const match=hits[0],word=match[1],value=resolve(word,match)
+  if(!value)return
+  items.push({k,label,word,setting,at:match.index+match[0].lastIndexOf(word),value})
+ }
+ const labelsForLength={thirtySec:'30 seconds',fortyFiveSec:'45 seconds',fiveMin:'5 minutes',tenMin:'10 minutes',short:'under 60 seconds',brief:'5–10 minutes',medium:'15–30 minutes',hour:'about one hour',deep:'about two hours',custom:p.duration?.trim()}
+ const interval={thirtySec:[30,30],fortyFiveSec:[45,45],fiveMin:[300,300],tenMin:[600,600],short:[0,59.999],brief:[300,600],medium:[900,1800],hour:[3300,3900],deep:[6600,7800]}
+ const duration=/\b(\d+(?:\.\d+)?)\s*[-‐‑]?\s*(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h)\b/i
+ const seconds=m=>Number(m[1])*({s:1,m:60,h:3600})[m[2][0].toLowerCase()]
+ const current=p.duration?.trim().match(duration)
+ const span=interval[p.length]||(current&&current[0]===p.duration.trim()?[seconds(current),seconds(current)]:null)
+ if(span)add('length','length',/\b((?:\d+(?:\.\d+)?)\s*[-‐‑]?\s*(?:seconds?|secs?|s|minutes?|mins?|hours?|hrs?))\b/gi,(word,m)=>{
+  if(/(?:[0-9]\s*[-–—]\s*|[0-9]\s+to\s*)$/i.test(topic.slice(0,m.index)))return
+  if(/\b(?:opening|intro|outro|scene|pause|clip|at|first|last|every|per|from|between|after|before|under|over|within|up to|at least|no longer than)\s*$/i.test(topic.slice(0,m.index))||/^(?:\s*(?:intro|opening|scene|outro|pause|clip|each|per|of footage|later)\b)/i.test(topic.slice(m.index+m[0].length)))return
+  const n=seconds(word.match(duration))
+  if(n>0&&(n<span[0]||n>span[1]))return {length:'custom',duration:word.replace(/[-‐‑]/,' ')}
+ },labelsForLength[p.length])
+ const normalized=x=>x.toLowerCase().trim()
+ add('format','format',/\b(?:a |an |make |create |format\s*[:=]\s*|produce |as |turn .{0,40} into (?:an? )?)(?:\d+[- ‐‑](?:second|minute|hour)s? )?((?:youtube )?short|explainer|lecture|documentary|tutorial|interview|trailer)\b/gi,
+  word=>{const format=normalized(word).replace(/^youtube /,'');return format!==p.format?{format}:null},p.format==='custom'?p.customFormat:term('format',p.format))
+ add('language','language',/\b(?:in |language\s*[:=]\s*|speak |narrate in |use )((?:English|Mandarin|Chinese|Spanish|French|German|Italian|Japanese|Portuguese|Korean|Persian|Farsi|Arabic|Hindi|Dutch|Russian|Turkish|Swedish|Bengali|Urdu|Punjabi|Vietnamese|Polish))\b(?!\s+(?:subtitles|captions|history|words|literature|translation|titles|and|or|accents?)\b)/gi,
+  w=>{const same=x=>normalized(x).replace('farsi','persian').split(' (')[0];return same(w)!==same(p.language)?{language:w[0].toUpperCase()+w.slice(1).toLowerCase()}:null},p.language)
+ add('audience','audience',/\bfor (?:an audience of )?(curious beginners|beginners|advanced learners|experts|researchers|professionals|high school students|university students|children|general audiences?)\b/gi,
+  w=>!normalized(p.audience).includes(normalized(w))?{audience:w[0].toUpperCase()+w.slice(1)}:null,p.audience)
+ add('style','visual style',/\b(3d animation|screen recording|mixed media|cinematic|minimal)\b/gi,w=>{
+   const style=({'3d animation':'threeD','screen recording':'screen','mixed media':'mixed'})[normalized(w)]||normalized(w)
+   return style!==p.style?{style,styleNote:''}:null
+ },['custom','bespoke'].includes(p.style)?'':term('style',p.style))
+ add('fps','frame rate',/\b(23\.976\s*fps|24\s*fps|25\s*fps|29\.97\s*fps|30\s*fps|50\s*fps|59\.94\s*fps|60\s*fps|120\s*fps)\b/gi,w=>parseFloat(w)!==Number(p.fps)?{fps:String(parseFloat(w))}:null,p.fps==='Custom'?'':p.fps+' fps')
+ add('resolution','resolution',/\b(720p|1080p|1440p|2160p|4320p|4k|8k)\b/gi,w=>{
+   const resolution=({'4k':'2160p','8k':'4320p'})[normalized(w)]||normalized(w)
+   return resolution!==p.resolution?{resolution}:null
+ },p.resolution==='Custom'?'':p.resolution)
+ add('scope','deliverable',/\b(script only|storyboard only|concept only|full video)\b/gi,w=>{
+   const scope=({'script only':'script','storyboard only':'storyboard','concept only':'concept','full video':'film'})[normalized(w)]
+   return p.scope!==scope?{scope}:null
+ },p.scope==='custom'?p.customScope:term('scope',p.scope))
+ return items
+}
+export function resolveBriefConflict(p,topic,x,useWords){
+ if(topic.slice(x.at,x.at+x.word.length)!==x.word)throw Error('The prompt changed. Review the choices again.')
+ if(useWords)return {preferences:choices(x.value,p),topic}
+ let replacement=x.setting
+ if(x.k==='format'&&x.word[0]===x.word[0].toLowerCase())replacement=replacement.toLowerCase()
+ const result=topic.slice(0,x.at)+replacement+topic.slice(x.at+x.word.length)
+ if(result.length>4000)throw Error('Shorten the prompt first.')
+ return {preferences:p,topic:result}
+}
+
+export function makeBrief(p,topic,{discuss=false}={}){
+ const conflicts=briefConflicts(p,[topic,p.direction].filter(Boolean).join('\n\n'))
+ if(conflicts.length&&!discuss)return 'Pause production. Ask me to resolve these choices first.\n'+conflicts.map(x=>x.label+' — '+x.word+' or '+x.setting+'?').join('\n')+'\nOriginal request — '+[topic,p.direction].filter(Boolean).join('\n')
+
+ const deliverable={custom:p.customScope?.trim()||'Clarify the desired deliverable first.',film:'Produce and inspect a playable video and its YouTube title, cover and description.',concept:'Pitch the concept and payoff only.',script:'Deliver the script only.',storyboard:'Create the storyboard.',package:'Prepare packaging for the supplied video. Use actual timings for chapters.',opening:'Render an opening preview.',revision:'Revise the supplied work and preserve unaffected parts.'}[p.scope];
  const lines=['FrameLab · '+(p.customFormat&&p.format==='custom'?p.customFormat:term('format',p.format)),topic?.trim()||'Choose a compelling original topic for this audience.',deliverable];
  const list=(label,vs)=>{const words=vs.filter(Boolean);if(words.length)lines.push(label+' — '+words.join(' · '))};
- list('Direction',[p.language,p.audience,p.length==='custom'?p.duration:p.length==='auto'?'':term('length',p.length),p.style==='custom'?'':term('style',p.style),p.styleNote,p.deliver]);
+ list('Direction',[p.language,p.audience,p.length==='custom'?p.duration:p.length==='auto'?'':term('length',p.length),['custom','bespoke'].includes(p.style)?'':term('style',p.style),p.styleNote,p.deliver]);
  if(!['concept','package'].includes(p.scope)){
   list('Picture',[p.framing==='Auto'?(p.format==='short'?'9:16':'16:9'):p.framing,p.resolution,p.fps+' fps',p.quality,p.codec==='Auto'?'':p.codec,p.bitrate?p.bitrate+' Mbps':'',p.colors==='Auto'?'':p.colors,p.captions,p.palette,p.typography,p.renderNote]);
   const who=namedVoices[p.voice];list('Narration',p.voice==='silent'?['Silent narration track']:[who?who.name+' (Sound voice '+who.id+')':p.voice==='custom'?p.customVoice:labels[p.voice],p.tone,p.accent,p.rate+'× speed',p.pitch+' semitones',p.pause+' s pauses','expression '+p.emotion+'/100',p.pronounce,p.voiceNote]);
@@ -56,7 +113,9 @@ export function makeBrief(p,topic){
  }
  if(p.mode!=='Creative lead'&&p.roles)list('Requested roles',JSON.parse(p.roles).filter(r=>r.active).map(r=>r.name+' — '+r.task));
  list('Creative lead',[p.teamNote,p.passes!==1?p.passes+' review passes':'',p.retries!==2?p.retries+' retries for recoverable production failures':'']);
- if(p.direction)lines.push('My additional directions take precedence over preset creative choices. '+p.direction);
+ if(p.direction)lines.push('Additional context — '+p.direction);
+ if(discuss)return lines.join('\n');
+ lines.push('If the request and settings conflict materially, ask one concise question before producing anything. Otherwise proceed.');
  lines.push('Choose how to make this work. Check quality and disclose unsupported targets. Return for review. Do not upload or publish.');
  return lines.join('\n');
 }

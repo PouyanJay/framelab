@@ -62,7 +62,7 @@ await build({
           const contents = input
             .replaceAll('https://studio.framelab.pouyan.ai', ORIGIN)
             .replaceAll('https://framelab-pj.jahangiri-pouyan.chatgpt.site', ORIGIN)
-            .replace("version:'2.0.1'", "version:'" + VERSION + "'")
+            .replace("version:'2.1.0'", "version:'" + VERSION + "'")
           if (
             !contents.includes(ORIGIN + '/icon/') ||
             !contents.includes("studioOrigin='" + ORIGIN + "'")
@@ -92,12 +92,8 @@ await build({
               "if(requestedTab){tab=requestedTab;render()}document.body.classList.add('web');",
             )
             .replace(
-              '</footer>',
-              '<a class="link" id="account-link" href="/account" hidden>Manage account</a></footer>',
-            )
-            .replace(
-              "document.body.classList.add('web');",
-              "document.body.classList.add('web');$('#account-link').hidden=false;",
+              "/*ACCOUNT*/''",
+              `'<a class="link" id="account-link" href="/account">Manage account</a>'`,
             ),
           loader: 'text',
         }))

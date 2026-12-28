@@ -75,6 +75,13 @@ try {
   await frame.getByText('Open Channel in Studio').waitFor({ state: 'visible', timeout: 3500 })
   await press('Voice')
   await frame.getByText('Mira', { exact: true }).first().waitFor({ state: 'visible', timeout: 3500 })
+  await press('Brief')
+  await frame.locator('#idea').fill('Describe atmospheric drag at 30 fps.')
+  await frame.getByText('Which frame rate should we use?').waitFor({timeout:3500})
+  await frame.locator('[data-side="prompt"]').click()
+  await press('Preview brief')
+  assert.match(await frame.locator('#prompt').inputValue(), /30 fps/)
+  assert.equal(await frame.getByRole('button', {name:'Create in ChatGPT'}).isVisible(), true)
   assert.deepEqual(errors, [])
   console.log(
     'PASS three embedded voices, independent pitch, timing, gain boost and stop with blob playback disabled',
