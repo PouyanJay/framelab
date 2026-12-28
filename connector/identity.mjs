@@ -135,7 +135,7 @@ export async function authenticate(req, env, path) {
       !owner ||
       typeof input.key !== 'string' ||
       input.key.length < 32 ||
-      !crypto.subtle.timingSafeEqual(
+      !(env.timingSafeEqual ?? ((a, b) => crypto.subtle.timingSafeEqual(a, b)))(
         utf8.encode(await digest(input.key)),
         utf8.encode(env.REVIEW_KEY_SHA256),
       )

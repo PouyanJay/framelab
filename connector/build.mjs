@@ -5,9 +5,12 @@ import { ORIGIN, VERSION } from './config.mjs'
 process.chdir(import.meta.dirname)
 rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist')
-cpSync('../studio/public', 'dist', { recursive: true })
+const vercel = process.argv.includes('--vercel')
+const staticDir = vercel ? 'dist/public' : 'dist'
+cpSync('../studio/public', staticDir, { recursive: true })
 // A Pages advanced-mode worker intercepts every dynamic route, including discovery.
-writeFileSync('dist/_routes.json', JSON.stringify({ version: 1, include: ['/*'], exclude: [] }))
+if (!vercel)
+  writeFileSync('dist/_routes.json', JSON.stringify({ version: 1, include: ['/*'], exclude: [] }))
 const options = {
   bundle: true,
   target: 'es2022',
@@ -16,17 +19,34 @@ const options = {
   legalComments: 'eof',
   platform: 'browser',
 }
-await build({ ...options, entryPoints: ['sign-in.mjs'], outfile: 'dist/sign-in.js' })
+await build({ ...options, entryPoints: ['sign-in.mjs'], outfile: staticDir + '/sign-in.js' })
 await build({
   ...options,
-  entryPoints: ['worker.mjs'],
-  outfile: 'dist/_worker.js',
-  external: ['cloudflare:workers', 'node:*'],
-  loader: { '.txt': 'text', '.html': 'text' },
+  entryPoints: [vercel ? 'vercel-handler.mjs' : 'worker.mjs'],
+  platform: vercel ? 'node' : 'browser',
+  banner: vercel
+    ? {
+        js: "import { createRequire as nodeRequire } from 'node:module'; const require = nodeRequire(import.meta.url);",
+      }
+    : undefined,
+  outfile: vercel ? 'dist/handler.mjs' : 'dist/_worker.js',
+  external: vercel ? ['node:*'] : ['cloudflare:workers', 'node:*'],
+  loader: { '.sql': 'text', '.txt': 'text', '.html': 'text' },
   plugins: [
     {
       name: 'shared-studio',
       setup(b) {
+        if (vercel) {
+          // The OAuth library only uses this class to identify class-based Workers.
+          // Our two handlers are Fetch objects, which run natively in Node.
+          b.onResolve({ filter: /^cloudflare:workers$/ }, () => ({
+            path: 'entry-type',
+            namespace: 'node-fetch',
+          }))
+          b.onLoad({ filter: /.*/, namespace: 'node-fetch' }, () => ({
+            contents: 'export class WorkerEntrypoint {}',
+          }))
+        }
         b.onLoad({ filter: /studio\/worker\/.*\.mjs$/ }, (args) =>
           args.suffix === '?raw'
             ? { contents: readFileSync(args.path, 'utf8'), loader: 'text' }
@@ -67,6 +87,37 @@ await build({
 })
 
 // Ship the applicable attribution with direct uploads too.
-const notices = ['@cloudflare/workers-oauth-provider/LICENSE.txt', '@simplewebauthn/browser/LICENSE.md',
-  '@simplewebauthn/server/LICENSE.md'].map(file => readFileSync('node_modules/'+file, 'utf8'))
-writeFileSync('dist/media/connector-licenses.txt',[readFileSync('../LICENSE','utf8'), ...notices].join('\n\n'))
+const notices = [
+  '@cloudflare/workers-oauth-provider/LICENSE.txt',
+  '@simplewebauthn/browser/LICENSE.md',
+  '@simplewebauthn/server/LICENSE.md',
+].map((file) => readFileSync('node_modules/' + file, 'utf8'))
+writeFileSync(
+  staticDir + '/media/connector-licenses.txt',
+  [
+    readFileSync('../LICENSE', 'utf8'),
+    ...notices,
+    ...(vercel ? [readFileSync('node_modules/@neondatabase/serverless/LICENSE', 'utf8')] : []),
+  ].join('\n\n'),
+)
+
+if (vercel) {
+  // Vercel reserves /.well-known. Write actual files from the provider's
+  // own discovery responses so no redirects or rewrites are required.
+  const { dispatch } = await import('./dist/handler.mjs')
+  mkdirSync(staticDir + '/.well-known/oauth-protected-resource', { recursive: true })
+  for (const path of [
+    '/.well-known/oauth-authorization-server',
+    '/.well-known/oauth-protected-resource/mcp',
+  ]) {
+    const res = await dispatch(new Request(ORIGIN + path), {})
+    if (!res.ok) throw Error('Discovery failed for ' + path)
+    const metadata = await res.json()
+    if (metadata.issuer !== ORIGIN && metadata.resource !== ORIGIN + '/mcp')
+      throw Error('Invalid issuer')
+    writeFileSync(staticDir + path, JSON.stringify(metadata))
+  }
+  if (process.env.OPENAI_CHALLENGE && process.env.VERCEL_ENV !== 'preview') {
+    writeFileSync(staticDir + '/.well-known/openai-apps-challenge', process.env.OPENAI_CHALLENGE)
+  }
+}

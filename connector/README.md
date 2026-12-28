@@ -9,9 +9,9 @@ This service hosts the eight FrameLab tools and a matching web studio on a singl
 3. Read the requested permissions and choose **Allow access**. The connector can read and change settings and release drafts. It has no tool for uploading video.
 4. Open Jobs in the matching web studio. Use the same passkey on a new device. Use **Manage account** for sign-out, revocation or studio deletion.
 
-## Run and test
+## Local development
 
-Use Node.js 24 from this directory. The build reads the shared Studio source from the parent directory. Keep this folder next to `studio/` and `plugin/`.
+Use Node.js 24 from this directory. For Vercel, follow the [Vercel instructions](#deploy-on-vercel) below. The default Pages build reads the shared Studio source from the parent directory. Keep this folder next to `studio/` and `plugin/`.
 
 ```sh
 npm ci
@@ -22,7 +22,29 @@ npm run test:browser
 
 The browser test can use an existing Chromium binary via `CHROME_BIN`. It runs against a local worker with virtual passkeys. It verifies mobile sign-up, sign-out, desktop sign-in and consent. External destinations are blocked. The OAuth test runs against temporary D1 and KV stores, including a simulated ChatGPT callback. The test harness is separate from the published worker.
 
-## Deploy on Cloudflare Pages
+## Deploy on Vercel
+
+Import [PouyanJay/framelab](https://github.com/PouyanJay/framelab) as its own Vercel project named `framelab`. Use `main` and the repository root (`./`). Select **Other** for the framework and Node.js 24. The [root configuration](../vercel.json) runs the install and build, serves only the generated public directory, and routes dynamic requests to [one function](../api/framelab.js). Do not deploy the repository as a static site.
+
+1. In the new project's Storage tab, connect a dedicated free Neon Postgres database to **Production** only. Check that the integration provides `DATABASE_URL`. Keep the value in the Vercel environment, never in Git, a chat, or the browser. Review plan limits before use. Do not connect an existing application's database.
+2. Redeploy the production build after provisioning storage. The first request at the production origin initializes the [FrameLab schema](migrations/0001_vercel.sql) in a transaction. The same Postgres database handles account records, job data and OAuth grants. Neither Cloudflare hosting nor a separate KV service is needed on Vercel.
+3. Attach `mcp.framelab.pouyan.ai` to this project. At the current DNS provider use the exact target Vercel gives for `mcp.framelab`. Leave the website and private Studio records intact. Wait for domain and certificate verification. Dynamic routes intentionally return HTTP 421 on preview URLs and unrelated hosts. A 503 at the production hostname requires checking the database and deployment.
+4. Run `npm run check:live` in this folder. Validate the actual ChatGPT registration, passkey, consent, tool calls, disconnect and account removal on the deployed domain. Confirm each production-only reviewer variable below and redeploy after changes. The public OAuth discovery documents and the optional ownership challenge are emitted as files during the build.
+5. Keep preview deployments separate from production storage. Check the production app's usage and privacy disclosures before opening it to the public. Only grant project access to the intended collaborators.
+
+To test this build locally, run the following commands in `connector/`. The tests use an isolated PostgreSQL engine (PGlite), a virtual authenticator and temporary reviewer data. They do not access a production database or upload to YouTube.
+
+```sh
+npm ci
+npm run test:vercel
+npx playwright install chromium
+npm run browser:vercel
+```
+
+## Optional Cloudflare Pages deployment
+
+This is a separate deployment target. Use one host for the public connector to keep accounts and authorization records together.
+
 
 Build with `npm run build`. Use [Pages direct upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) with the **contents** of `dist/` including `_worker.js` and `_routes.json`. For a Git build set the root to `connector`, build command to `npm run build`, output to `dist`, and Node version to 24.
 

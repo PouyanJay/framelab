@@ -155,7 +155,7 @@ async function api(req, env, ctx) {
 async function app(req, env) {
   const url = new URL(req.url),
     path = url.pathname
-  if (path === '/privacy' && req.method === 'GET') return privacy()
+  if (path === '/privacy' && req.method === 'GET') return privacy(env.HOSTING === 'vercel')
   if (path === '/.well-known/openai-apps-challenge' && env.OPENAI_CHALLENGE && req.method === 'GET')
     return new Response(env.OPENAI_CHALLENGE, { headers: { 'Content-Type': 'text/plain' } })
   if (path.startsWith('/session/')) return authenticate(req, env, path)

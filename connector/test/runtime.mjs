@@ -5,6 +5,16 @@ import { ORIGIN } from '../config.mjs'
 export const key = randomBytes(32).toString('base64url')
 export const hash = (value) => createHash('sha256').update(value).digest('hex')
 export async function runtime() {
+  const bindings = {
+    REVIEW_KEY_SHA256: hash(key),
+    REVIEW_UNTIL: String(Math.floor(Date.now() / 1000) + 3600),
+    OPENAI_CHALLENGE: 'test-only',
+    YOUTUBE_CLIENT_ID: '99999-example.apps.googleusercontent.com',
+  }
+  if (process.env.DEPLOY_TARGET === 'vercel') {
+    const { postgresRuntime } = await import('./postgres.mjs')
+    return postgresRuntime(bindings)
+  }
   const mf = new Miniflare({
     modules: [
       {
@@ -30,12 +40,7 @@ export async function runtime() {
     compatibilityFlags: ['global_fetch_strictly_public'],
     kvNamespaces: ['OAUTH_KV'],
     d1Databases: ['DB'],
-    bindings: {
-      REVIEW_KEY_SHA256: hash(key),
-      REVIEW_UNTIL: String(Math.floor(Date.now() / 1000) + 3600),
-      OPENAI_CHALLENGE: 'test-only',
-      YOUTUBE_CLIENT_ID: '99999-example.apps.googleusercontent.com',
-    },
+    bindings,
     serviceBindings: {
       ASSETS: (req) => {
         const path = new URL(req.url).pathname

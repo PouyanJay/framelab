@@ -1,0 +1,118 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix connector --include=dev --no-fund",
+  "buildCommand": "npm --prefix connector run build:vercel",
+  "outputDirectory": "connector/dist/public",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/brief",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/login",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/account",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/session/:action",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/actions",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/authorize",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/token",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/register",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/disconnect",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/delete",
+      "destination": "/api/framelab"
+    },
+    {
+      "source": "/logout",
+      "destination": "/api/framelab"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource/mcp",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/openai-apps-challenge",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ]
+}
