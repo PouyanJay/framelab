@@ -17,11 +17,23 @@ export function buildWidget(staticDir) {
       "appInfo:{name:'FrameLab',version:'2.0.1'}",
       `appInfo:{name:'FrameLab',version:'${VERSION}'}`,
     )
+    .replace(/\/\/ Preview speed and pitch[\s\S]*?function playUI/, 'function playUI')
     .replace(
-      'Uint8Array.from(atob(sounds[k]),c=>c.charCodeAt(0)).buffer',
-      "await (await fetch(sounds[k],{credentials:'omit',referrerPolicy:'no-referrer'})).arrayBuffer()",
+      /function stop\(\)[\s\S]*?function edited\(\)/,
+      () =>
+        readFileSync('preview-audio.mjs', 'utf8').replace('export function', 'function') +
+        '\nfunction edited()',
     )
-    .replace("'data:audio/mpeg;base64,'+sounds[k]", 'sounds[k]')
+    .replace(
+      / if\(player&&k==='rate'\)[\s\S]*? edited\(\);/,
+      " if(k==='gain')previewGain();\n edited();",
+    )
+    .replace("if(k==='pitch'&&active)", "if((k==='pitch'||k==='rate')&&active)")
+  if (
+    !embeddedPanel.includes('function stretchVoice') ||
+    /blobURL|player\.dataset/.test(embeddedPanel)
+  )
+    throw Error('Review embedded audio controls after Studio changes')
   const embeddedAssets = {
     host: ORIGIN,
     sounds: JSON.stringify(
