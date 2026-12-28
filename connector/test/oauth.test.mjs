@@ -187,6 +187,22 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.equal(voicePanel.tab, 'voice')
   if (process.env.DEPLOY_TARGET === 'vercel') {
     assert.equal(voicePanel.studioUrl, ORIGIN + '/#voice')
+    // Real clients are not required to generate JS-safe integer IDs.
+    for (const method of ['tools/list', 'resources/read', 'tools/call']) {
+      const args =
+        method === 'tools/call'
+          ? { name: 'production_context', arguments: {} }
+          : { uri: widget.uri }
+      for (const numeric of ['9223372036854775807', '-9007199254740993', '0']) {
+        const req = json(rpc(method, args), { authorization: 'Bearer ' + token.access_token })
+        req.body = req.body.replace('"id":1', '"id":' + numeric)
+        const response = await good(await fetch('/mcp', req))
+        assert(
+          (await response.text()).includes('"id":' + numeric + ','),
+          method + ' must echo the exact integer',
+        )
+      }
+    }
     const legacy = 'ui://framelab/workbench-v2.html'
     assert.equal((await run('resources/read', { uri: legacy })).contents[0].uri, legacy)
     const stream = await good(
@@ -202,14 +218,39 @@ test('independent OAuth connection and private Studio', async (t) => {
     const event = await stream.text()
     assert.equal(JSON.parse(event.split('data: ')[1]).result.contents[0].uri, widget.uri)
   }
-  await call('save_preferences', { resolution: '1440p', fps: '24', rate: 0.6 })
-  assert.equal((await call('production_context')).preferences.resolution, '1440p')
+  const before = (await call('production_context')).preferences
+  const brief = (
+    await call('production_context', {
+      format: 'short',
+      voice: 'silent',
+      fps: '60',
+      topic: 'A paper plane',
+      framing: 'Auto',
+    })
+  ).brief
+  for (const target of ['9:16', '60 fps', 'Silent narration track', 'A paper plane'])
+    assert(brief.includes(target))
+  assert.deepEqual((await call('production_context')).preferences, before)
+  const reusable = { resolution: '1440p', fps: '24', rate: 0.6 }
+  const queueBefore = (await call('list_jobs')).jobs
+  await call('save_preferences', reusable)
+  const after = (await call('production_context')).preferences
+  for (const [k, v] of Object.entries(reusable)) assert.equal(after[k], v)
+  assert.deepEqual((await call('list_jobs')).jobs, queueBefore)
   await call('reset_preferences')
   const job = (
-    await call('create_job', { title: 'Rain on Glass', topic: 'light', visibility: 'private' })
+    await call('create_job', {
+      title: 'Rain on Glass',
+      topic: 'How rain bends light',
+      visibility: 'private',
+    })
   ).job
   const list = () => call('list_jobs').then((r) => r.jobs)
-  assert.ok((await list()).some((x) => x.id === job.id))
+  const saved = (await list()).find((x) => x.id === job.id)
+  assert.equal(saved.state, 'draft')
+  assert.equal(saved.preferences.visibility, 'private')
+  assert.equal(saved.preferences.title, 'Rain on Glass')
+  assert.equal(saved.video, null)
   const web = (cookie, name = 'list_jobs') =>
     fetch(
       '/actions',
@@ -245,11 +286,16 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.equal((await approve(wrongSession, 'approve')).status, 403)
   assert.deepEqual((await (await web(other)).json()).result.structuredContent.jobs, [])
   assert.match(await (await fetch('/', { headers: { cookie: other } })).text(), /99999-example/)
-  const paused = (await call('update_job', { id: job.id, updated: job.updated, state: 'paused' }))
-    .job
+  const original = await list()
+  await call('create_job', { title: 'Test flight', visibility: 'private' })
+  const flight = (await list()).filter((j) => j.preferences.title === 'Test flight')
+  assert.equal(flight.length, 1)
+  const paused = (
+    await call('update_job', { id: flight[0].id, updated: flight[0].updated, state: 'paused' })
+  ).job
   assert.equal(paused.state, 'paused')
   await call('remove_job', { id: paused.id, updated: paused.updated })
-  assert.ok(!(await list()).some((x) => x.id === job.id))
+  assert.deepEqual(await list(), original)
   const refreshed = await (
     await good(
       await fetch(

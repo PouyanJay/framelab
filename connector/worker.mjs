@@ -107,7 +107,26 @@ async function authorize(req, env, user) {
 const widgetURI = 'ui://widget/framelab-v3.html'
 const previousURI = 'ui://framelab/workbench-v2.html'
 
-function widgetResponse(payload, uri, req) {
+// JSON-RPC callers may use 64-bit integer IDs. An ordinary parse/stringify
+// round trip in JavaScript can change the ID and leave the caller waiting.
+// Preserve only the original integer token from the outer request. Never
+// inject arbitrary text or change how any tool argument is parsed.
+function originalId(body, data) {
+  if (typeof data.id !== 'number' || Number.isSafeInteger(data.id) || !JSON.rawJSON) return
+  let root
+  const tokens = new WeakMap()
+  JSON.parse(body, function (key, value, context) {
+    if (key === 'id' && typeof value === 'number' && /^-?\d{1,32}$/.test(context?.source))
+      tokens.set(this, context.source)
+    if (key === '') root = value
+    return value
+  })
+  const token = tokens.get(root)
+  return token === undefined ? undefined : JSON.rawJSON(token)
+}
+
+function widgetResponse(payload, uri, req, id) {
+  if (id !== undefined) payload.id = id
   if (payload.error) {
     console.warn('FrameLab resource request failed', payload.error.code)
     return Response.json(payload)
@@ -136,7 +155,7 @@ function widgetResponse(payload, uri, req) {
     'FrameLab resource',
     uri === widgetURI ? 'v3' : 'v2',
     stream ? 'sse' : 'json',
-    typeof payload.id,
+    id !== undefined ? 'wide-id' : typeof payload.id,
   )
   if (stream)
     return new Response('event: message\ndata: ' + JSON.stringify(payload) + '\n\n', {
@@ -159,6 +178,7 @@ async function callStudio(req, env, owner, web) {
   const data = JSON.parse(body)
   if (!data || typeof data !== 'object' || Array.isArray(data)) return invalid()
   const hosted = env.HOSTING === 'vercel' && !web
+  const id = hosted ? originalId(body, data) : undefined
   const widget = hosted && data.method === 'resources/read'
   const requestedURI = widget && data.params?.uri
   const rpcBody =
@@ -183,14 +203,19 @@ async function callStudio(req, env, owner, web) {
     logic,
     widget ? {} : assets,
   )
-  if (widget) return widgetResponse(await result.json(), requestedURI, req)
+  if (widget) return widgetResponse(await result.json(), requestedURI, req, id)
+  const response = async () => {
+    const message = await result.json()
+    if (id !== undefined) message.id = id
+    return message
+  }
   if (hosted && data.method === 'resources/list') {
-    const json = await result.json()
+    const json = await response()
     json.result.resources[0].uri = widgetURI
     return Response.json(json)
   }
   if (hosted && data.method === 'tools/call' && data.params?.name === 'show_studio') {
-    const json = await result.json()
+    const json = await response()
     const studio = json.result?.structuredContent
     if (studio && !json.result.isError) {
       const tab = studio.tab
@@ -209,8 +234,9 @@ async function callStudio(req, env, owner, web) {
     }
     return Response.json(json)
   }
-  if (data.method !== 'tools/list') return result
-  const json = await result.json()
+  if (data.method !== 'tools/list')
+    return id === undefined || result.status === 202 ? result : Response.json(await response())
+  const json = await response()
   for (const tool of json.result.tools) {
     if (hosted && tool.name === 'show_studio') {
       tool._meta.ui.resourceUri = widgetURI
@@ -337,7 +363,7 @@ export default {
       else res = invalid(503)
     }
     const out = new Response(res.body, res)
-    if (!out.headers.has('Cache-Control')) out.headers.set('Cache-Control', 'no-store')
+    out.headers.set('Cache-Control', path === '/mcp' ? 'no-store, no-transform' : 'no-store')
     out.headers.set('X-Frame-Options', 'DENY')
     out.headers.set('X-Content-Type-Options', 'nosniff')
     out.headers.set('Referrer-Policy', 'strict-origin')
