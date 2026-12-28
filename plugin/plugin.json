@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "framelab",
   "version": "2.0.0",
-  "description": "Start with an idea or ask for one. Compare three AI voices, describe a performance, tune picture and audio targets, and work with ChatGPT on a script, preview or video. Assign creative roles and save YouTube release drafts. Production tools and scheduled tasks depend on your ChatGPT account. Channel uploads require separate Google authorization and a final review in the web workspace.",
+  "description": "Explore a video idea, compare three AI voices, and direct a script, preview or video in ChatGPT. Choose framing, narration and export targets. Save a private release draft, then open FrameLab Studio to review it. Eligible testers can connect their own YouTube channel and approve an upload. You can also use YouTube Studio. Available production tools depend on your ChatGPT account. FrameLab is free with no purchases.",
   "author": {
     "name": "Pouyan Jahangiri",
     "email": "contact@pouyan.ai",
@@ -21,7 +21,7 @@
         "displayName": "FrameLab",
         "developerName": "Pouyan Jahangiri",
         "shortDescription": "Direct a video in ChatGPT",
-        "longDescription": "Start with an idea or ask for one. Compare three AI voices, describe a performance, tune picture and audio targets, and work with ChatGPT on a script, preview or video. Assign creative roles and save YouTube release drafts. Production tools and scheduled tasks depend on your ChatGPT account. Channel uploads require separate Google authorization and a final review in the web workspace.",
+        "longDescription": "Explore a video idea, compare three AI voices, and direct a script, preview or video in ChatGPT. Choose framing, narration and export targets. Save a private release draft, then open FrameLab Studio to review it. Eligible testers can connect their own YouTube channel and approve an upload. You can also use YouTube Studio. Available production tools depend on your ChatGPT account. FrameLab is free with no purchases.",
         "category": "Creativity",
         "defaultPrompt": [
           "Open FrameLab and let me compare voices for a film about rain.",
@@ -96,7 +96,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial directory candidate. Includes a configurable creative brief, three AI narration samples, video and audio settings, creative roles and release drafts."
+        "release_notes": "First public release candidate. Includes three AI narrator samples, customizable briefs, creative roles, and private release drafts. The web studio supports Google sign-in for YouTube testing. Creators choose the file and review the destination before each upload."
       }
     }
   }
