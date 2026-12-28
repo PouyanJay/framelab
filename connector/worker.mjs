@@ -126,20 +126,15 @@ function widgetResponse(payload) {
     console.warn('FrameLab resource request failed', payload.error.code)
     return Response.json(payload)
   }
-  const { uri, mimeType, text, _meta } = payload.result.contents[0]
-  const meta = {
-    ..._meta,
-    ui: { ..._meta.ui, csp: { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] } },
-    'openai/widgetDomain': ORIGIN,
-    'openai/widgetCSP': {
-      connect_domains: [ORIGIN],
-      resource_domains: [ORIGIN],
-      redirect_domains: [ORIGIN],
-    },
+  const { uri, mimeType, text } = payload.result.contents[0]
+  // Advertise one domain and one policy through the MCP Apps resource.
+  const ui = {
+    domain: ORIGIN,
+    prefersBorder: true,
+    csp: { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] },
   }
-  payload.result.contents = [{ uri, mimeType, text, _meta: meta }]
-  console.info('FrameLab widget served', text.length)
-  return Response.json(payload)
+  payload.result.contents = [{ uri, mimeType, text, _meta: { ui } }]
+  return Response.json(payload, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
 }
 
 // Reconstruct internal requests with a verified owner. Client-supplied identity,
