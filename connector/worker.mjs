@@ -81,7 +81,13 @@ async function authorize(req, env, user) {
   )
     .bind(key, user.id, Math.floor(Date.now() / 1000))
     .first()
-  if (!bound) return invalid(403)
+  if (!bound)
+    return page(
+      'Start a new connection',
+      '<p>This approval has already been used or expired. Return to ChatGPT to check the connection. If it is still pending, cancel and choose Connect again.</p>',
+      new Headers(),
+      403,
+    )
   if (form.get('decision') !== 'approve') {
     const denied = await oauth.denyConsent(req, handle)
     return new Response(null, { status: 303, headers: denied.headers })

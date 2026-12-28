@@ -1,9 +1,13 @@
 const escape = (value) => String(value).replace(/[&<>"']/g, (s) => '&#' + s.charCodeAt(0) + ';')
-export function page(title, body, headers = new Headers(), status = 200) {
+export function page(title, body, headers = new Headers(), status = 200, consentForm = false) {
   headers.set('Content-Type', 'text/html; charset=utf-8')
+  // Chromium can apply form-action to every redirect after the form POST,
+  // including ChatGPT's return to the developer dashboard. Registration and
+  // grant issuance still accept only the exact ChatGPT callback patterns.
+  const formTargets = consentForm ? ' https://chatgpt.com https://platform.openai.com' : ''
   headers.set(
     'Content-Security-Policy',
-    "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self' https://chatgpt.com",
+    "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'" + formTargets,
   )
   return new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -54,13 +58,17 @@ export function consent(user, info, handle, headers) {
 <small>App name supplied at registration · ${escape(info.clientName)}</small>
 <ul><li>Read briefs and compare narrators</li><li>Read, change and clear your defaults</li>
 <li>Read, create, edit and delete your drafts</li></ul>
-<p>Only you can approve a YouTube upload in the web studio. This connection cannot upload videos.</p>
-<form method="post" action="/authorize">
+<p>${user.id.startsWith('review-') ? 'The sample studio has no upload access.' : 'Only you can approve a YouTube upload in the web studio. This connection cannot upload videos.'}</p>
+<form method="post" action="/authorize" id="consent">
 <input type="hidden" name="handle" value="${escape(handle)}">
 <button name="decision" value="approve" class="primary">Allow access</button>
 <button name="decision" value="deny">Cancel</button></form>
-<small>Permission · ${escape(info.scope.join(', '))}</small>`,
+<output id="return-status" role="status" hidden></output>
+<small>Permission · ${escape(info.scope.join(', '))}</small>
+<script defer src="/media/consent.js"></script>`,
     headers,
+    200,
+    true,
   )
 }
 export function account(user, revoked) {

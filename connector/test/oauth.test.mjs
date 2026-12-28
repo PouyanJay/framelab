@@ -98,6 +98,8 @@ test('independent OAuth connection and private Studio', async (t) => {
   const begin = async () => {
     const consent = await good(await fetch(authPath, { headers: { cookie } }))
     const body = await consent.text()
+    assert.match(consent.headers.get('content-security-policy'), /form-action 'self' https:\/\/chatgpt\.com https:\/\/platform\.openai\.com$/)
+    assert.match(body, /sample studio has no upload access/)
     assert.match(body, /chatgpt.com/)
     const handle = body.match(/name="handle" value="([^"]+)"/)[1]
     return { handle, headers: { Cookie: cookie + '; ' + cookies(consent), Origin: ORIGIN } }
@@ -114,7 +116,9 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.equal(url.origin + url.pathname, REDIRECT)
   assert.equal(url.searchParams.get('iss'), ORIGIN)
   assert.equal(url.searchParams.get('state'), state)
-  assert.equal((await approve(tx, 'approve')).status, 403)
+  const duplicate = await approve(tx, 'approve')
+  assert.equal(duplicate.status, 403)
+  assert.match(await duplicate.text(), /already been used or expired/)
   const code = url.searchParams.get('code')
   const exchange = {
     client_id,

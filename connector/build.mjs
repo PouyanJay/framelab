@@ -8,6 +8,7 @@ mkdirSync('dist')
 const vercel = process.argv.includes('--vercel')
 const staticDir = vercel ? 'dist/public' : 'dist'
 cpSync('../studio/public', staticDir, { recursive: true })
+cpSync('consent.js', staticDir + '/media/consent.js')
 // A Pages advanced-mode worker intercepts every dynamic route, including discovery.
 if (!vercel)
   writeFileSync('dist/_routes.json', JSON.stringify({ version: 1, include: ['/*'], exclude: [] }))
