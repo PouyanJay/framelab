@@ -148,6 +148,16 @@ test('independent OAuth connection and private Studio', async (t) => {
   const resources = await run('resources/list')
   const widget = (await run('resources/read', { uri: resources.resources[0].uri })).contents[0]
   assert.equal(widget._meta.ui.domain, ORIGIN)
+  assert.equal(widget.uri, tools.find((tool) => tool.name === 'show_studio')._meta.ui.resourceUri)
+  assert.equal(widget.mimeType, 'text/html;profile=mcp-app')
+  if (process.env.DEPLOY_TARGET === 'vercel') {
+    assert(Buffer.byteLength(widget.text) < 65536)
+    assert.deepEqual(widget._meta.ui.csp, { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] })
+    assert.doesNotMatch(widget.text, /atob\(sounds|data:audio|__ART__/)
+    for (const file of ['ellis.mp3', 'mira.mp3', 'reed.mp3', 'studio.webp']) {
+      assert(widget.text.includes(ORIGIN + '/samples/' + file))
+    }
+  }
   assert.doesNotMatch(widget.text, /signin-with-chatgpt|99999-example|chatgpt\.site/)
   const call = (name, args = {}) =>
     run('tools/call', { name, arguments: args }).then((d) => d.structuredContent)

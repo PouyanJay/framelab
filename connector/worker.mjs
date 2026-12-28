@@ -10,7 +10,7 @@ import sounds from '../studio/worker/voices.txt'
 import tabIcon from '../studio/worker/tab-icon.txt'
 import logic from '../studio/worker/creative.mjs?raw'
 import upload from '../studio/worker/upload.mjs?raw'
-import { ORIGIN, RESOURCE, SCOPE, REDIRECT } from './config.mjs'
+import { ORIGIN, RESOURCE, SCOPE, REDIRECT, VERSION } from './config.mjs'
 import { demoOwner, authenticate, accountChange, current, limit } from './identity.mjs'
 import { account, page, login, consent, privacy } from './screens.mjs'
 
@@ -98,6 +98,44 @@ async function authorize(req, env, user) {
   return new Response(null, { status: 303, headers: grant.headers })
 }
 
+// Keep the embedded document small. Do not send every voice recording in
+// resources/read. Only the public sample selected by the user is fetched.
+const sampleRoot = ORIGIN + '/samples/'
+const embeddedPanel = panel
+  .replace('data:image/webp;base64,__ART__', sampleRoot + 'studio.webp')
+  .replace("appInfo:{name:'FrameLab',version:'2.0.1'}", `appInfo:{name:'FrameLab',version:'${VERSION}'}`)
+  .replace(
+    'Uint8Array.from(atob(sounds[k]),c=>c.charCodeAt(0)).buffer',
+    "await (await fetch(sounds[k],{credentials:'omit',referrerPolicy:'no-referrer'})).arrayBuffer()",
+  )
+  .replace("'data:audio/mpeg;base64,'+sounds[k]", 'sounds[k]')
+const embeddedAssets = {
+  host: ORIGIN,
+  sounds: JSON.stringify(
+    Object.fromEntries(['ellis', 'mira', 'reed'].map((name) => [name, sampleRoot + name + '.mp3'])),
+  ),
+}
+function widgetResponse(payload) {
+  if (payload.error) {
+    console.warn('FrameLab resource request failed', payload.error.code)
+    return Response.json(payload)
+  }
+  const { uri, mimeType, text, _meta } = payload.result.contents[0]
+  const meta = {
+    ..._meta,
+    ui: { ..._meta.ui, csp: { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] } },
+    'openai/widgetDomain': ORIGIN,
+    'openai/widgetCSP': {
+      connect_domains: [ORIGIN],
+      resource_domains: [ORIGIN],
+      redirect_domains: [ORIGIN],
+    },
+  }
+  payload.result.contents = [{ uri, mimeType, text, _meta: meta }]
+  console.info('FrameLab widget served', text.length)
+  return Response.json(payload)
+}
+
 // Reconstruct internal requests with a verified owner. Client-supplied identity,
 // cookies and bearer tokens are never forwarded to the shared Studio service.
 async function callStudio(req, env, owner, web) {
@@ -108,6 +146,7 @@ async function callStudio(req, env, owner, web) {
   if (body.length > 131072) return invalid(413)
   const data = JSON.parse(body)
   if (!data || typeof data !== 'object' || Array.isArray(data)) return invalid()
+  const widget = env.HOSTING === 'vercel' && data.method === 'resources/read'
   if (web && data.method !== 'tools/call') return invalid(403)
   if (
     owner.startsWith('review-') &&
@@ -122,10 +161,11 @@ async function callStudio(req, env, owner, web) {
   const result = await serve(
     new Request(ORIGIN + (web ? '/actions' : '/mcp'), { method: 'POST', body, headers }),
     env.DB,
-    panel,
+    widget ? embeddedPanel : panel,
     logic,
-    assets,
+    widget ? embeddedAssets : assets,
   )
+  if (widget) return widgetResponse(await result.json())
   if (data.method !== 'tools/list') return result
   const json = await result.json()
   for (const tool of json.result.tools) {

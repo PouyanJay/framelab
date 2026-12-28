@@ -102,6 +102,17 @@ writeFileSync(
 )
 
 if (vercel) {
+  // Static assets for the embedded panel. No user-supplied media is served here.
+  const media = staticDir + '/samples'
+  mkdirSync(media, { recursive: true })
+  const samples = JSON.parse(readFileSync('../studio/worker/voices.txt', 'utf8'))
+  for (const name of ['ellis', 'mira', 'reed']) {
+    writeFileSync(media + '/' + name + '.mp3', Buffer.from(samples[name], 'base64'))
+  }
+  writeFileSync(
+    media + '/studio.webp',
+    Buffer.from(readFileSync('../studio/worker/banner.txt', 'utf8'), 'base64'),
+  )
   // This client-side utility generates no server-side data and confers no access.
   cpSync('reviewer-setup.html', staticDir + '/reviewer-setup.html')
   // Vercel reserves /.well-known. Write actual files from the provider's
