@@ -1,0 +1,99 @@
+<p align="center">
+  <a href="https://framelab.pouyan.ai/"><img src="website/media/studio.webp" alt="FrameLab — a clapperboard, microphone and amber play button on a black studio set" width="100%"></a>
+</p>
+
+<h1 align="center">FrameLab</h1>
+
+<p align="center"><strong>Direct a video in conversation. Keep the final cut in your hands.</strong></p>
+
+<p align="center">
+  <a href="https://studio.framelab.pouyan.ai/"><strong>Open Studio</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://framelab.pouyan.ai/#example">Watch the example</a>
+  &nbsp; · &nbsp;
+  <a href="#run-locally">Run locally</a>
+  &nbsp; · &nbsp;
+  <a href="https://framelab.pouyan.ai/support/">Get help</a>
+</p>
+
+FrameLab is a free video workspace for ChatGPT. Start with a question, a line of dialogue, or a rough cut. Describe the result you want in your own words. Open the controls when you want to make a specific choice about the voice, composition, pacing, or release.
+
+**Availability** · The [web studio](https://studio.framelab.pouyan.ai/) is live. The ChatGPT integration is in private development. The [plugin package](plugin/) is a review candidate. Public directory access and general YouTube upload access are pending.
+
+## Try a shot
+
+> Follow one raindrop from a rooftop to the river. Give me a 45-second vertical film. Let the sound change every time the surface changes. Hold the first line of narration until we hit the street.
+
+1. Paste the idea into **Brief**. Leave the visual direction open or describe a particular shot.
+2. In **Voice**, compare Ellis, Mira, and Reed. Playing a sample leaves the selected narrator in place.
+3. In **Video**, choose 9:16, 1080p, and 60 fps. Preview the brief, then choose **Copy brief** and paste it into ChatGPT.
+4. Ask for just the opening five seconds. When the cut works, develop the rest in the same conversation.
+
+The connected version also opens these controls inside ChatGPT. Rendering, speech generation, and scheduling depend on the tools available in the chat. Export settings describe the intended result. Check the finished file before release.
+
+## One scene, three readings
+
+Hear the same line against the same shot. Each link opens a short example with sound.
+
+| Narrator | Delivery | Landscape | Vertical |
+| --- | --- | --- | --- |
+| Ellis | Understated | [16:9](https://framelab.pouyan.ai/media/cradle-ellis.mp4) | [9:16](https://framelab.pouyan.ai/media/tall-ellis.mp4) |
+| Mira | Clear | [16:9](https://framelab.pouyan.ai/media/cradle-mira.mp4) | [9:16](https://framelab.pouyan.ai/media/tall-mira.mp4) |
+| Reed | Energetic | [16:9](https://framelab.pouyan.ai/media/cradle-reed.mp4) | [9:16](https://framelab.pouyan.ai/media/tall-reed.mp4) |
+
+## How it works
+
+The browser and the in-chat panel share a [settings schema](studio/worker/creative.mjs) and [interface](studio/worker/panel.html). You can override a setting for one video without changing your defaults. **Agents** lets you define creative roles and review passes. A role is a direction for the production, and a scheduled run starts only after a scheduling tool confirms it.
+
+| Creator action | MCP tools | Stored effect |
+| --- | --- | --- |
+| Explore a brief or compare voices | `show_studio`, `production_context` | Read only |
+| Keep or clear a workspace preference | `save_preferences`, `reset_preferences` | Updates this creator’s defaults |
+| Prepare a release | `create_job`, `list_jobs` | Creates or reads private drafts |
+| Revise or remove a release | `update_job`, `remove_job` | Checks ownership and revision before writing |
+
+A release draft contains metadata. Saving one never starts a render, schedules a background job, or uploads a file. Removing a draft leaves YouTube unchanged.
+
+### YouTube and privacy
+
+For enabled testers, [Jobs](https://studio.framelab.pouyan.ai/#jobs) opens a separate Google authorization flow. Each creator selects their own channel. The uploader asks for a ready draft, a local video, and a final review of the destination and visibility. The browser sends the approved video directly to Google. The Google access token stays in page memory. Creators can also finish in [YouTube Studio](https://studio.youtube.com/).
+
+[Privacy policy](https://framelab.pouyan.ai/privacy/) · [Terms](https://framelab.pouyan.ai/terms/) · [Support](https://framelab.pouyan.ai/support/)
+
+## Run locally
+
+Use **Node.js 24** and npm for Studio. Python 3 is optional for the static site. The following checks use an in-memory database and sample data. They require no API keys.
+
+```sh
+git clone https://github.com/PouyanJay/framelab.git
+cd framelab
+node tools/check-release.mjs
+cd studio
+node worker/check.mjs
+npm ci
+npm run dev
+```
+
+Open [localhost:5173](http://localhost:5173/brief). See the [Studio notes](studio/README.md) for local identity, database setup and the production build. To serve the marketing site independently, run this from the repository root.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory website
+```
+
+Open [localhost:8080](http://localhost:8080/). The website’s Studio links point to the live deployment.
+
+## Source map
+
+| Path | What lives here |
+| --- | --- |
+| [studio/worker](studio/worker/) | Studio UI, creative settings, MCP service, upload flow and contract tests |
+| [studio/drizzle](studio/drizzle/) | SQLite migrations for preferences and release drafts |
+| [plugin](plugin/) | Public manifest, connection declaration, skill, artwork and review cases |
+| [website](website/) | Homepage, demo clips, timed captions, support and policy pages |
+| [tools](tools/) | Release checks and reproducible draft packaging |
+
+For changes, run `node tools/check-release.mjs` from the root, then run `node worker/check.mjs` and `npm run build` inside `studio/`. Use [the release notes](plugin/README.md) for packaging and the separate checks that need a live ChatGPT connection.
+
+## Credits
+
+Created by [Pouyan Jahangiri](https://pouyan.ai). Code is available under the [MIT license](LICENSE). The bundled [Hugeicons](website/media/hugeicons-license.txt), [Manrope](website/media/manrope-license.txt), [Inter](website/media/inter-license.txt), [Newsreader](website/media/newsreader-license.txt) and [vendored UI styles](studio/vendor/shadcn-tailwind-4.13.0.LICENSE.md) retain their respective licenses.
