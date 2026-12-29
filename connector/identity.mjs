@@ -1,3 +1,4 @@
+import { templateKey } from '../studio/worker/server.mjs'
 import {
   generateRegistrationOptions,
   generateAuthenticationOptions,
@@ -100,6 +101,7 @@ export async function accountChange(req, env, path, user) {
     if (path === '/delete') {
       for (const name of ['release_jobs', 'studio_defaults', 'sessions'])
         commands.push(db.prepare('DELETE FROM ' + name + ' WHERE owner=?').bind(user.id))
+      commands.push(db.prepare('DELETE FROM studio_defaults WHERE owner=?').bind(templateKey(user.id)))
       commands.push(db.prepare('DELETE FROM members WHERE id=?').bind(user.id))
     }
     await db.batch(commands)

@@ -154,7 +154,7 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.ok(discovery.supportedVersions.includes('2026-07-28'))
   const catalog = await run('tools/list')
   const { tools } = catalog
-  assert.equal(tools.length, 9)
+  assert.equal(tools.length, 12)
   assert.ok(tools.every((item) => item.securitySchemes[0].scopes.includes(SCOPE)))
   const resources = await run('resources/list')
   const read = await run('resources/read', { uri: resources.resources[0].uri })
@@ -267,6 +267,14 @@ test('independent OAuth connection and private Studio', async (t) => {
   for (const [k, v] of Object.entries(reusable)) assert.equal(after[k], v)
   assert.deepEqual((await call('list_jobs')).jobs, queueBefore)
   await call('reset_preferences')
+  const library=await call('list_templates')
+  const tpl=await call('save_template',{revision:library.revision,name:'Portrait',settings:{framing:'9:16',voice:'mira',titleStyle:'Educational',title:'Old title'}})
+  assert(tpl.id)
+  const reapplied=await call('production_context',{templateId:tpl.id,topic:'Another video'})
+  assert.equal(reapplied.preferences.voice,'mira')
+  assert.equal(reapplied.preferences.title,'')
+  assert.equal(reapplied.preferences.titleStyle,'Educational')
+  assert.equal((await call('manage_template',{action:'delete',revision:tpl.revision,id:tpl.id})).templates.length,0)
   const job = (
     await call('create_job', {
       title: 'Rain on Glass',
