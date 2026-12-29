@@ -592,7 +592,7 @@ try {
   await tab.locator('[data-job]').filter({hasText:'Raindrops on a city street'}).click()
   await tab.waitForSelector('[data-key=titleGuide]')
   const sentDraft=await tab.evaluate(async()=>{
-    const {job}=await prepareCopy('both')
+    const job=await prepareCopy('both')
     render()
     return job
   })
