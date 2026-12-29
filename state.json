@@ -26,5 +26,11 @@
     }
   },
   "active": "primary",
-  "phase": "staged"
+  "phase": "checking",
+  "head": "d522ce984a8af1f9e7a72f7c3dc772e53d6346ea",
+  "counts": {},
+  "lease": {
+    "owner": "949f400e-18d3-4c6f-b9b7-4c7c9b6759a1",
+    "until": 1798576467875
+  }
 }
