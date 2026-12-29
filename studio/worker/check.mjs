@@ -18,7 +18,7 @@ const ok=async(...args)=>{const r=await call(...args);assert(!r.isError,r.conten
 const bad=async(...args)=>assert((await call(...args)).isError);
 assert((await rpc('server/discover')).capabilities.tools);
 const tools=(await rpc('tools/list')).tools;
-assert.deepEqual(tools.map(t=>t.name),['show_studio','production_context','save_preferences','reset_preferences','create_job','list_jobs','update_job','remove_job','approve_copy']);
+assert.deepEqual(tools.map(t=>t.name),['show_studio','production_context','save_preferences','reset_preferences','create_job','list_jobs','update_job','remove_job','list_templates','save_template','manage_template','approve_copy']);
 assert.deepEqual(tools.at(-1)._meta.ui.visibility,['app']);
 for(const t of tools)for(const k of ['readOnlyHint','openWorldHint','destructiveHint'])assert.equal(typeof t.annotations[k],'boolean');
 const doc=(await rpc('resources/read',{uri:tools[0]._meta.ui.resourceUri})).contents[0];
@@ -27,8 +27,8 @@ assert.equal(doc._meta.ui.domain,'https://studio.framelab.pouyan.ai');
 assert.deepEqual(doc._meta.ui.csp,{connectDomains:[],resourceDomains:[]});
 assert.deepEqual(doc._meta['openai/widgetCSP'].redirect_domains,[doc._meta.ui.domain]);
 for(const t of tools){
-  assert.equal(t.annotations.readOnlyHint,['show_studio','production_context','list_jobs'].includes(t.name),t.name);
-  assert.equal(t.annotations.destructiveHint,['save_preferences','reset_preferences','update_job','remove_job','approve_copy'].includes(t.name),t.name);
+  assert.equal(t.annotations.readOnlyHint,['show_studio','production_context','list_jobs','list_templates'].includes(t.name),t.name);
+  assert.equal(t.annotations.destructiveHint,['save_preferences','reset_preferences','save_template','manage_template','update_job','remove_job','approve_copy'].includes(t.name),t.name);
   assert.equal(t.annotations.openWorldHint,false,t.name);
 }
 console.log('Verified widget domain, explicit external destination, and read, overwrite and delete annotations.');
@@ -161,7 +161,7 @@ assert.throws(()=>meta({...s,kids:'Choose before upload'}));assert.throws(()=>me
 assert.equal((await serve(new Request('https://test/actions',{method:'POST'}),db)).status,403);
 let brief=makeBrief(choices({voice:'reed',roles:JSON.stringify([{active:true,name:'My role',task:'narrative'}]),mode:'Pick roles',direction:'original',resolution:'2160p'}),'Prototype');
 for(const t of ['My role','2160p','original',namedVoices.reed.id])assert(brief.includes(t));
-console.log('Verified resources, '+Object.keys(schema).length+' settings, 9 tools, user isolation, job locks, YouTube metadata and voice selection.');
+console.log('Verified resources, '+Object.keys(schema).length+' settings, '+tools.length+' tools, user isolation, job locks, YouTube metadata and voice selection.');
 // Publisher config and viewer consent use separate flows. Never load a client ID from a visitor.
 const testChannel={id:'abc',title:'Example',handle:'@example'}
 const channelDesk={status:()=>({active:testChannel,connected:true})}
@@ -255,3 +255,46 @@ assert.deepEqual(briefSections(choices({scope:'concept'}),'Sketch').map(r=>r.key
 assert.match(brief,/## Idea\nPrototype\noriginal\n\n## Output/)
 assert.match(brief,/Do not upload or publish\./)
 for(const path of ['v2-1','v2-2','v2-3','v2-4'])assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-'+path+'.html'})).contents[0].text,doc.text)
+// A legacy default is a single reusable template until the owner first writes.
+{
+ const who='series-owner'
+ const op=(name,args={})=>ok(name,args,who)
+ mem.prepare('INSERT INTO studio_defaults(owner,preferences) VALUES(?,?)').run(who,JSON.stringify({voice:'ellis',direction:'old topic'}))
+ const legacy=await op('list_templates')
+ assert.equal(legacy.templates.length,1)
+ assert.equal((await op('show_studio')).preferences.voice,'ellis')
+ const setup={format:'lecture',voice:'mira',fps:'24',framing:'16:9',palette:'Custom — #111111 70%, #FFFFFF 30%',tone:'Calm',accent:'Canadian',rate:1.15,descriptionStyle:'Educational',titleStyle:'Custom',titleGuide:'Short questions',cadence:'Weekly',zone:'America/Vancouver',when:'Friday · 10:00',roles:JSON.stringify([{name:'Lead',task:'Check references',active:true}]),mode:'Pick roles'}
+ const sensitive={title:'Unique title',description:'Only here',direction:'Secret',channel:'Not transferred',releaseAt:'2032-05-05',disclose:'Yes',kids:'Yes',visibility:'public',notify:'Yes',tags:'series',playlist:'Course',releaseNote:'One-time note'}
+ const first=await op('save_template',{revision:legacy.revision,name:'Course',settings:{...setup,...sensitive},makeDefault:true})
+ const read=await op('list_templates',{id:first.id})
+ for(const [k,v] of Object.entries(setup))assert.equal(read.template.settings[k],v,k)
+ for(const k of Object.keys(sensitive))assert(!Object.hasOwn(read.template.settings,k))
+ assert.equal((await op('production_context')).preferences.voice,'mira')
+ assert.equal((await op('show_studio',{templateId:'defaults'})).preferences.voice,'ellis')
+ assert.equal((await op('production_context',{templateId:first.id,voice:'reed'})).preferences.voice,'reed')
+ assert.equal((await op('production_context',{templateId:first.id})).preferences.voice,'mira')
+ for(const k of ['list_templates','show_studio','create_job','production_context'])
+   await bad(k,k==='list_templates'?{id:first.id}:k==='create_job'?{topic:'New',templateId:first.id}:{templateId:first.id},'different')
+ await bad('manage_template',{revision:legacy.revision,id:first.id,action:'delete'},who)
+ await bad('save_template',{revision:first.revision,name:' course ',settings:setup},who)
+ const saved=(await op('create_job',{templateId:first.id,topic:'Episode two',...sensitive})).job
+ const second=await op('save_template',{name:'Edition',revision:first.revision,draftId:saved.id,releaseOptions:true})
+ const b=(await op('show_studio',{templateId:second.id})).preferences
+ for(const k of ['visibility','playlist','tags','notify'])assert.equal(b[k],sensitive[k])
+ for(const k of ['title','description','direction','channel','releaseAt','disclose','kids','releaseNote'])assert.equal(b[k],defaults[k])
+ assert.equal((await op('list_jobs')).jobs.length,1)
+ const updated=await op('save_template',{revision:second.revision,id:first.id,name:'Course',settings:{voice:'iris',cadence:'Once',when:'2030-01-02'}})
+ const fresh=await op('show_studio')
+ assert.equal(fresh.preferences.voice,'iris')
+ assert.equal(fresh.preferences.cadence,'Manual')
+ assert.equal(fresh.preferences.when,'')
+ const previous=(await op('list_jobs',{id:saved.id})).jobs[0]
+ assert.equal(previous.preferences.voice,'mira')
+ assert.equal(previous.topic,'Episode two')
+ assert.equal(previous.state,'draft')
+ await op('manage_template',{id:first.id,revision:updated.revision,action:'delete'})
+ assert.equal((await op('show_studio')).preferences.voice,'natural')
+ assert.equal((await op('list_templates')).templates.length,2)
+ assert.equal((await op('list_jobs')).jobs.length,1)
+ console.log('Passed template isolation, legacy defaults, explicit release options, stale updates, fresh approvals and independent projects.')
+}

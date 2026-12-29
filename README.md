@@ -66,7 +66,9 @@ A release draft contains metadata. Saving one never starts a render, schedules a
 
 ### Brief preferences
 
-Select **Refine in chat** next to **Review package** to discuss the brief. Use **More settings → Brief defaults** to save or reset preferences without saving the current prompt. More settings remembers its open or closed state on supported devices. Speech recognition is optional. A browser may process audio through its speech service. FrameLab receives the text you choose to insert and does not store recordings. If microphone access is unavailable, use keyboard dictation.
+Select **Refine in chat** next to **Review package** to discuss the brief. Use **Brief → Templates → Save current settings** to name a setup. Open a saved draft in Publish and return to Brief to capture that project. Choose a template to start a fresh project, or apply one to an unsaved brief while keeping its words. Use the menu next to a template to rename, replace, delete or make it the default.
+
+Templates keep visual direction, palette shares, typography, narrator tuning, production roles and recurring timing, export targets, and the writing styles for YouTube. Release preferences are opt-in. Always confirm the channel, disclosures, approvals and dates for a new release. Original reference images remain on the device. Only the settings extracted from them are reusable. Existing defaults appear as **My defaults**. The two installations keep separate private libraries. More settings remembers its open or closed state on supported devices. Speech recognition is optional. A browser may process audio through its speech service. FrameLab receives the text you choose to insert and does not store recordings. If microphone access is unavailable, use keyboard dictation.
 
 ### YouTube writing
 

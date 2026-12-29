@@ -90,6 +90,8 @@ if (process.argv.includes('--live')) {
       else {
         assert(body.includes('function copyView(') && body.includes("version:'"+expected+"'"))
         assert(body.includes('approve_copy'))
+        if(panel.includes('id="templates"'))for(const part of ['id="templates"','list_templates','save_template','manage_template','templateSnapshot'])
+          assert(body.includes(part),'Missing template controls on '+url)
         const pin=handoffPins[new URL(url).origin]
         if (!body.includes('let pluginId="plugin_')) {
           assert(body.includes('const handoffPin="'+pin+'"') && body.includes('async function restoreHandoff()'),

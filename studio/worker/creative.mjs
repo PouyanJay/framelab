@@ -46,6 +46,27 @@ export function term(k,v){if(k==='style'&&v==='custom')return 'Adapt to subject'
 export const roleSamples=[['Researcher','Find credible sources and test the key claims.'],['Writer','Make the opening earn attention and simplify difficult ideas.'],['Visual director','Design original demonstrations and check legibility.'],['Sound editor','Check pronunciation, mix and timing.'],['Reviewer','Check the actual cut, calculations and captions.'],['Channel editor','Prepare honest YouTube metadata and release notes.']];
 export const copyFields=['title','description','titleStyle','descriptionStyle','titleGuide','descriptionGuide']
 export const jobFields=[...copyFields,'channel','tags','playlist','releaseAt','releaseNote','when','kids','disclose','visibility','notify'];
+// This explicit list is shared by Studio and the server. A new job field must
+// be reviewed before it can cross into a reusable project template.
+export const repeatableKeys=[
+ 'format','customFormat','scope','customScope','length','duration','language','audience','deliver',
+ 'style','styleNote','palette','typography','framing','resolution','fps','codec','quality','colors',
+ 'captions','bitrate','renderNote','voice','customVoice','voiceNote','accent','tone','pronounce',
+ 'rate','pitch','gain','pause','emotion','music','sampleRate','mix','loudness','audioRate',
+ 'mode','roles','teamNote','passes','retries','cadence','zone','titleStyle','descriptionStyle',
+ 'titleGuide','descriptionGuide','category'
+]
+export function templateSnapshot(input,releaseOptions=false){
+ const src=choices(input)
+ const out=Object.fromEntries(repeatableKeys.map(key=>[key,src[key]]))
+ if(['Once','Manual'].includes(src.cadence))out.cadence='Manual'
+ else out.when=src.when
+ if(releaseOptions){
+   for(const k of ['tags','playlist','notify','visibility'])out[k]=src[k]
+ }
+ return out
+}
+
 export function compact(p){return Object.fromEntries(Object.entries(p).filter(([k,v])=>!jobFields.includes(k)&&k!=='direction'&&v!==''))}
 // Compare only single, explicit instructions. Leave ambiguous creative intent to the conversation.
 export function briefConflicts(p,topic=''){
