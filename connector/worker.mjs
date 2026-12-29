@@ -247,10 +247,10 @@ async function callStudio(req, env, owner, web) {
           type: 'text',
           text:
             '[Open ' +
-            tab +
+            ({ jobs: 'new video', channel: 'existing video', agents: 'creative team' }[tab] || tab) +
             ' controls in FrameLab](' +
             studio.studioUrl +
-            '). The link opens this tab in the web studio. Only the tab name is included. No defaults or drafts changed.',
+            '). The link opens this section in the web studio. Only the section name is included. No defaults or drafts changed.',
         },
       ]
     }
@@ -264,7 +264,7 @@ async function callStudio(req, env, owner, web) {
       tool._meta.ui.resourceUri = widgetURI
       tool._meta['openai/outputTemplate'] = widgetURI
       tool.description =
-        'Show video settings or compare narrators. Use the channel tab to open the YouTube editor in Studio. The creator approves changes there. Give the user the returned studioUrl as a link. For production requests use production_context.'
+        'Show video settings or compare narrators. Use tab=agents for Creative team, tab=jobs for Publish → New videos and tab=channel for Publish → Existing videos. The creator approves changes there. Give the user the returned studioUrl as a link. For production requests use production_context.'
     }
     tool.securitySchemes = [{ type: 'oauth2', scopes: [SCOPE] }]
     tool._meta.securitySchemes = tool.securitySchemes

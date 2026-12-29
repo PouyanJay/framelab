@@ -6,8 +6,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1b1c);--fg:light-dark(#201e1c,#faf9f7);--muted:light-dark(#68645f,#b7b6b6);--line:light-dark(#dfdfda,#414142);--well:light-dark(#f6f5f2,#262627);--accent:light-dark(#b84909,#ffac66);--hot:#ff994b;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--fg);background:var(--bg)}
 *{box-sizing:border-box;min-width:0}body{margin:0}main{max-width:710px;margin:auto;padding:0 0 10px}body.web{background:var(--well);min-height:100vh;padding:2.5vw 0}body.web main{background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden}header{height:clamp(136px,29vw,185px);background:#000 url(data:image/webp;base64,__ART__) right center/contain no-repeat;color:#fff;display:flex;align-items:center;padding:5%;position:relative;isolation:isolate}header:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0de8 4%,#0b0b0d66 41%,transparent 64%);z-index:-1}h1{font-size:clamp(26px,5vw,38px);font-weight:670;letter-spacing:-.065em;margin:0;line-height:1.12}header p{color:#f3dfcd;max-width:14em;margin:7px 0 0;font-size:clamp(.8rem,2.6vw,.95rem)}h2,h3,p,output{margin:0}h2,h3{font-weight:630;letter-spacing:-.03em}h3{font-size:1.02rem}p,small,.link{color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}button,a,summary{touch-action:manipulation;cursor:pointer;color:inherit}button,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);padding:9px 12px;border-radius:12px;background:var(--bg);width:100%;min-height:43px;max-width:100%}button,.btn{width:auto;font-size:.885rem;font-weight:560;text-decoration:none}button:hover{border-color:var(--muted)}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}textarea{resize:vertical;display:block;min-height:76px}label{display:flex;flex-direction:column;gap:5px;font-size:.87rem;font-weight:550}label input,label textarea{font-size:1rem;font-weight:420}label>span{display:flex;justify-content:space-between;gap:4px}input[type=range]{accent-color:var(--accent);margin:0;padding:0;min-height:26px}input[type=checkbox]{accent-color:var(--accent);min-height:20px;width:20px}
 nav{display:flex;padding:0 3.2%;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:2px}nav button{padding:0 2%;font-size:.91rem;border:0;min-height:50px;background:transparent;color:var(--muted);border-radius:0}nav button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent);color:var(--fg);font-weight:620}
-#screen,.stack{display:grid;gap:15px}#screen{padding:18px 4% 12px}.box,details{display:grid;gap:12px;border:1px solid var(--line);border-radius:15px;padding:14px}details{display:block}summary{font-weight:560;font-size:.91rem}details[open]>summary{margin:0 0 15px}details input+button{margin-top:9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.row>*{overflow-wrap:anywhere}.fill{flex:1}.flat{border:0;background:none;min-height:34px;padding:4px;color:var(--muted);font-weight:480}.flat:hover{text-decoration:underline}.primary{background:var(--hot);color:#211304;border:1px solid transparent;font-weight:660}.primary:hover{background:#ffa862;border:1px solid transparent}.selected{color:var(--accent);background:var(--well);border-color:var(--accent)}.voices{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.voices>div{display:grid;text-align:center;gap:5px}.voices button strong{display:block;font-size:1rem}.voices small{display:block;font-weight:400;font-size:.79rem}.play{font-size:.86rem;min-height:37px;padding:5px}.play[aria-pressed=true]{background:var(--fg);color:var(--bg)}.primary.fill{flex:2}.mini{font-size:.83rem}.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.job button{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job small{display:block}a.link{color:var(--accent)}.warning{color:var(--accent)}#login[hidden],#msg:empty,#prompt[hidden]{display:none}#msg{position:sticky;bottom:8px;display:block;background:var(--fg);color:var(--bg);border-radius:12px;padding:12px;margin:6px 4%;font-size:.92rem;overflow-wrap:anywhere;z-index:3}#prompt{margin:6px 4%;width:92%}dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:16px;max-width:min(520px,94%);padding:20px}dialog::backdrop{background:#0009}dialog>*{margin:0 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:12px;background:var(--well);border-radius:12px}.meta{font-size:.83rem;color:var(--muted)}.wide{grid-column:1/-1}#lead{font-size:1rem}.spacer{display:block;height:3px}
-@media(max-width:520px){body.web{padding:0}body.web main{border:none;border-radius:0}header{height:clamp(102px,33vw,165px)}header p{max-width:12ch}nav button{padding:0 4px;font-size:.86rem}.row{gap:6px}.box{padding:11px}.voices button{padding:7px 4px}button{padding:8px}.grid{gap:10px}#screen{gap:13px}.row .flat{font-size:.82rem}}
+#screen,.stack{display:grid;gap:15px}#screen{padding:18px 4% 12px}.box,details{display:grid;gap:12px;border:1px solid var(--line);border-radius:15px;padding:14px}details{display:block}summary{font-weight:560;font-size:.91rem}details[open]>summary{margin:0 0 15px}details input+button{margin-top:9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.row>*{overflow-wrap:anywhere}.fill{flex:1}.flat{border:0;background:none;min-height:34px;padding:4px;color:var(--muted);font-weight:480}.flat:hover{text-decoration:underline}.primary{background:var(--hot);color:#211304;border:1px solid transparent;font-weight:660}.primary:hover{background:#ffa862;border:1px solid transparent}.selected{color:var(--accent);background:var(--well);border-color:var(--accent)}.voices{display:grid}.primary.fill{flex:2}.mini{font-size:.83rem}.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.job button{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job small{display:block}a.link{color:var(--accent)}.warning{color:var(--accent)}#login[hidden],#msg:empty,#prompt[hidden]{display:none}#msg{position:sticky;bottom:8px;display:block;background:var(--fg);color:var(--bg);border-radius:12px;padding:12px;margin:6px 4%;font-size:.92rem;overflow-wrap:anywhere;z-index:3}#prompt{margin:6px 4%;width:92%}dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:16px;max-width:min(520px,94%);padding:20px}dialog::backdrop{background:#0009}dialog>*{margin:0 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:12px;background:var(--well);border-radius:12px}.meta{font-size:.83rem;color:var(--muted)}.wide{grid-column:1/-1}#lead{font-size:1rem}.spacer{display:block;height:3px}
+@media(max-width:520px){body.web{padding:0}body.web main{border:none;border-radius:0}header{height:clamp(102px,33vw,165px)}header p{max-width:12ch}nav button{padding:0 4px;font-size:.86rem}.row{gap:6px}.box{padding:11px}button{padding:8px}.grid{gap:10px}#screen{gap:13px}.row .flat{font-size:.82rem}}
 @media(max-width:340px){.grid{grid-template-columns:1fr}nav button{font-size:.8rem;padding:0 2px}}
 /* Web display uses the same type and colors as the public FrameLab site. */
 :root:has(body.web){color-scheme:dark;background:#000}
@@ -20,10 +20,7 @@ body.web{
 body.web main{border-color:#1e1e20}
 .web header h1{letter-spacing:-.055em;font-weight:700}
 .web header p{color:#d1cfcc}
-.web nav{border:0;padding:8px 3.5% 0;gap:3px}
-.web nav button{min-height:42px;flex:1;padding:0 2px;border-radius:11px;font-weight:550;transition:color .15s, background .15s}
 .web nav button:hover{color:var(--fg);background:#111}
-.web nav button[aria-pressed=true]{color:var(--accent);background:#20150f;box-shadow:none;font-weight:650}
 .web textarea,.web input:not([type=range],[type=checkbox]),.web .picker{background:#0b0b0c}
 .web :is(textarea,input)::placeholder{color:#959598}
 .web label,.web .field{font-weight:600}
@@ -72,9 +69,7 @@ body.web main{border-color:#1e1e20}
 @media(prefers-reduced-motion:reduce){#choices:not([hidden]){animation:none}.picker,.picker svg,.web nav button{transition:none}}
 @media(forced-colors:active){#choices .choice.hot{outline:1px solid Highlight;outline-offset:-2px}}
 /* Keep the creator's controls usable in the narrow ChatGPT panel. */
-nav{gap:2px;padding-inline:3%;flex-wrap:wrap}
-nav button{flex:1;padding-inline:3px}
-@media(max-width:480px){nav,.web nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}nav button,.web nav button{font-size:clamp(.81rem,3.6vw,.875rem);min-height:44px;padding-inline:1px}}
+
 .yt-stack,.yt-stack article{display:grid;gap:16px}
 .yt-stack article{padding:16px 0;border-top:1px solid var(--line)}
 .yt-stack article:first-child{border-top:0}
@@ -131,16 +126,15 @@ body.web main:has(#channel-desk){overflow:clip}
 .yt-pair p,.yt-stack article small{overflow-wrap:anywhere}
 .yt-visibility input{width:100%;height:100%}
 .yt-stack [data-remove-image]{display:block;margin-top:6px}
-body:has(#screen[data-panel=channel]) #login{display:none!important}
 /* Brief */
 .fl-icon{flex:none;width:19px;height:19px;vertical-align:middle}
-.fl-line,.brief-head,.fl-tools,.quiet,#preview,#send,#extras,.resolve-card h3,#voice-input button,.fl-list button{display:flex;align-items:center;gap:9px}
+.fl-line,.brief-head,.fl-tools,.quiet,#preview,#send,#extras,.resolve-card h3,.fl-list button{display:flex;align-items:center;gap:9px}
 .fl-line,.brief-head{justify-content:space-between}
 .brief-head{margin:-8px 0 -8px}
 .brief-head label{font-size:1.025rem;letter-spacing:-.018em;font-weight:610}
 .quiet{border:0;background:transparent;justify-content:center;min-width:44px;min-height:44px;padding:6px;color:var(--muted)}
 .quiet:hover,.quiet:focus-visible{color:var(--fg);background:var(--well)}
-#brief-more{margin-right:-9px}
+
 #brief-more svg{width:22px;height:22px}
 #screen[data-panel=brief]{gap:14px}
 #composer{border:1px solid var(--line);border-radius:18px;padding:14px 14px 9px;transition:border-color .15s}
@@ -155,20 +149,16 @@ body:has(#screen[data-panel=channel]) #login{display:none!important}
 .mic:hover{border-color:var(--accent);color:var(--accent)}
 .mic svg{width:21px;height:21px}
 #customize{border:0;padding:0;border-radius:0}
-#customize summary{list-style:none;cursor:pointer}
-#customize summary::-webkit-details-marker{display:none}
+:is(.brief-options,#customize) summary{list-style:none;cursor:pointer}
+:is(.brief-options,#customize) summary::-webkit-details-marker{display:none}
 #extras span{font-size:.82rem;font-weight:450;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;color:var(--muted)}
-.brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.brief-grid{display:grid}
 .brief-grid>div{align-self:start}
 #extras{margin-top:10px;width:100%;justify-content:flex-start;min-height:49px}
-.style-add{border:0;background:transparent;padding:0;margin-top:10px}
-.style-add summary{color:var(--muted);font-size:.86rem;min-height:34px;padding-block:6px}
-.style-add summary:before{content:"+ ";font-size:1rem}
-.style-add[open] summary:before{content:"− "}
 .fl-free{position:relative;margin-top:9px}
 .fl-free label textarea{resize:none;padding:11px 51px 10px 12px;font-size:1rem;min-height:76px}
 .fl-free .mic{position:absolute;bottom:4px;right:4px;border:0;background:transparent}
-#resolve[hidden],#voice-input [hidden],#fl-sheet [hidden],.brief-mode #login{display:none!important}
+#resolve[hidden],#fl-sheet [hidden]{display:none!important}
 #resolve{display:grid;gap:12px}
 .resolve-card{padding:16px;border-radius:15px;background:color-mix(in srgb,var(--accent) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 27%,var(--bg))}
 .resolve-card h3{font-size:.99rem;letter-spacing:-.015em}
@@ -178,12 +168,12 @@ body:has(#screen[data-panel=channel]) #login{display:none!important}
 .replies button:hover,.picker.mismatch{border-color:var(--accent)}
 .replies small{font-size:.74rem;color:var(--muted);font-weight:450}
 #preview .fl-icon{width:18px}
-#fl-sheet,#voice-input{width:min(420px,94%);max-height:90dvh;overflow:auto}
-#fl-sheet::backdrop,#voice-input::backdrop{background:rgba(0,0,0,.66)}
-#fl-sheet[open],#voice-input[open]{display:grid;gap:15px}
-#fl-sheet>* ,#voice-input>*{margin:0}
+#fl-sheet{width:min(420px,94%);max-height:90dvh;overflow:auto}
+#fl-sheet::backdrop{background:rgba(0,0,0,.66)}
+#fl-sheet[open]{display:grid;gap:15px}
+#fl-sheet>* {margin:0}
 #fl-sheet>.fl-line{margin:-8px -9px -5px 0}
-#fl-sheet h3,#voice-input h3{font-size:1.1rem}
+#fl-sheet h3{font-size:1.1rem}
 .fl-list{display:grid;gap:4px}
 .fl-list button{border:0;text-align:left;padding-inline:10px;overflow-wrap:anywhere;min-height:45px}
 .fl-list button:hover,.fl-list button:focus-visible{background:var(--well)}
@@ -197,30 +187,20 @@ body:has(#screen[data-panel=channel]) #login{display:none!important}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .checks label{flex-direction:row;gap:9px;align-items:center;min-height:43px;cursor:pointer}
 .checks input{flex:none}
-#voice-input button{justify-content:center}
-#voice-input .primary{min-width:50%}
-#mic-live{max-height:35dvh;overflow:auto;color:var(--fg)}
-#extra-error:empty,#mic-hint:empty,#mic-live:empty{display:none}
-.listening{display:flex;align-items:center;gap:4px;min-height:42px}
-.listening i{width:3px;height:20px;border-radius:2px;background:var(--accent);animation:pulse .85s infinite alternate}
-.listening i:nth-child(2n){animation-delay:-.55s;height:30px}
-.listening i:nth-child(3){animation-delay:-.28s}
-.listening span{margin-left:10px}
-@keyframes pulse{from{transform:scaleY(.32)}to{transform:scaleY(1)}}
-@media(prefers-reduced-motion:reduce){.listening i{animation:none}}
+#extra-error:empty,#mic-live:empty{display:none}
 @media(max-width:520px){
  #surprise span{display:none}
  #surprise .fl-icon{width:22px;height:22px}
- .brief-grid{gap:14px 12px}
+
  #composer{padding:12px 10px 8px}
  #preview,#send{font-size:.85rem}
  #send{padding-inline:12px}
  #extras span{font-size:.78rem}
 }
 @media(max-width:470px){
- #preview span{display:none}
+
  #preview{min-width:44px}
- .brief-grid{grid-template-columns:1fr}
+
  .checks{grid-template-columns:1fr}
 }
 @media(max-width:350px){
@@ -239,7 +219,7 @@ body:has(#screen[data-panel=channel]) #login{display:none!important}
 #send{min-width:0;padding-inline:18px}
 #preview{padding-inline:15px;background:transparent}
 #preview:hover,#preview:focus-visible{background:var(--well)}
-#extras{margin-bottom:10px}
+
 .part{border:0;border-radius:0;border-top:1px solid var(--line);padding:0}
 .part>summary{display:flex;align-items:center;gap:11px;min-height:54px}
 .part>summary svg:last-child{margin-left:auto}
@@ -256,6 +236,7 @@ body:has(#screen[data-panel=channel]) #login{display:none!important}
 .brief-row .quiet .fl-icon{width:17px;height:17px}
 .brief-row h3{font-size:.8rem;letter-spacing:.005em;color:var(--muted);font-weight:560}
 .review-value,.brief-row p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px;line-height:1.5}
+.review-value .tones{margin:7px 0}
 .review-value{font-size:.975rem;font-weight:550}
 .brief-row p{font-size:.84rem}
 #fl-sheet:has(#raw-brief),#fl-sheet:has(#manual-copy){width:min(590px,94%)}
@@ -264,12 +245,12 @@ body:has(#screen[data-panel=channel]) #login{display:none!important}
 #done{padding-inline:24px}
 @media(max-width:580px){
  .brief-bar{gap:7px}
- #preview span,#tune svg:last-child{display:none}
+
  #preview{min-width:44px;padding-inline:9px}
  #send{padding-inline:12px;flex:none}
 }
 @media(max-width:380px){
- #tune span{display:none}
+
  #tune{padding-inline:6px}
  #back span{font-size:.82rem}
  .brief-row{grid-template-columns:19px minmax(0,1fr) 36px;gap:9px}
@@ -279,10 +260,140 @@ body:has(#screen[data-panel=channel]) #login{display:none!important}
  #send .fl-icon,#back span{display:none}
  #send{padding-inline:10px}
 }
+
+/* Navigation and flat single-column rows. The row below a custom pick spans the full editor. */
+nav,.web nav{display:grid;grid-template-columns:auto auto 1fr;gap:20px;padding:0 4%;border-bottom:1px solid var(--line)}
+nav button,.web nav button{min-height:48px;padding:0 5px;border-radius:0}
+nav button[aria-pressed=true],.web nav button[aria-pressed=true]{background:none;color:var(--fg);box-shadow:inset 0 -2px var(--hot)}
+#brief-more{justify-self:end;align-self:stretch;border-radius:50%;width:46px;margin-right:-7px}
+#publish-nav{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:9px;gap:6px;border:0}
+#publish-nav[hidden]{display:none}
+#publish-nav button{font-size:.88rem;border-radius:10px;min-height:44px}
+#publish-nav button[aria-pressed=true]{background:var(--well);box-shadow:none;color:var(--fg)}
+#guide{font-size:.84rem;white-space:nowrap;flex:none}
+#guide svg{color:var(--accent)}
+#guide:hover{color:var(--fg)}
+.brief-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.setting-row,#extras{display:flex;align-items:center;gap:11px;border-radius:0;border:0;border-top:1px solid var(--line);color:var(--muted)}
+.setting-row .field{flex:1;flex-direction:row;align-items:center;gap:5px}
+.setting-row .field label{flex:none;font-size:.92rem}
+.setting-row .picker{background:none;justify-content:end;text-align:right;border:0;border-radius:6px;min-height:54px;padding:8px 0 8px 6px}
+.setting-row .picker:is(:focus-visible,[aria-expanded=true],.mismatch){color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.setting-row .picker:not([aria-expanded=true]) svg,#extras svg:last-child{transform:rotate(-90deg)}
+.setting-row .picker:hover,#extras:hover{color:var(--accent)}
+#extras{margin:0;padding:0;min-height:54px;font-weight:500;background:none}
+#extras span{font-size:.95rem;color:var(--fg);font-weight:550}
+.brief-grid .fl-free{margin:0 0 15px}
+.fl-free textarea{width:100%;padding-right:50px;resize:vertical}
+.part>summary{font-size:.965rem;font-weight:580;min-height:58px}
+.part>summary svg:last-child{margin-left:0}
+.part-hint{display:flex;align-items:center;gap:9px;margin-left:auto;max-width:47%;color:var(--muted);font-size:.875rem;font-weight:480}
+.part-hint>span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.part[open] .part-hint{visibility:hidden}
+.part[open]{border-top-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+#visual-settings summary>svg:first-child{color:var(--accent)}
+/* Color and typography specimens. */
+.style-board{display:grid;gap:12px}
+.specimen{display:block;width:100%;border-radius:10px}
+.look-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.look-list button{display:grid;align-content:start;gap:3px;text-align:left;border:0;padding:2px;background:none}
+.look-list button[aria-pressed=true] .specimen,.look-list button:hover .specimen{outline:2px solid var(--accent);outline-offset:1px}
+.look-list button[aria-pressed=true] strong{color:var(--accent)}
+.look-list strong{font-size:.92rem;font-weight:590;margin-top:4px}
+.look-list small{font-size:.76rem;font-weight:440}
+.tones,.words button span,#value-palette,#value-typography{display:flex;align-items:center;gap:10px}
+.tones,.words button .tones{gap:4px;flex:none}
+.tones i{display:block;background:var(--well);height:21px;width:21px;border-radius:5px;box-shadow:inset 0 0 0 1px #8885}
+.part-hint .tones i{width:14px;height:14px;border-radius:4px}
+.type-sample{font-size:1.37rem;line-height:1}
+@media(max-width:450px){
+ .look-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .part-hint .tones i:nth-child(even){display:none}
+ .tones i{height:18px;width:16px}
+ #visual-settings .part-hint:has(.tones)>span:last-child{display:none}
+ #guide{gap:5px;padding-inline:2px}
+}
+/* A sample button never selects a voice. Only the active sample animates. */
+.voices{grid-template-columns:minmax(0,1fr);gap:0}
+.voices+.setting-row{border-top:0}
+.voices>div{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:15px;border-bottom:1px solid var(--line)}
+.voices button.play,.mic-strip button{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;height:44px;width:44px;min-height:44px;padding:0}
+.voices .play svg{width:22px;height:22px}
+.voices .play[aria-pressed=true],.voices .play:hover{color:var(--accent);border-color:var(--accent);background:transparent}
+.voices button[data-voice]{display:grid;gap:6px;align-items:center;grid-template-columns:1fr 24px;text-align:left;padding:13px 0;border:0;border-radius:5px;background:none}
+.voices button[data-voice]>span:first-child{grid-column:1;display:flex;gap:11px;align-items:baseline;flex-wrap:wrap}
+.voices button strong{font-weight:630;font-size:1.08rem}
+.voices small{font-size:.9rem}
+.voices [data-voice] svg{grid-column:2;grid-row:1/3;width:22px;height:22px}
+.envelope,.sound-dots{display:flex;align-items:center;justify-content:space-between;height:26px;gap:2px;overflow:hidden}
+.envelope{grid-column:1;color:var(--muted)}
+.envelope i,.sound-dots i{flex:1;max-width:3px;min-width:1px;border-radius:4px;background:currentColor}
+.voices [aria-pressed=true] :is(.envelope,svg),.voices .play[aria-pressed=true]+button .envelope,.voices button[data-voice]:hover .envelope{color:var(--accent)}
+@keyframes level{from{transform:scaleY(.35)}to{transform:scaleY(1.1)}}
+@media(max-width:420px){.envelope i:nth-child(even){display:none}}
+/* Dictation stays in the field. Dots show speech activity rather than a level meter. */
+.dictating :is(.fl-tools,.mic){display:none}
+.typed-value{flex-wrap:wrap}
+.typed-value input{flex:1}
+.typed-value.dictating,.typed-value:has(.mic-fallback){padding:6px}
+.typed-value.dictating input{flex-basis:100%}
+.mic-strip,.mic-fallback{display:block;width:100%;margin-top:7px}
+.mic-row{display:flex;align-items:center;gap:9px}
+.sound-dots{flex:1;color:var(--muted);gap:3px}
+.sound-dots i{height:3px;min-width:2px}
+.speaking .sound-dots i{height:10px}
+.speaking .sound-dots i:nth-child(3n){height:21px;animation-delay:-.33s}
+.speaking .sound-dots i:nth-child(4n){height:16px;animation-delay:-.51s}
+.speaking .sound-dots i:nth-child(5n){height:7px;animation-delay:-.18s}
+.mic-strip button{flex:none;color:var(--fg)}
+.mic-strip #insert-words:enabled{color:var(--bg);background:var(--fg)}
+#mic-state,.mic-fallback{font-size:.78rem;line-height:1.45;color:var(--muted);padding-block:4px}
+#mic-live{overflow-wrap:anywhere;max-height:8em;overflow:auto;padding:4px 3px 10px;font-size:1rem}
+#stop-mic svg,.play[aria-pressed=true] svg{fill:currentColor;width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){
+ .play[aria-pressed=true]+button .envelope i,.speaking .sound-dots i{animation-name:level;animation-duration:.52s;animation-iteration-count:infinite;animation-direction:alternate}
+}
+/* Optional guided entry. */
+.guide{display:grid;gap:14px;padding:0 1% 8px}
+.guide h2{text-wrap:balance;font-size:clamp(1.55rem,5vw,2.25rem);line-height:1.15;max-width:23ch;letter-spacing:-.04em;outline:0;margin-bottom:12px}
+.guide-progress{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem;width:min(100%,310px)}
+.guide-progress i{flex:1;height:4px;background:var(--line);border-radius:8px}
+.guide-progress i:first-child{margin-left:8px}
+.guide-progress .filled{background:var(--hot)}
+.guide-idea{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guide .answer{display:flex;align-items:center;gap:15px;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:0 0 10px;background:none;min-height:50px;text-align:left;font-size:1rem}
+.guide .answer[aria-pressed=true] svg:last-child{margin-left:auto;color:var(--accent)}
+.guide .answer:hover{color:var(--accent)}
+#continue{display:flex;align-items:center;gap:9px;min-height:44px}
+#skip{margin-left:auto;text-decoration:underline}
+.guide .fl-free{margin:0}
+@media(max-width:365px){
+ #guide svg,#continue svg{display:none}
+ .part-hint{max-width:36%}
+ .part>summary{gap:7px;font-size:.895rem}
+ .voices>div{gap:9px}
+ .voices button[data-voice]>span:first-child{gap:5px}
+ .voices small{font-size:.82rem}
+}
+
+#tune{display:flex;width:100%;min-height:55px;border-top:1px solid var(--line);border-radius:0;gap:11px;padding:0;font-size:.94rem;justify-content:start}
+#tune svg:last-child{margin-left:auto}
+#tuning{padding:0;border:0}
+#tuning>summary{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+#tuning>summary svg,#extras>svg:last-child{width:17px;height:17px;color:var(--muted)}
+#tuning[open]>summary svg{transform:rotate(180deg)}
+#tuning .stack{padding:0}
+.brief-bar #preview,.brief-bar #send{flex:1 1 auto}
+.brief-bar #send{padding-inline:12px}
+.brief-bar #preview{padding-inline:10px}
+@media(max-width:380px){#preview svg{display:none}#send{font-size:.81rem}}
+@media(max-width:345px){#back span{display:none}}
+
 </style></head>
 <body><main><header><div><h1>FrameLab</h1><p>From an idea to a video.</p></div></header>
-<nav aria-label="Studio"></nav><section id="screen"></section>
-<div class="row" style="margin:0 4%" id="login" hidden><a class="link" target="_top" href="/signin-with-chatgpt?return_to=%2F">Sign in with ChatGPT to save your work ↗</a></div><output role="status" id="msg"></output></main>
+<nav aria-label="Studio"></nav><nav id="publish-nav" aria-label="YouTube" hidden></nav><section id="screen"></section>
+<!-- Shared upload code reads login.hidden to check the session. Keep sign-in actions contextual. -->
+<template id="login" hidden></template><output role="status" id="msg"></output></main>
 <div id="choices" role="listbox" hidden></div>
 <dialog id="review"></dialog><dialog id="confirm"><p></p><div class="row"><button id="no">Cancel</button><button id="yes">Confirm</button></div></dialog>
 <script>
@@ -290,10 +401,10 @@ body:has(#screen[data-panel=channel]) #login{display:none!important}
 /*LOGIC*/
 const web=/*WEB*/false,clientID=/*CLIENT*/"",host=/*HOST*/"",sounds=/*AUDIO*/{};
 const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-const area=$('#screen'),tabs={brief:'Brief',agents:'Agents',jobs:'Jobs',channel:'Channel'},tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+const area=$('#screen'),tabs={brief:'Brief',jobs:'New videos',channel:'Existing videos'},tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 let tab='brief',topic='',p={...defaults,zone:tz},roles=[],jobs=[],current=null,dirty=false,interacted=false,bridge,ready=false,seq=0,read=false,msgTimer;
 const channelLanding=web&&(location.hash==='#channel'||new URLSearchParams(location.search).get('view')==='channel');
-const requestedTab=web&&/^#(brief|voice|video|agents|jobs|audio)$/.test(location.hash)?location.hash.slice(1):''
+const requestedTab=web&&/^#(brief|voice|video|agents|jobs|audio|visual|schedule)$/.test(location.hash)?location.hash.slice(1):''
 let checkingSession=web
 const jobsLanding=web&&(location.hash==='#jobs'||new URLSearchParams(location.search).get('view')==='jobs');
 const pending=new Map(),note=t=>{clearTimeout(msgTimer);$('#msg').textContent=t;msgTimer=setTimeout(()=>$('#msg').textContent='',12500)};
@@ -343,7 +454,7 @@ const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke
 const chevron=icon('M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9');
 const tick=icon('M5 14L8.5 17.5L19 6.5');
 // Named narrators are selectable on the audition tiles. Keep them out of the alternate menu.
-function menuValues(k){return k==='voice'?presets.voice.filter(value=>!namedVoices[value]):presets[k]}
+function menuValues(k){return k==='voice'?presets.voice.filter(v=>!namedVoices[v]):presets[k]}
 function picker(k,title,value){
  return '<div class="field"><label id="label-'+k+'" for="pick-'+k+'">'+esc(title)+'</label>'+
  '<button type="button" class="picker" id="pick-'+k+'" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="choices" aria-labelledby="label-'+k+'" data-key="'+k+'" value="'+esc(value)+'"><span>'+esc(k==='voice'&&namedVoices[value]?'Other options':term(k,value))+'</span>'+chevron+'</button></div>'
@@ -466,10 +577,10 @@ function fld(k,title,hint='',kind='text'){
  return label+'</span>'+(kind==='area'?'<textarea'+a+attr+' rows="'+(k==='description'?5:3)+'">'+esc(v)+'</textarea>':'<input'+a+attr+' value="'+esc(v)+'">')+'</label>'
 }
 // Hugeicons free stroke icons, MIT (media/hugeicons-license.txt).
-const glyphs={"upload":"<path d=\"M5.25 21H18.75C18.9822 21 19.0983 21 19.196 20.9904C20.1456 20.8968 20.8968 20.1456 20.9904 19.196C21 19.0983 21 18.9822 21 18.75C21 18.5178 21 18.4017 20.9904 18.304C20.8968 17.3544 20.1456 16.6032 19.196 16.5096C19.0983 16.5 18.9822 16.5 18.75 16.5H17.0607C16.8324 16.5 16.7182 16.5 16.6087 16.5121C16.2317 16.5538 15.8742 16.7018 15.5781 16.939C15.4921 17.0079 15.4114 17.0886 15.25 17.25C15.0886 17.4114 15.0079 17.4921 14.9219 17.561C14.6258 17.7982 14.2683 17.9462 13.8913 17.9879C13.7818 18 13.6676 18 13.4393 18H10.5607C10.3324 18 10.2182 18 10.1087 17.9879C9.73165 17.9462 9.37423 17.7982 9.07814 17.561C8.99213 17.4921 8.91142 17.4114 8.75 17.25C8.58858 17.0886 8.50787 17.0079 8.42186 16.939C8.12577 16.7018 7.76835 16.5538 7.3913 16.5121C7.28177 16.5 7.16763 16.5 6.93934 16.5H5.25C5.01783 16.5 4.90175 16.5 4.80397 16.5096C3.85441 16.6032 3.10315 17.3544 3.00963 18.304C3 18.4017 3 18.5178 3 18.75C3 18.9822 3 19.0983 3.00963 19.196C3.10315 20.1456 3.85441 20.8968 4.80397 20.9904C4.90175 21 5.01783 21 5.25 21Z\"/><path d=\"M16.5 7.49996C16.5 7.49996 13.1858 3.00001 12 3C10.8141 2.99999 7.5 7.5 7.5 7.5M12 4V15\"/>","linkOut":"<path d=\"M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5\"/>","mic":"<path d=\"M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z\"/><path d=\"M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22\"/>","lamp":"<path d=\"M17.2916 16C18.9525 14.5341 20 12.3894 20 10C20 5.58173 16.4182 2 12 2C7.58173 2 4 5.58173 4 10C4 12.3894 5.04751 14.5341 6.70836 16\"/><path d=\"M12 11V16\"/><path d=\"M8.5 19H15.5\"/><path d=\"M10 22H14\"/>","eye":"<path d=\"M2 8C2 8 6.47715 3 12 3C17.5228 3 22 8 22 8\"/><path d=\"M21.544 13.045C21.848 13.4713 22 13.6845 22 14C22 14.3155 21.848 14.5287 21.544 14.955C20.1779 16.8706 16.6892 21 12 21C7.31078 21 3.8221 16.8706 2.45604 14.955C2.15201 14.5287 2 14.3155 2 14C2 13.6845 2.15201 13.4713 2.45604 13.045C3.8221 11.1294 7.31078 7 12 7C16.6892 7 20.1779 11.1294 21.544 13.045Z\"/><path d=\"M15 14C15 12.3431 13.6569 11 12 11C10.3431 11 9 12.3431 9 14C9 15.6569 10.3431 17 12 17C13.6569 17 15 15.6569 15 14Z\"/>","copy":"<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\"/><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\"/>","more":"<path d=\"M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z\"/>","yes":"<path d=\"M5 14L8.5 17.5L19 6.5\"/>","stop":"<path d=\"M4 12C4 8.72077 4 7.08116 4.81382 5.91891C5.1149 5.48891 5.48891 5.1149 5.91891 4.81382C7.08116 4 8.72077 4 12 4C15.2792 4 16.9188 4 18.0811 4.81382C18.5111 5.1149 18.8851 5.48891 19.1862 5.91891C20 7.08116 20 8.72077 20 12C20 15.2792 20 16.9188 19.1862 18.0811C18.8851 18.5111 18.5111 18.8851 18.0811 19.1862C16.9188 20 15.2792 20 12 20C8.72077 20 7.08116 20 5.91891 19.1862C5.48891 18.8851 5.1149 18.5111 4.81382 18.0811C4 16.9188 4 15.2792 4 12Z\"/>","close":"<path d=\"M18.9991 19L5 5.00098\"/><path d=\"M19 5L5.00092 18.999\"/>","edit":"<path d=\"M2.99982 12.0002H10.9998\"/><path d=\"M13.9998 5.00015L20.9998 5.00015\"/><path d=\"M11.9998 19.0002L20.9998 19.0002\"/><path d=\"M2.99982 5.00015H9.99982M9.99982 5.00015V3.00015M9.99982 5.00015V7.00015\"/><path d=\"M2.99982 19.0002H7.99982M7.99982 19.0002V17.0002M7.99982 19.0002V21.0002\"/><path d=\"M14.9998 12.0002L20.9998 12.0002M14.9998 12.0002V10.0002M14.9998 12.0002V14.0002\"/>","plus":"<path d=\"M12 4V20M20 12H4\"/>","send":"<path d=\"M21.0477 3.05293C18.8697 0.707363 2.48648 6.4532 2.50001 8.551C2.51535 10.9299 8.89809 11.6617 10.6672 12.1581C11.7311 12.4565 12.016 12.7625 12.2613 13.8781C13.3723 18.9305 13.9301 21.4435 15.2014 21.4996C17.2278 21.5892 23.1733 5.342 21.0477 3.05293Z\"/><path d=\"M11.4999 12.5L14.9999 9\"/>","choice":"<path d=\"M6 8C7.10457 8 8 7.10457 8 6C8 4.89543 7.10457 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z\"/><path d=\"M12 20C13.1046 20 14 19.1046 14 18C14 16.8954 13.1046 16 12 16C10.8954 16 10 16.8954 10 18C10 19.1046 10.8954 20 12 20Z\"/><path d=\"M18 8C19.1046 8 20 7.10457 20 6C20 4.89543 19.1046 4 18 4C16.8954 4 16 4.89543 16 6C16 7.10457 16.8954 8 18 8Z\"/><path d=\"M6.01734 8.74067C6.01734 10.4142 5.77537 12.1995 9.22051 11.9855H12.0053M17.9929 8.57617C18.1259 11.9855 16.9199 11.7648 15.7861 11.9855H12.0053M12.0053 15.7001V11.9855\"/>","chat":"<path d=\"M16 22C12.6863 22 10 19.3137 10 16C10 12.6863 12.6863 10 16 10C19.3137 10 22 12.6863 22 16C22 16.8449 21.8966 17.6171 21.6091 18.3339C21.1679 19.4341 21.2535 20.3731 22 21.3684C21.1401 21.7881 19.8728 21.7739 19.1579 21.0984C18.2401 21.6683 17.1598 22 16 22Z\"/><path d=\"M8 19.5C7.38818 19.2825 6.80668 18.9851 6.26316 18.6476C5.19084 19.6608 3.28981 19.6821 2 19.0526C3.11974 17.5596 3.24821 16.1512 2.58633 14.5009C2.1551 13.4257 2 12.2673 2 11C2 6.02944 6.02944 2 11 2C14.7292 2 18.1345 4.26806 19.5 7.5\"/>","save":"<path d=\"M8 22V19C8 17.1144 8 16.1716 8.58579 15.5858C9.17157 15 10.1144 15 12 15C13.8856 15 14.8284 15 15.4142 15.5858C16 16.1716 16 17.1144 16 19V22\"/><path d=\"M10 7H14\"/><path d=\"M3 11.8584C3 7.28199 3 4.99376 4.38674 3.54394C4.43797 3.49038 4.49038 3.43797 4.54394 3.38674C5.99376 2 8.28199 2 12.8584 2C13.943 2 14.4655 2.00376 14.9628 2.18936C15.4417 2.3681 15.8429 2.70239 16.6452 3.37099L18.8411 5.20092C19.9027 6.08561 20.4335 6.52795 20.7168 7.13266C21 7.73737 21 8.42833 21 9.81025V13C21 16.7497 21 18.6246 20.0451 19.9389C19.7367 20.3634 19.3634 20.7367 18.9389 21.0451C17.6246 22 15.7497 22 12 22C8.25027 22 6.3754 22 5.06107 21.0451C4.6366 20.7367 4.26331 20.3634 3.95491 19.9389C3 18.6246 3 16.7497 3 13V11.8584Z\"/>","reset":"<path d=\"M20.4879 15C19.2524 18.4956 15.9187 21 12 21C7.02943 21 3 16.9706 3 12C3 7.02943 7.02943 3 12 3C15.7292 3 18.9286 5.26806 20.2941 8.5\"/><path d=\"M15 9H18C19.4142 9 20.1213 9 20.5607 8.56066C21 8.12132 21 7.41421 21 6V3\"/>","pencil":"<path d=\"M16.4249 4.60509L17.4149 3.6151C18.2351 2.79497 19.5648 2.79497 20.3849 3.6151C21.205 4.43524 21.205 5.76493 20.3849 6.58507L19.3949 7.57506M16.4249 4.60509L9.76558 11.2644C9.25807 11.772 8.89804 12.4078 8.72397 13.1041L8 16L10.8959 15.276C11.5922 15.102 12.228 14.7419 12.7356 14.2344L19.3949 7.57506M16.4249 4.60509L19.3949 7.57506\"/><path d=\"M18.9999 13.5C18.9999 16.7875 18.9999 18.4312 18.092 19.5376C17.9258 19.7401 17.7401 19.9258 17.5375 20.092C16.4312 21 14.7874 21 11.4999 21H11C7.22876 21 5.34316 21 4.17159 19.8284C3.00003 18.6569 3 16.7712 3 13V12.5C3 9.21252 3 7.56879 3.90794 6.46244C4.07417 6.2599 4.2599 6.07417 4.46244 5.90794C5.56879 5 7.21252 5 10.5 5\"/>","video":"<path d=\"M2 11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4H10C13.2998 4 14.9497 4 15.9749 5.02513C17 6.05025 17 7.70017 17 11V13C17 16.2998 17 17.9497 15.9749 18.9749C14.9497 20 13.2998 20 10 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11Z\"/><path d=\"M17 8.90585L17.1259 8.80196C19.2417 7.05623 20.2996 6.18336 21.1498 6.60482C22 7.02628 22 8.42355 22 11.2181V12.7819C22 15.5765 22 16.9737 21.1498 17.3952C20.2996 17.8166 19.2417 16.9438 17.1259 15.198L17 15.0941\"/><circle cx=\"11.5\" cy=\"9.5\" r=\"1.5\"/>","audio":"<path d=\"M14 14.8135V9.18646C14 6.04126 14 4.46866 13.0747 4.0773C12.1494 3.68593 11.0603 4.79793 8.88232 7.02192C7.75439 8.17365 7.11085 8.42869 5.50604 8.42869C4.10257 8.42869 3.40084 8.42869 2.89675 8.77262C1.85035 9.48655 2.00852 10.882 2.00852 12C2.00852 13.118 1.85035 14.5134 2.89675 15.2274C3.40084 15.5713 4.10257 15.5713 5.50604 15.5713C7.11085 15.5713 7.75439 15.8264 8.88232 16.9781C11.0603 19.2021 12.1494 20.3141 13.0747 19.9227C14 19.5313 14 17.9587 14 14.8135Z\"/><path d=\"M17 9C17.6254 9.81968 18 10.8634 18 12C18 13.1366 17.6254 14.1803 17 15\"/><path d=\"M20 7C21.2508 8.36613 22 10.1057 22 12C22 13.8943 21.2508 15.6339 20 17\"/>","back":"<path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\"/>","output":"<path d=\"M2.5 10.5C2.5 6.72876 2.5 4.84315 3.67157 3.67157C4.84315 2.5 6.72876 2.5 10.5 2.5H13.5C17.2712 2.5 19.1569 2.5 20.3284 3.67157C21.5 4.84315 21.5 6.72876 21.5 10.5V13.5C21.5 17.2712 21.5 19.1569 20.3284 20.3284C19.1569 21.5 17.2712 21.5 13.5 21.5H10.5C6.72876 21.5 4.84315 21.5 3.67157 20.3284C2.5 19.1569 2.5 17.2712 2.5 13.5V10.5Z\"/><path d=\"M3 8H22\"/><path d=\"M6 8L11.5 2.5\"/><path d=\"M13 8L18.5 2.5\"/><path d=\"M6.5 17.5H10.5\"/><path d=\"M6.5 13.5L15.5 13.5\"/>","team":"<path d=\"M18.4995 20.5C18.2663 17.5685 15.8417 15.2477 12.808 15.0521L11.9995 15C11.7107 15.0076 11.4416 15.0178 11.1877 15.0298C8.18075 15.1723 5.7304 17.5974 5.49951 20.5\"/><path d=\"M15.2495 9.25C15.2495 11.0449 13.7944 12.5 11.9995 12.5C10.2046 12.5 8.74952 11.0449 8.74952 9.25C8.74952 7.45507 10.2046 6 11.9995 6C13.7944 6 15.2495 7.45507 15.2495 9.25Z\"/><path d=\"M5.50249 8.5C5.17908 7.99485 4.99158 7.39432 4.99158 6.75C4.99158 4.95507 6.44665 3.5 8.24157 3.5C8.68752 3.5 9.1125 3.58982 9.49939 3.75235\"/><path d=\"M18.4963 8.5C18.8197 7.99485 19.0072 7.39432 19.0072 6.75C19.0072 4.95507 17.5521 3.5 15.7572 3.5C15.3113 3.5 14.8863 3.58982 14.4994 3.75235\"/><path d=\"M22.0007 17.9996C21.8208 15.7374 19.9995 13.5 17.9995 13\"/><path d=\"M1.99927 17.9996C2.17923 15.7374 4.00049 13.5 6.00049 13\"/>"};
+const glyphs={"settings":"<path d=\"M15.5 12C15.5 13.933 13.933 15.5 12 15.5C10.067 15.5 8.5 13.933 8.5 12C8.5 10.067 10.067 8.5 12 8.5C13.933 8.5 15.5 10.067 15.5 12Z\"/><path d=\"M21.011 14.0965C21.5329 13.9558 21.7939 13.8854 21.8969 13.7508C22 13.6163 22 13.3998 22 12.9669V11.0332C22 10.6003 22 10.3838 21.8969 10.2493C21.7938 10.1147 21.5329 10.0443 21.011 9.90358C19.0606 9.37759 17.8399 7.33851 18.3433 5.40087C18.4817 4.86799 18.5509 4.60156 18.4848 4.44529C18.4187 4.28902 18.2291 4.18134 17.8497 3.96596L16.125 2.98673C15.7528 2.77539 15.5667 2.66972 15.3997 2.69222C15.2326 2.71472 15.0442 2.90273 14.6672 3.27873C13.208 4.73448 10.7936 4.73442 9.33434 3.27864C8.95743 2.90263 8.76898 2.71463 8.60193 2.69212C8.43489 2.66962 8.24877 2.77529 7.87653 2.98663L6.15184 3.96587C5.77253 4.18123 5.58287 4.28891 5.51678 4.44515C5.45068 4.6014 5.51987 4.86787 5.65825 5.4008C6.16137 7.3385 4.93972 9.37763 2.98902 9.9036C2.46712 10.0443 2.20617 10.1147 2.10308 10.2492C2 10.3838 2 10.6003 2 11.0332V12.9669C2 13.3998 2 13.6163 2.10308 13.7508C2.20615 13.8854 2.46711 13.9558 2.98902 14.0965C4.9394 14.6225 6.16008 16.6616 5.65672 18.5992C5.51829 19.1321 5.44907 19.3985 5.51516 19.5548C5.58126 19.7111 5.77092 19.8188 6.15025 20.0341L7.87495 21.0134C8.24721 21.2247 8.43334 21.3304 8.6004 21.3079C8.76746 21.2854 8.95588 21.0973 9.33271 20.7213C10.7927 19.2644 13.2088 19.2643 14.6689 20.7212C15.0457 21.0973 15.2341 21.2853 15.4012 21.3078C15.5682 21.3303 15.7544 21.2246 16.1266 21.0133L17.8513 20.034C18.2307 19.8187 18.4204 19.711 18.4864 19.5547C18.5525 19.3984 18.4833 19.132 18.3448 18.5991C17.8412 16.6616 19.0609 14.6226 21.011 14.0965Z\"/>","palette":"<path d=\"M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C12.8417 22 14 22.1163 14 21C14 20.391 13.6832 19.9212 13.3686 19.4544C12.9082 18.7715 12.4523 18.0953 13 17C13.6667 15.6667 14.7778 15.6667 16.4815 15.6667C17.3334 15.6667 18.3334 15.6667 19.5 15.5C21.601 15.1999 22 13.9084 22 12Z\"/><circle cx=\"9.5\" cy=\"8.5\" r=\"1.5\"/><circle cx=\"16.5\" cy=\"9.5\" r=\"1.5\"/><path d=\"M7.125 15H7M7.25 15C7.25 15.1381 7.13807 15.25 7 15.25C6.86193 15.25 6.75 15.1381 6.75 15C6.75 14.8619 6.86193 14.75 7 14.75C7.13807 14.75 7.25 14.8619 7.25 15Z\"/>","calendar":"<path d=\"M16 2V6M8 2V6\"/><path d=\"M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z\"/><path d=\"M3 10H21\"/><path d=\"M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z\"/>","play":"<path d=\"M18.8906 12.846C18.5371 14.189 16.8667 15.138 13.5257 17.0361C10.296 18.8709 8.6812 19.7884 7.37983 19.4196C6.8418 19.2671 6.35159 18.9776 5.95624 18.5787C5 17.6139 5 15.7426 5 12C5 8.2574 5 6.3861 5.95624 5.42132C6.35159 5.02245 6.8418 4.73288 7.37983 4.58042C8.6812 4.21165 10.296 5.12907 13.5257 6.96393C16.8667 8.86197 18.5371 9.811 18.8906 11.154C19.0365 11.7084 19.0365 12.2916 18.8906 12.846Z\"/>","person":"<path d=\"M20 21.0001C19.713 17.269 16.7289 14.3151 12.995 14.0662L12 13.9999C11.6446 14.0096 11.3134 14.0225 11.0008 14.0378C7.3 14.2192 4.28417 17.3057 4 21.0001\"/><circle cx=\"12\" cy=\"6.99988\" r=\"4\"/>","student":"<path d=\"M22 11V16C22 18.357 22 19.5355 21.2678 20.2678C20.5355 21 19.357 21 17 21H7C4.64298 21 3.46447 21 2.73223 20.2678C2 19.5355 2 18.357 2 16V11C2 9.59987 2 8.8998 2.27248 8.36502C2.51217 7.89462 2.89462 7.51217 3.36502 7.27248C3.8998 7 4.59987 7 6 7L9.6 4.3C10.7556 3.43333 11.3333 3 12 3C12.6667 3 13.2444 3.43333 14.4 4.3L18 7C19.4001 7 20.1002 7 20.635 7.27248C21.1054 7.51217 21.4878 7.89462 21.7275 8.36502C22 8.8998 22 9.59987 22 11Z\"/><path d=\"M10 21V18C10 16.8954 10.8954 16 12 16C13.1046 16 14 16.8954 14 18V21\"/><path d=\"M6.5 11H5.5V12H6.5V11Z\"/><path d=\"M6.5 15.5H5.5V16.5H6.5V15.5Z\"/><path d=\"M18.5 11H17.5V12H18.5V11Z\"/><path d=\"M18.5 15.5H17.5V16.5H18.5V15.5Z\"/><path d=\"M12 12C13.1046 12 14 11.1046 14 10C14 8.89544 13.1046 8 12 8C10.8954 8 10 8.89544 10 10C10 11.1046 10.8954 12 12 12Z\"/>","research":"<path d=\"M20 21.5H4\"/><path d=\"M12.5 9.5C12.5 10.3284 11.8284 11 11 11C10.1716 11 9.5 10.3284 9.5 9.5C9.5 8.67157 10.1716 8 11 8C11.8284 8 12.5 8.67157 12.5 9.5Z\"/><path d=\"M9.5 9.5C7.01472 9.5 5 11.5147 5 14C5 16.4853 7.01472 18.5 9.5 18.5H10M12.5 18.5H18\"/><path d=\"M13.5 21.5L12.2279 17.6838C12.0918 17.2754 11.7097 17 11.2792 17H11.2208C10.7903 17 10.4082 17.2754 10.2721 17.6838L9 21.5\"/><path d=\"M15.8023 15.5L18 14.2282M10.3859 8.13107L9.34041 6.31596C8.63965 5.09933 9.05551 3.54364 10.2693 2.84121C11.483 2.13879 13.035 2.55564 13.7358 3.77227L16.7809 9.05924C17.2553 9.88279 17.4925 10.2946 17.4925 10.7035C17.4925 10.9714 17.4221 11.2346 17.2885 11.4666C17.0845 11.8208 16.6737 12.0585 15.8521 12.534C15.0305 13.0095 14.6197 13.2472 14.2117 13.2472C13.9445 13.2472 13.6819 13.1767 13.4504 13.0427C13.0971 12.8383 12.8599 12.4265 12.3856 11.6029L11.8758 10.7179\"/>","next":"<path d=\"M18.5 12L4.99997 12\"/><path d=\"M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6\"/>","format":"<path d=\"M17.7001 21.3351C16.5281 21.4998 14.9996 21.4998 12.9501 21.4998H11.0501C7.01955 21.4998 5.0043 21.4998 3.75218 20.2476C2.50006 18.9955 2.50006 16.9803 2.50006 12.9498V11.0498C2.50006 7.01925 2.50006 5.00399 3.75218 3.75187C5.0043 2.49976 7.01955 2.49976 11.0501 2.49976H12.9501C16.9806 2.49976 18.9958 2.49976 20.2479 3.75187C21.5001 5.00399 21.5001 7.01925 21.5001 11.0498V12.9498C21.5001 14.158 21.5001 15.1851 21.4663 16.0648C21.4393 16.7699 21.4258 17.1224 21.1588 17.2541C20.8918 17.3859 20.5932 17.1746 19.9958 16.752L18.6501 15.7998\"/><path d=\"M14.9453 12.3948C14.7686 13.0215 13.9333 13.4644 12.2629 14.3502C10.648 15.2064 9.8406 15.6346 9.18992 15.4625C8.9209 15.3913 8.6758 15.2562 8.47812 15.07C8 14.6198 8 13.7465 8 12C8 10.2535 8 9.38018 8.47812 8.92995C8.6758 8.74381 8.9209 8.60868 9.18992 8.53753C9.8406 8.36544 10.648 8.79357 12.2629 9.64983C13.9333 10.5356 14.7686 10.9785 14.9453 11.6052C15.0182 11.8639 15.0182 12.1361 14.9453 12.3948Z\"/>","scope":"<path d=\"M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z\"/><path d=\"M2.5 7H21.5\"/><path d=\"M2.5 17H21.5\"/><path d=\"M12 17L12 7\"/><path d=\"M8 7L8 3M16 7L16 3\"/><path d=\"M8 21L8 17M16 21L16 17\"/>","guide":"<path d=\"M13.9258 12.7775L11.7775 10.6292C11.4847 10.3364 11.3383 10.19 11.1803 10.1117C10.8798 9.96277 10.527 9.96277 10.2264 10.1117C10.0685 10.19 9.92207 10.3364 9.62923 10.6292C9.33638 10.9221 9.18996 11.0685 9.11169 11.2264C8.96277 11.527 8.96277 11.8798 9.11169 12.1803C9.18996 12.3383 9.33638 12.4847 9.62923 12.7775L11.7775 14.9258M13.9258 12.7775L20.3708 19.2225C20.6636 19.5153 20.81 19.6617 20.8883 19.8197C21.0372 20.1202 21.0372 20.473 20.8883 20.7736C20.81 20.9315 20.6636 21.0779 20.3708 21.3708C20.0779 21.6636 19.9315 21.81 19.7736 21.8883C19.473 22.0372 19.1202 22.0372 18.8197 21.8883C18.6617 21.81 18.5153 21.6636 18.2225 21.3708L11.7775 14.9258M13.9258 12.7775L11.7775 14.9258\"/><path d=\"M17 2L17.2948 2.7966C17.6813 3.84117 17.8746 4.36345 18.2556 4.74445C18.6366 5.12545 19.1588 5.31871 20.2034 5.70523L21 6L20.2034 6.29477C19.1588 6.68129 18.6366 6.87456 18.2556 7.25555C17.8746 7.63655 17.6813 8.15883 17.2948 9.2034L17 10L16.7052 9.2034C16.3187 8.15884 16.1254 7.63655 15.7444 7.25555C15.3634 6.87455 14.8412 6.68129 13.7966 6.29477L13 6L13.7966 5.70523C14.8412 5.31871 15.3634 5.12545 15.7444 4.74445C16.1254 4.36345 16.3187 3.84117 16.7052 2.7966L17 2Z\"/><path d=\"M6 4L6.22108 4.59745C6.51097 5.38087 6.65592 5.77259 6.94167 6.05834C7.22741 6.34408 7.61913 6.48903 8.40255 6.77892L9 7L8.40255 7.22108C7.61913 7.51097 7.22741 7.65592 6.94166 7.94167C6.65592 8.22741 6.51097 8.61913 6.22108 9.40255L6 10L5.77892 9.40255C5.48903 8.61913 5.34408 8.22741 5.05833 7.94167C4.77259 7.65592 4.38087 7.51097 3.59745 7.22108L3 7L3.59745 6.77892C4.38087 6.48903 4.77259 6.34408 5.05833 6.05833C5.34408 5.77259 5.48903 5.38087 5.77892 4.59745L6 4Z\"/>","language":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M7 8.37931H11.5M17 8.37931H14.5M11.5 8.37931H14.5M11.5 8.37931V7M14.5 8.37931C13.9725 10.2656 12.8679 12.0487 11.6071 13.6158M8.39286 17C9.41205 16.0628 10.5631 14.9134 11.6071 13.6158M11.6071 13.6158C10.9643 12.8621 10.0643 11.6426 9.80714 11.0909M11.6071 13.6158L13.5357 15.6207\"/>","length":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8V12L14 14\"/>","upload":"<path d=\"M5.25 21H18.75C18.9822 21 19.0983 21 19.196 20.9904C20.1456 20.8968 20.8968 20.1456 20.9904 19.196C21 19.0983 21 18.9822 21 18.75C21 18.5178 21 18.4017 20.9904 18.304C20.8968 17.3544 20.1456 16.6032 19.196 16.5096C19.0983 16.5 18.9822 16.5 18.75 16.5H17.0607C16.8324 16.5 16.7182 16.5 16.6087 16.5121C16.2317 16.5538 15.8742 16.7018 15.5781 16.939C15.4921 17.0079 15.4114 17.0886 15.25 17.25C15.0886 17.4114 15.0079 17.4921 14.9219 17.561C14.6258 17.7982 14.2683 17.9462 13.8913 17.9879C13.7818 18 13.6676 18 13.4393 18H10.5607C10.3324 18 10.2182 18 10.1087 17.9879C9.73165 17.9462 9.37423 17.7982 9.07814 17.561C8.99213 17.4921 8.91142 17.4114 8.75 17.25C8.58858 17.0886 8.50787 17.0079 8.42186 16.939C8.12577 16.7018 7.76835 16.5538 7.3913 16.5121C7.28177 16.5 7.16763 16.5 6.93934 16.5H5.25C5.01783 16.5 4.90175 16.5 4.80397 16.5096C3.85441 16.6032 3.10315 17.3544 3.00963 18.304C3 18.4017 3 18.5178 3 18.75C3 18.9822 3 19.0983 3.00963 19.196C3.10315 20.1456 3.85441 20.8968 4.80397 20.9904C4.90175 21 5.01783 21 5.25 21Z\"/><path d=\"M16.5 7.49996C16.5 7.49996 13.1858 3.00001 12 3C10.8141 2.99999 7.5 7.5 7.5 7.5M12 4V15\"/>","linkOut":"<path d=\"M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5\"/>","mic":"<path d=\"M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z\"/><path d=\"M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22\"/>","lamp":"<path d=\"M17.2916 16C18.9525 14.5341 20 12.3894 20 10C20 5.58173 16.4182 2 12 2C7.58173 2 4 5.58173 4 10C4 12.3894 5.04751 14.5341 6.70836 16\"/><path d=\"M12 11V16\"/><path d=\"M8.5 19H15.5\"/><path d=\"M10 22H14\"/>","eye":"<path d=\"M2 8C2 8 6.47715 3 12 3C17.5228 3 22 8 22 8\"/><path d=\"M21.544 13.045C21.848 13.4713 22 13.6845 22 14C22 14.3155 21.848 14.5287 21.544 14.955C20.1779 16.8706 16.6892 21 12 21C7.31078 21 3.8221 16.8706 2.45604 14.955C2.15201 14.5287 2 14.3155 2 14C2 13.6845 2.15201 13.4713 2.45604 13.045C3.8221 11.1294 7.31078 7 12 7C16.6892 7 20.1779 11.1294 21.544 13.045Z\"/><path d=\"M15 14C15 12.3431 13.6569 11 12 11C10.3431 11 9 12.3431 9 14C9 15.6569 10.3431 17 12 17C13.6569 17 15 15.6569 15 14Z\"/>","copy":"<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\"/><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\"/>","more":"<path d=\"M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z\"/>","yes":"<path d=\"M5 14L8.5 17.5L19 6.5\"/>","stop":"<path d=\"M4 12C4 8.72077 4 7.08116 4.81382 5.91891C5.1149 5.48891 5.48891 5.1149 5.91891 4.81382C7.08116 4 8.72077 4 12 4C15.2792 4 16.9188 4 18.0811 4.81382C18.5111 5.1149 18.8851 5.48891 19.1862 5.91891C20 7.08116 20 8.72077 20 12C20 15.2792 20 16.9188 19.1862 18.0811C18.8851 18.5111 18.5111 18.8851 18.0811 19.1862C16.9188 20 15.2792 20 12 20C8.72077 20 7.08116 20 5.91891 19.1862C5.48891 18.8851 5.1149 18.5111 4.81382 18.0811C4 16.9188 4 15.2792 4 12Z\"/>","close":"<path d=\"M18.9991 19L5 5.00098\"/><path d=\"M19 5L5.00092 18.999\"/>","edit":"<path d=\"M2.99982 12.0002H10.9998\"/><path d=\"M13.9998 5.00015L20.9998 5.00015\"/><path d=\"M11.9998 19.0002L20.9998 19.0002\"/><path d=\"M2.99982 5.00015H9.99982M9.99982 5.00015V3.00015M9.99982 5.00015V7.00015\"/><path d=\"M2.99982 19.0002H7.99982M7.99982 19.0002V17.0002M7.99982 19.0002V21.0002\"/><path d=\"M14.9998 12.0002L20.9998 12.0002M14.9998 12.0002V10.0002M14.9998 12.0002V14.0002\"/>","plus":"<path d=\"M12 4V20M20 12H4\"/>","send":"<path d=\"M21.0477 3.05293C18.8697 0.707363 2.48648 6.4532 2.50001 8.551C2.51535 10.9299 8.89809 11.6617 10.6672 12.1581C11.7311 12.4565 12.016 12.7625 12.2613 13.8781C13.3723 18.9305 13.9301 21.4435 15.2014 21.4996C17.2278 21.5892 23.1733 5.342 21.0477 3.05293Z\"/><path d=\"M11.4999 12.5L14.9999 9\"/>","choice":"<path d=\"M6 8C7.10457 8 8 7.10457 8 6C8 4.89543 7.10457 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z\"/><path d=\"M12 20C13.1046 20 14 19.1046 14 18C14 16.8954 13.1046 16 12 16C10.8954 16 10 16.8954 10 18C10 19.1046 10.8954 20 12 20Z\"/><path d=\"M18 8C19.1046 8 20 7.10457 20 6C20 4.89543 19.1046 4 18 4C16.8954 4 16 4.89543 16 6C16 7.10457 16.8954 8 18 8Z\"/><path d=\"M6.01734 8.74067C6.01734 10.4142 5.77537 12.1995 9.22051 11.9855H12.0053M17.9929 8.57617C18.1259 11.9855 16.9199 11.7648 15.7861 11.9855H12.0053M12.0053 15.7001V11.9855\"/>","chat":"<path d=\"M16 22C12.6863 22 10 19.3137 10 16C10 12.6863 12.6863 10 16 10C19.3137 10 22 12.6863 22 16C22 16.8449 21.8966 17.6171 21.6091 18.3339C21.1679 19.4341 21.2535 20.3731 22 21.3684C21.1401 21.7881 19.8728 21.7739 19.1579 21.0984C18.2401 21.6683 17.1598 22 16 22Z\"/><path d=\"M8 19.5C7.38818 19.2825 6.80668 18.9851 6.26316 18.6476C5.19084 19.6608 3.28981 19.6821 2 19.0526C3.11974 17.5596 3.24821 16.1512 2.58633 14.5009C2.1551 13.4257 2 12.2673 2 11C2 6.02944 6.02944 2 11 2C14.7292 2 18.1345 4.26806 19.5 7.5\"/>","save":"<path d=\"M8 22V19C8 17.1144 8 16.1716 8.58579 15.5858C9.17157 15 10.1144 15 12 15C13.8856 15 14.8284 15 15.4142 15.5858C16 16.1716 16 17.1144 16 19V22\"/><path d=\"M10 7H14\"/><path d=\"M3 11.8584C3 7.28199 3 4.99376 4.38674 3.54394C4.43797 3.49038 4.49038 3.43797 4.54394 3.38674C5.99376 2 8.28199 2 12.8584 2C13.943 2 14.4655 2.00376 14.9628 2.18936C15.4417 2.3681 15.8429 2.70239 16.6452 3.37099L18.8411 5.20092C19.9027 6.08561 20.4335 6.52795 20.7168 7.13266C21 7.73737 21 8.42833 21 9.81025V13C21 16.7497 21 18.6246 20.0451 19.9389C19.7367 20.3634 19.3634 20.7367 18.9389 21.0451C17.6246 22 15.7497 22 12 22C8.25027 22 6.3754 22 5.06107 21.0451C4.6366 20.7367 4.26331 20.3634 3.95491 19.9389C3 18.6246 3 16.7497 3 13V11.8584Z\"/>","reset":"<path d=\"M20.4879 15C19.2524 18.4956 15.9187 21 12 21C7.02943 21 3 16.9706 3 12C3 7.02943 7.02943 3 12 3C15.7292 3 18.9286 5.26806 20.2941 8.5\"/><path d=\"M15 9H18C19.4142 9 20.1213 9 20.5607 8.56066C21 8.12132 21 7.41421 21 6V3\"/>","pencil":"<path d=\"M16.4249 4.60509L17.4149 3.6151C18.2351 2.79497 19.5648 2.79497 20.3849 3.6151C21.205 4.43524 21.205 5.76493 20.3849 6.58507L19.3949 7.57506M16.4249 4.60509L9.76558 11.2644C9.25807 11.772 8.89804 12.4078 8.72397 13.1041L8 16L10.8959 15.276C11.5922 15.102 12.228 14.7419 12.7356 14.2344L19.3949 7.57506M16.4249 4.60509L19.3949 7.57506\"/><path d=\"M18.9999 13.5C18.9999 16.7875 18.9999 18.4312 18.092 19.5376C17.9258 19.7401 17.7401 19.9258 17.5375 20.092C16.4312 21 14.7874 21 11.4999 21H11C7.22876 21 5.34316 21 4.17159 19.8284C3.00003 18.6569 3 16.7712 3 13V12.5C3 9.21252 3 7.56879 3.90794 6.46244C4.07417 6.2599 4.2599 6.07417 4.46244 5.90794C5.56879 5 7.21252 5 10.5 5\"/>","video":"<path d=\"M2 11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4H10C13.2998 4 14.9497 4 15.9749 5.02513C17 6.05025 17 7.70017 17 11V13C17 16.2998 17 17.9497 15.9749 18.9749C14.9497 20 13.2998 20 10 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11Z\"/><path d=\"M17 8.90585L17.1259 8.80196C19.2417 7.05623 20.2996 6.18336 21.1498 6.60482C22 7.02628 22 8.42355 22 11.2181V12.7819C22 15.5765 22 16.9737 21.1498 17.3952C20.2996 17.8166 19.2417 16.9438 17.1259 15.198L17 15.0941\"/><circle cx=\"11.5\" cy=\"9.5\" r=\"1.5\"/>","audio":"<path d=\"M14 14.8135V9.18646C14 6.04126 14 4.46866 13.0747 4.0773C12.1494 3.68593 11.0603 4.79793 8.88232 7.02192C7.75439 8.17365 7.11085 8.42869 5.50604 8.42869C4.10257 8.42869 3.40084 8.42869 2.89675 8.77262C1.85035 9.48655 2.00852 10.882 2.00852 12C2.00852 13.118 1.85035 14.5134 2.89675 15.2274C3.40084 15.5713 4.10257 15.5713 5.50604 15.5713C7.11085 15.5713 7.75439 15.8264 8.88232 16.9781C11.0603 19.2021 12.1494 20.3141 13.0747 19.9227C14 19.5313 14 17.9587 14 14.8135Z\"/><path d=\"M17 9C17.6254 9.81968 18 10.8634 18 12C18 13.1366 17.6254 14.1803 17 15\"/><path d=\"M20 7C21.2508 8.36613 22 10.1057 22 12C22 13.8943 21.2508 15.6339 20 17\"/>","back":"<path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\"/>","output":"<path d=\"M2.5 10.5C2.5 6.72876 2.5 4.84315 3.67157 3.67157C4.84315 2.5 6.72876 2.5 10.5 2.5H13.5C17.2712 2.5 19.1569 2.5 20.3284 3.67157C21.5 4.84315 21.5 6.72876 21.5 10.5V13.5C21.5 17.2712 21.5 19.1569 20.3284 20.3284C19.1569 21.5 17.2712 21.5 13.5 21.5H10.5C6.72876 21.5 4.84315 21.5 3.67157 20.3284C2.5 19.1569 2.5 17.2712 2.5 13.5V10.5Z\"/><path d=\"M3 8H22\"/><path d=\"M6 8L11.5 2.5\"/><path d=\"M13 8L18.5 2.5\"/><path d=\"M6.5 17.5H10.5\"/><path d=\"M6.5 13.5L15.5 13.5\"/>","team":"<path d=\"M18.4995 20.5C18.2663 17.5685 15.8417 15.2477 12.808 15.0521L11.9995 15C11.7107 15.0076 11.4416 15.0178 11.1877 15.0298C8.18075 15.1723 5.7304 17.5974 5.49951 20.5\"/><path d=\"M15.2495 9.25C15.2495 11.0449 13.7944 12.5 11.9995 12.5C10.2046 12.5 8.74952 11.0449 8.74952 9.25C8.74952 7.45507 10.2046 6 11.9995 6C13.7944 6 15.2495 7.45507 15.2495 9.25Z\"/><path d=\"M5.50249 8.5C5.17908 7.99485 4.99158 7.39432 4.99158 6.75C4.99158 4.95507 6.44665 3.5 8.24157 3.5C8.68752 3.5 9.1125 3.58982 9.49939 3.75235\"/><path d=\"M18.4963 8.5C18.8197 7.99485 19.0072 7.39432 19.0072 6.75C19.0072 4.95507 17.5521 3.5 15.7572 3.5C15.3113 3.5 14.8863 3.58982 14.4994 3.75235\"/><path d=\"M22.0007 17.9996C21.8208 15.7374 19.9995 13.5 17.9995 13\"/><path d=\"M1.99927 17.9996C2.17923 15.7374 4.00049 13.5 6.00049 13\"/>"};
 const glyph=k=>'<svg class="fl-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+glyphs[k]+'</svg>';
 const audiences=['General audience','Curious beginners','High school students','University students','Advanced learners','Professionals','Researchers','Experts','Children']
-const languages='English|Spanish|French|Persian|Arabic|Chinese (Mandarin)|German|Portuguese|Italian|Japanese|Korean|Hindi|Bengali|Dutch|Greek|Hebrew|Indonesian|Polish|Punjabi|Russian|Swedish|Tamil|Thai|Turkish|Ukrainian|Urdu|Vietnamese|Multilingual'.split('|')
+const languages='English|Spanish|French|Persian|Arabic|Chinese (Mandarin)|German|Portuguese|Italian|Japanese|Korean|Hindi|Bengali|Dutch|Greek|Hebrew|Indonesian|Polish|Punjabi|Russian|Swedish|Tamil|Thai|Turkish|Ukrainian|Urdu|Vietnamese'.split('|')
 const extras=['Thumbnail','Chapters','Study guide','Transcript','Quiz','Exercises','Short trailer','YouTube description','Source list']
 const storageKey='framelab.brief.customize'
 function recall(key){try{return window.localStorage.getItem(key)}catch{return null}}
@@ -479,7 +590,9 @@ function toggleCustomize(open){
  expanded=open
  $('#customize').hidden=!open
  $('#tune').setAttribute('aria-expanded',String(open))
- if(!open)stop()
+ if(!open&&openPart&&$('#customize').contains($('#'+openPart+'-settings'))){
+  $('#'+openPart+'-settings').open=false;openPart=''
+ }
  const state=expanded?'open':'closed'
  remember(storageKey,state)
  try{window.openai?.setWidgetState?.({...window.openai.widgetState,customize:state})?.catch?.(()=>{})}catch{}
@@ -487,8 +600,9 @@ function toggleCustomize(open){
 function adoptTopic(value){
  topic=[value,p.direction].filter(Boolean).join('\n\n')
  p.direction=''
+ if(/^multilingual$/i.test(p.language.trim()))p.language=''
 }
-const moreButton='<button id="brief-more" type="button" aria-label="More brief actions" title="More brief actions" aria-haspopup="dialog" class="quiet">'+glyph('more')+'</button>'
+const settingsButton='<button id="brief-more" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" class="quiet">'+glyph('settings')+'</button>'
 const sheet=document.createElement('dialog')
 sheet.id='fl-sheet'
 sheet.setAttribute('aria-labelledby','sheet-label')
@@ -500,11 +614,11 @@ function showSheet(title,content){
  if(!sheet.open)sheet.showModal()
 }
 function showActions(){
- showSheet('Brief actions','<div class="fl-list">'+[
+ showSheet('Settings','<div class="fl-list">'+[
   ['discuss','chat',web?'Copy a request to refine in chat':'Refine in chat'],
   ['save','save','Save as my defaults'],['clear','reset','Reset saved defaults']
- ].map(([id,ic,title])=>'<button id="'+id+'">'+glyph(ic)+title+'</button>').join('')+'</div>'+/*ACCOUNT*/''+
- (web&&!$('#login').hidden?'<p><a class="link" href="'+esc($('#login a').getAttribute('href'))+'" target="_top">'+esc($('#login a').textContent)+'</a> to manage defaults.</p>':'')+'<p class="mini">Your prompt stays with this project.</p>')
+ ].map(([id,ic,title])=>'<button id="'+id+'">'+glyph(ic)+title+'</button>').join('')+'</div>'+(web&&$('#login').hidden?/*ACCOUNT*/'':'')+
+ (web&&!$('#login').hidden?'<p><a class="link" href="/signin-with-chatgpt?return_to='+encodeURIComponent(tab==='jobs'?'/?view=jobs':'/')+'" target="_top">Sign in with ChatGPT to save your work ↗</a></p>':'')+'<p class="mini">Your prompt stays with this project.</p>')
  $('#discuss').onclick=guard(()=>{sheet.close();return send(promptText(true))})
  $('#save').onclick=guard(async()=>{
    if(!validateBrief(false))return
@@ -518,32 +632,34 @@ function showActions(){
   if(!await ask('Reset saved defaults for future projects? Your current brief and saved drafts will stay as they are.'))return
   await call('reset_preferences');note('Saved defaults reset.')
  })
- if(web&&!$('#login').hidden){$('#save').disabled=true;$('#clear').disabled=true}
+ if(web&&(checkingSession||!$('#login').hidden)){$('#save').disabled=true;$('#clear').disabled=true}
 }
-const microphone=(k,title)=>'<button type="button" class="quiet mic" data-dictate="'+k+'" aria-label="Dictate '+esc(title)+'" title="Dictate '+esc(title)+'">'+glyph('mic')+'</button>'
+const microphone=(k,title)=>'<button type="button" class="quiet mic" data-dictate="'+k+'" aria-label="Dictate '+esc(title)+'" title="Dictate '+esc(title)+' · Your browser may use its speech service">'+glyph('mic')+'</button>'
 function manualField(k,label,hint){
  return '<div class="fl-free">'+fld(k,label,hint,'area')+microphone(k,label)+'</div>'
 }
 function wordPicker(k,label){
- return '<div class="field"><label id="label-'+k+'" for="pick-'+k+'">'+label+'</label><button class="picker" id="pick-'+k+'" aria-haspopup="dialog" aria-labelledby="label-'+k+' value-'+k+'" type="button"><span id="value-'+k+'">'+esc(p[k]||'Choose for me')+'</span>'+chevron+'</button></div>'
+ return '<div class="field"><label id="label-'+k+'" for="pick-'+k+'">'+label+'</label><button class="picker" id="pick-'+k+'" aria-haspopup="dialog" aria-labelledby="label-'+k+' value-'+k+'" type="button"><span id="value-'+k+'">'+displayWord(k,p[k])+'</span>'+chevron+'</button></div>'
 }
 function pickWords(k,label,values){
  const raw=values.includes(p[k])?'':p[k]
- showSheet(label,'<div class="typed-value"><input type="text" id="choose-word" placeholder="Search or type your own" maxlength="'+texts[k]+'" aria-label="Search or enter a custom '+label.toLowerCase()+'" value="'+esc(raw)+'">'+microphone('choose-word',label)+'</div><div class="fl-list words"></div><button class="flat" id="word-reset">Choose for me</button>')
+ const hint=k==='language'?'Search or type languages':'Search or type your own'
+ showSheet(label,'<div class="typed-value"><input type="text" id="choose-word" placeholder="'+hint+'" maxlength="'+texts[k]+'" aria-label="Search or enter a custom '+label.toLowerCase()+'" value="'+esc(raw)+'">'+microphone('choose-word',label)+'</div>'+(k==='language'?'<p class="mini">For more than one, type both names, such as English and Persian.</p>':'')+'<div class="fl-list words"></div><button class="flat" id="word-reset">Choose for me</button>')
  const input=$('#choose-word'),menu=sheet.querySelector('.words')
  function set(v){p[k]=v;edited();sheet.close();render();$('#pick-'+k).focus({preventScroll:true})}
- function filter(){
-  const t=input.value.trim(),opts=values.filter(x=>x.toLowerCase().includes(t.toLowerCase()))
+ function filter(initial=false){
+  const t=input.value.trim(),opts=initial===true?[...values]:values.filter(x=>x.toLowerCase().includes(t.toLowerCase()))
+  if(k==='language'&&/^multilingual$/i.test(t)){menu.innerHTML='<p>Enter the languages you want to use, such as English and Persian.</p>';return}
   if(t&&!opts.some(x=>x.toLowerCase()===t.toLowerCase()))opts.unshift(t)
-  menu.innerHTML=opts.map((v,i)=>'<button type="button" data-option="'+i+'" aria-pressed="'+(v===p[k])+'"><span>'+esc(!values.includes(v)?'Use “'+v+'”':v)+'</span>'+(p[k]===v?tick:'')+'</button>').join('')
+  menu.innerHTML=opts.map((v,i)=>'<button type="button" data-option="'+i+'" aria-pressed="'+(v===p[k])+'"><span>'+(values.includes(v)?displayWord(k,v):esc('Use “'+v+'”'))+'</span>'+(p[k]===v?tick:'')+'</button>').join('')
   for(const b of menu.querySelectorAll('button'))b.onclick=()=>set(opts[+b.dataset.option])
   menu.scrollTop=0
  }
  input.oninput=filter
- input.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&input.value.trim()){e.preventDefault();menu.firstElementChild?.click()}else if(e.key==='ArrowDown'){e.preventDefault();menu.firstElementChild?.focus()}}
+ input.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&input.value.trim()){e.preventDefault();menu.querySelector('button')?.click()}else if(e.key==='ArrowDown'){e.preventDefault();menu.firstElementChild?.focus()}}
  $('#word-reset').onclick=()=>set('')
  sheet.querySelector('[data-dictate]').onclick=()=>dictate(input)
- filter();input.focus();input.select()
+ filter(true);input.focus();input.select()
 }
 function pickExtras(){
  const saved=p.deliver.split('\n')
@@ -556,25 +672,171 @@ function pickExtras(){
   p.deliver=result;edited();sheet.close();render();$('#extras').focus({preventScroll:true})
  }
 }
+// Use existing text preferences so custom choices survive a trip through older clients.
+// Each palette is ordered background, shadow, midtone, text and accent.
+const looks=[
+ ['Orbit','081629 274965 88CBFF FFF3DA FFAC49','Editorial serif','Cinematic science'],
+ ['Blueprint','041B2A 12415A 2092AE D9F8FF 52EBEE','Technical mono','Diagrams and explainers'],
+ ['Paper','F4EDDB D1C4AD 948571 272524 A1462F','Book serif','Illustrated essays'],
+ ['Grove','092D26 19554A 75B893 F7F4DF FFD875','Humanist sans','Nature documentaries'],
+ ['Clay','FFEBDC E9B292 BD6A55 411B22 983526','Bold display','Personal stories'],
+ ['Slate','151416 39383C 7D838B F8F8F8 D2D1D8','Modern sans','Minimal titles']
+].map(([name,colors,type,use])=>{
+ const tones=colors.split(' ').map(c=>'#'+c)
+ return {name,tones,type,use,palette:name+' — '+tones.join(' ')}
+})
+const fonts={
+ 'Editorial serif':'Georgia,serif','Technical mono':'ui-monospace,monospace','Book serif':'Palatino,serif',
+ 'Humanist sans':'Trebuchet MS,sans-serif','Bold display':'Impact,sans-serif','Modern sans':'Arial,sans-serif',
+ 'Rounded sans':'ui-rounded,system-ui','Classic serif':'Times New Roman,serif'
+}
+const soundsList=['No background audio','Ambient sounds only','Location recordings','Subtle sound effects','Minimal instrumental score','Cinematic orchestral score','Soft electronic pulse','Acoustic underscore']
+const selectedLook=()=>looks.find(l=>l.palette===p.palette)
+function swatches(look){
+ return '<span class="tones" aria-hidden="true">'+look.tones.map(c=>'<i style="background:'+c+'"></i>').join('')+'</span>'
+}
+function typeSample(type){
+ const font=Object.hasOwn(fonts,type)?fonts[type]:'system-ui'
+ return '<span class="type-sample" aria-hidden="true" style="font-family:'+font+';font-weight:'+(type==='Bold display'?800:450)+'">Aa</span>'
+}
+function displayWord(k,v){
+ const look=k==='palette'&&looks.find(l=>l.palette===v)
+ return look?swatches(look)+esc(look.name):(k==='typography'&&v?typeSample(v):'')+esc(v||'Choose for me')
+}
+// A fixed specimen lets people compare art direction without rendering their project.
+function specimen(look,large=false){
+ const [bg,shadow,mid,ink,accent]=look.tones,id=look.name+(large?'Hero':'Tile')
+ const type=large?p.typography||look.type:look.type
+ const font=Object.hasOwn(fonts,type)?fonts[type]:'system-ui'
+ const grid=look.name==='Blueprint',paper=look.name==='Paper'
+ return '<svg aria-hidden="true" class="specimen" viewBox="0 0 540 226" style="background:'+bg+'">'+
+  '<defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+mid+'"/><stop offset=".22" stop-color="'+shadow+'"/><stop offset="1" stop-color="'+bg+'"/></linearGradient>'+
+  '<pattern id="grid'+id+'" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="'+mid+'" opacity=".45"/></pattern></defs>'+
+  (grid?'<rect width="540" height="226" fill="url(#grid'+id+')"/>':Array.from({length:49},(_,i)=>'<circle cx="'+(i*163%540)+'" cy="'+(i*i*53%175)+'" r="'+(i%3*.38+.35)+'" fill="'+mid+'" opacity=".65"/>').join(''))+
+  '<g transform="rotate(-11 330 190)" stroke="'+mid+'"><ellipse cx="290" cy="540" rx="570" ry="388" stroke-width="2" fill="'+(grid||paper?'none':'url(#'+id+')')+'"/>'+
+  Array.from({length:paper?13:5},(_,i)=>'<ellipse cx="290" cy="'+(534+i*i*1.25)+'" rx="570" ry="388" stroke-dasharray="'+(paper?'2 2':'none')+'" opacity=".6" fill="none"/>').join('')+'</g>'+
+  '<path d="M205 200 Q352 167 405 66 L436 34 H466" stroke="'+ink+'" stroke-dasharray="3 4" fill="none"/>'+
+  '<circle cx="405" cy="66" r="19" fill="'+accent+'" opacity=".12"/><circle cx="405" cy="66" r="6" fill="'+accent+'"/>'+
+  (large?'<g fill="'+ink+'"><text x="472" y="38" font-size="15">O₂</text><text x="26" y="76" font-family="'+font+'" font-size="44" font-weight="'+(type==='Bold display'?800:500)+'">The last<tspan x="26" dy="43">collision</tspan></text></g>':'')+'</svg>'
+}
+function visualView(){
+ const current=selectedLook()
+ return fld('style','Visual style')+
+  '<div class="style-board"><div class="fl-line"><strong>Color &amp; type</strong><small>Sample frame</small></div>'+
+  (current||!p.palette?specimen(current||looks[0],true):'<p>Custom palette · Preview available for presets</p>')+
+  '<div class="look-list">'+looks.map((l,i)=>'<button type="button" data-look="'+i+'" aria-pressed="'+(l===current&&p.typography===l.type)+'" aria-label="Use '+l.name+' palette and '+l.type+'">'+specimen(l)+'<strong>'+l.name+'</strong><small>'+l.use+'</small></button>').join('')+'</div>'+
+  '<p class="mini">Each look pairs a palette and typeface. Change either below.</p></div>'+
+  wordPicker('palette','Palette')+wordPicker('typography','Typography')+
+  manualField('styleNote',p.style==='bespoke'?'Custom visual direction':'Visual notes','Describe the lighting, camera movement or a reference…')
+}
+function partHint(key){
+ const look=selectedLook()
+ const hint={visual:look?.name||(p.palette?'Custom':p.style==='custom'?'Explore looks':term('style',p.style)),voice:term('voice',p.voice),
+  video:p.resolution+' · '+p.fps+' fps',audio:p.music||p.mix,agents:p.mode,schedule:p.cadence}[key]
+ return '<span class="part-hint">'+(key==='visual'&&(!p.palette||look)?swatches(look||looks[0]):'')+'<span>'+esc(hint)+'</span></span>'
+}
+function bindLooks(){
+ for(const [key,title,values] of [['palette','Palette',looks.map(l=>l.palette)],['typography','Typography',Object.keys(fonts)],['music','Sound direction',soundsList]]){
+  const picker=$('#pick-'+key)
+  if(picker)picker.onclick=()=>pickWords(key,title,values)
+ }
+ for(const b of $$('[data-look]'))b.onclick=()=>{
+  const {palette,type}=looks[+b.dataset.look]
+  p.palette=palette;p.typography=type
+  edited();render();focusControl($('[data-look="'+b.dataset.look+'"]'))
+ }
+}
+
+// The interview edits a working copy. Only Finish applies it to this Brief.
+let guide=null
+const questions=['What do you want to make?','Who should this make sense to?','What should we deliver?','Which look fits your idea?']
+const guideAudiences=['Curious beginners','Science students','Researchers']
+function guideView(){
+ const {step,idea,draft}=guide
+ const progress='<div class="guide-progress">'+(step+1)+' of '+questions.length+
+  questions.map((_,i)=>'<i class="'+(i<=step?'filled':'')+'"></i>').join('')+'</div>'
+ const answer=(hint,value,limit)=>'<div class="fl-free"><textarea id="answer" maxlength="'+limit+'" aria-label="'+questions[step]+'" placeholder="'+hint+'" rows="'+(step===0?4:2)+'">'+esc(value)+'</textarea>'+microphone('answer','answer')+'</div>'
+ const option=(value,icon,selected)=>'<button class="answer" data-answer="'+value+'" aria-pressed="'+selected+'">'+glyph(icon)+esc(step===1?value:term('scope',value))+(selected?glyph('yes'):'')+'</button>'
+ const options=[
+  ()=>answer('Describe your idea…',idea,4000),
+  ()=>guideAudiences.map((a,i)=>option(a,['person','student','research'][i],a===draft.audience)).join('')+
+   answer('Describe another audience…',guideAudiences.includes(draft.audience)?'':draft.audience,texts.audience),
+  ()=>['film','script','storyboard','concept'].map(x=>option(x,'scope',draft.scope===x)).join('')+
+   answer('Describe another deliverable…',draft.scope==='custom'?draft.customScope:'',texts.customScope),
+  ()=>'<div class="look-list">'+looks.map((l,i)=>'<button data-answer="'+i+'" aria-pressed="'+(l.palette===draft.palette&&l.type===draft.typography)+'">'+specimen(l)+'<strong>'+l.name+'</strong><small>'+l.use+'</small></button>').join('')+'</div><p class="mini">Pick a color and type pairing, or fine-tune it later in Visual direction.</p>'
+ ]
+ return '<div class="guide"><div class="fl-line">'+progress+'<button id="leave-guide" class="quiet" aria-label="Cancel interview">'+glyph('close')+'</button></div>'+
+  (step&&idea?'<p class="guide-idea">'+esc(idea)+'</p>':'')+'<h2 tabindex="-1">'+questions[step]+'</h2>'+options[step]()+
+  '<div class="fl-line"><button id="previous" class="quiet">'+glyph('back')+(step?'Back':'Cancel')+'</button><button id="skip" class="flat">Skip</button>'+
+  '<button id="continue" class="primary">'+(step===questions.length-1?'Finish':'Continue')+glyph('next')+'</button></div></div>'
+}
+function bindGuide(){
+ const {step,draft}=guide
+ const refresh=()=>{render();focusControl($('.guide h2'))}
+ function cancel(){guide=null;render();focusControl($('#guide'))}
+ function readAnswer(){
+  const answer=$('#answer')?.value
+  if(step===0)guide.idea=answer
+  if(step===1&&!guideAudiences.includes(draft.audience))draft.audience=answer.trim()
+  if(step===2&&answer.trim()){draft.scope='custom';draft.customScope=answer.trim()}
+ }
+ function advance(skip){
+  if(skip){
+   if(step===0)guide.idea=topic
+   for(const k of [[],['audience'],['scope','customScope'],['palette','typography']][step])draft[k]=p[k]
+  }else readAnswer()
+  if(++guide.step<questions.length)return refresh()
+  topic=guide.idea;p=draft;guide=null;expanded=true;openPart=''
+  edited();render();focusControl($('#resolve button')||$('#preview'))
+ }
+ $('#leave-guide').onclick=cancel
+ $('#previous').onclick=()=>{if(!step)return cancel();readAnswer();guide.step--;refresh()}
+ $('#skip').onclick=()=>advance(true)
+ $('#continue').onclick=()=>advance(false)
+ if($('#answer')){
+  $('.guide .mic').onclick=()=>dictate($('#answer'))
+  $('#answer').oninput=()=>{
+   if(step===1)draft.audience=''
+   if(step===2){draft.scope=p.scope;draft.customScope=p.customScope}
+   for(const b of $$('[data-answer]')){
+    b.setAttribute('aria-pressed','false')
+    b.querySelector('svg+svg')?.remove()
+   }
+  }
+ }
+ for(const b of $$('[data-answer]'))b.onclick=()=>{
+  const v=b.dataset.answer
+  if(step===1)draft.audience=v
+  if(step===2)draft.scope=v
+  if(step===3){draft.palette=looks[+v].palette;draft.typography=looks[+v].type}
+  render();focusControl($('[data-answer="'+v+'"]'))
+ }
+}
+
 let reviewing=false,editSession=null,openPart=''
-const parts={voice:['Voice','mic',voiceView],video:['Video','video',videoView],audio:['Audio','audio',audioView]}
+const parts={
+ visual:['Visual direction','palette',visualView],
+ voice:['Voice','mic',voiceView],video:['Video','video',videoView],audio:['Sound','audio',audioView],
+ agents:['Creative team','team',agentsView],schedule:['Production schedule','calendar',scheduleView]
+}
 const sendButton=()=>'<button class="primary" id="send">'+(web?glyph('copy')+'Copy for ChatGPT':glyph('send')+'Create in ChatGPT')+'</button>'
 function composer(){
- return '<div class="brief-head"><label for="idea">What do you want to make?</label>'+(editSession?'':moreButton)+'</div>'+
+ return '<div class="brief-head"><label for="idea">What do you want to make?</label>'+(editSession?'':'<button class="quiet" id="guide">'+glyph('guide')+'Guide me</button>')+'</div>'+
  '<div id="composer"><textarea id="idea" rows="2" data-key="topic" maxlength="4000" aria-keyshortcuts="Enter" placeholder="Describe your idea, add a reference, or tell me what to try…">'+esc(topic)+'</textarea>'+
  '<div class="fl-tools">'+(editSession?'':'<button id="surprise" type="button" class="quiet" aria-label="Find a topic for me" title="Find a topic for me">'+glyph('lamp')+'<span>Find a topic</span></button>')+microphone('topic','prompt')+'</div></div>'
 }
-function outputView(){
- const custom=(key,v,field,title,hint)=>p[key]===v?manualField(field,title,hint):''
- return '<div class="brief-grid"><div>'+fld('format','Format')+custom('format','custom','customFormat','Custom format','A field experiment')+'</div>'+
- '<div>'+fld('scope','Deliverable')+custom('scope','custom','customScope','Custom deliverable','A narrated lesson plan')+'</div>'+
- '<div>'+fld('length','Length')+custom('length','custom','duration','Running time','45 seconds')+'</div>'+
- wordPicker('language','Language')+wordPicker('audience','Audience')+
- '<div>'+fld('style','Visual style')+custom('style','bespoke','styleNote','Visual direction','Architectural cutaway in pencil')+'</div></div>'+
- (p.style!=='bespoke'?'<details class="style-add" '+(p.styleNote?'open':'')+'><summary>Visual direction</summary>'+manualField('styleNote','Style notes','A reference, camera angle or color palette')+'</details>':'')+
- '<button id="extras">'+glyph('plus')+'Add extras<span>'+esc(p.deliver.replaceAll('\n',' · ')||'Thumbnail, chapters, study guide')+'</span></button>'
+function outputView(group='all'){
+ const custom=(k,value,field,title,hint)=>p[k]===value?manualField(field,title,hint):''
+ const row=(icon,field)=>'<div class="setting-row">'+glyph(icon)+field+'</div>'
+ const main=row('format',fld('format','Format'))+custom('format','custom','customFormat','Custom format','A field experiment')+
+  row('scope',fld('scope','Deliverable'))+custom('scope','custom','customScope','Custom deliverable','A narrated lesson plan')
+ const details=row('length',fld('length','Length'))+custom('length','custom','duration','Running time','45 seconds')+
+  row('person',wordPicker('audience','Audience'))+row('language',wordPicker('language','Language'))+
+  '<button id="extras">'+glyph('plus')+'Extras<span>'+esc(p.deliver.replaceAll('\n',' · ')||'Add extras')+'</span>'+chevron+'</button>'
+ return '<div class="brief-grid">'+(group==='main'?main:group==='details'?details:main+details)+'</div>'
 }
 function briefView(){
+ if(guide)return guideView()
  if(reviewing)return reviewView()
  const issues='<section id="resolve" aria-live="polite" hidden></section>'
  if(editSession){
@@ -583,17 +845,22 @@ function briefView(){
    (key==='idea'?composer():'<div id="customize" class="stack">'+(key==='output'?outputView():parts[key][2]())+'</div>')+
    issues+'<div class="fl-line edit-actions"><button id="revert">Cancel</button><button class="primary" id="done">'+glyph('yes')+'Done</button></div>'
  }
- const controls=Object.entries(parts).map(([key,[title,icon,view]])=>
-  '<details class="part" name="production" id="'+key+'-settings" data-part="'+key+'" '+(openPart===key?'open':'')+'><summary>'+glyph(icon)+title+chevron+'</summary><div class="stack">'+view()+'</div></details>').join('')
+ function part(key){
+  const [title,icon,view]=parts[key]
+  return '<details class="part" name="production" id="'+key+'-settings" data-part="'+key+'" '+(openPart===key?'open':'')+'><summary>'+glyph(icon)+title+partHint(key)+chevron+'</summary><div class="stack">'+view()+'</div></details>'
+ }
  return composer()+issues+
- '<div class="fl-line brief-bar"><button id="tune" class="quiet" aria-controls="customize" aria-expanded="'+expanded+'" aria-label="Customize" title="Customize">'+glyph('edit')+'<span>Customize</span>'+chevron+'</button>'+
- '<button id="preview" aria-label="Preview brief" title="Preview brief">'+glyph('eye')+'<span>Preview</span></button>'+sendButton()+'</div>'+
- '<div id="customize" '+(expanded?'':'hidden')+'>'+outputView()+controls+'</div>'
+  '<div class="brief-options">'+outputView('main')+part('visual')+part('voice')+
+  '<button id="tune" class="quiet" aria-controls="customize" aria-expanded="'+expanded+'">'+glyph('edit')+'<span>More settings</span>'+chevron+'</button>'+
+  '<div id="customize" '+(expanded?'':'hidden')+'>'+outputView('details')+part('video')+part('audio')+part('agents')+part('schedule')+'</div></div>'+
+  '<div class="fl-line brief-bar"><button id="preview" aria-label="Preview brief" title="Preview brief">'+glyph('eye')+'<span>Preview</span></button>'+sendButton()+'</div>'
 }
 function reviewView(){
- const icons={idea:'lamp',output:'output',video:'video',voice:'mic',audio:'audio',agents:'team'}
+ const icons={idea:'lamp',output:'output',video:'video',voice:'mic',audio:'audio',agents:'team',visual:'palette'}
+ const palette=selectedLook()
  const rows=briefSections(targets(),topic).map(({key,label,value,detail})=>
-  '<div class="brief-row">'+glyph(icons[key])+'<div><h3>'+label+'</h3><div class="review-value">'+esc(value)+'</div>'+
+  '<div class="brief-row">'+glyph(icons[key])+'<div><h3>'+label+'</h3><div class="review-value">'+
+  (key==='visual'&&palette?swatches(palette)+esc(value.replace(palette.palette,palette.name)):esc(value))+'</div>'+
   (detail?'<p>'+esc(detail)+'</p>':'')+'</div><button class="quiet" data-edit="'+key+'" aria-label="Edit '+label.toLowerCase()+'" title="Edit '+label.toLowerCase()+'">'+glyph('pencil')+'</button></div>').join('')
  return '<div class="section-heading"><h2 tabindex="-1" id="review-title">Brief preview</h2><button id="as-text" class="flat">Edit as text</button></div>'+
   '<div id="brief-review">'+rows+'</div><div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
@@ -624,8 +891,10 @@ function validateBrief(check=true){
  sheet.close()
  if(tab!=='brief'){tab='brief';stop();render()}
  if(incomplete){
-   if(!editSession)toggleCustomize(true)
+   if(!editSession&&incomplete[0]==='length')toggleCustomize(true)
    const target=$('[data-key="'+incomplete[2]+'"]')
+   const section=target?.closest('details')
+   if(section)section.open=true
    target?.focus();target?.scrollIntoView({block:'center'})
    note('Complete this custom setting or choose a preset.')
  }else{
@@ -634,6 +903,8 @@ function validateBrief(check=true){
  return false
 }
 function bindBrief(){
+ bindLooks()
+ if($('#tuning'))$('#tuning').ontoggle=e=>{if(e.target.isConnected)tuning=e.target.open}
  if($('#pick-audience')){
  $('#pick-audience').onclick=()=>pickWords('audience','Audience',audiences)
  $('#pick-language').onclick=()=>pickWords('language','Language',languages)
@@ -650,124 +921,167 @@ function bindBrief(){
  if($('#surprise'))$('#surprise').onclick=guard(()=>send('Suggest one original video topic with a strong visual payoff. Use any notes below as context. Pitch only and wait for my choice. Do not produce a video.\n'+makeBrief({...targets(),scope:'concept'},topic,{discuss:true})))
  reviewSettings()
 }
-// Dictation uses the browser's speech service. Only confirmed text is inserted.
-const voiceDialog=document.createElement('dialog')
-voiceDialog.id='voice-input'
-voiceDialog.setAttribute('aria-labelledby','voice-label')
-document.body.append(voiceDialog)
-let stopDictation=()=>{},micNoticeSeen=false
+// Browser speech stays provisional until the checkmark. No second microphone stream.
+let dictating=null
+function stopDictation(){dictating?.cancel()}
 function dictate(input){
+ stopDictation()
+ stop()
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
- const allowed=document.permissionsPolicy||document.featurePolicy
- const possible=Recognition&&window.isSecureContext&&(!allowed?.allowsFeature||allowed.allowsFeature('microphone'))
+ const policy=document.permissionsPolicy||document.featurePolicy
+ const host=input.closest('#composer,.fl-free,.typed-value')
  const start=input.selectionStart??input.value.length,end=input.selectionEnd??start
- const original=input.value
- let recognition,closed=false,stopping=false,timer,confirmed='',partial=''
- const title='<h3 id="voice-label">Dictate</h3>'
- const focus=()=>{if(input.isConnected){input.focus();input.setSelectionRange(start,end)}}
- const cancel=()=>{
-  if(closed)return
-  closed=true;clearTimeout(timer)
-  if(recognition){recognition.onend=recognition.onerror=recognition.onresult=null;try{recognition.abort()}catch{}}
-  voiceDialog.close();voiceDialog.replaceChildren();focus()
- }
- stopDictation=cancel
- voiceDialog.oncancel=e=>{e.preventDefault();cancel()}
- const set=(body,actions)=>{
-  voiceDialog.innerHTML=title+body+'<div class="fl-line"><button id="cancel-mic">Cancel</button>'+actions+'</div>'
-  $('#cancel-mic').onclick=cancel
-  if(!voiceDialog.open)voiceDialog.showModal()
- }
+ const before=input.value.slice(0,start),after=input.value.slice(end)
  const fallback=msg=>{
-  set('<p role="status">'+esc(msg)+' Use your keyboard’s microphone to dictate directly in the field, or type instead.</p>','<button class="primary" id="focus-input">Go to field</button>')
-  $('#focus-input').onclick=cancel
+  input.focus()
+  const hint=document.createElement('small')
+  hint.className='mic-fallback';hint.setAttribute('role','status')
+  hint.textContent=msg+' Type or use your keyboard’s microphone.'
+  host.append(hint)
+  const clear=()=>hint.remove()
+  input.addEventListener('input',clear,{once:true})
+  setTimeout(clear,6500)
  }
- const review=msg=>{
-  if(closed)return
-  clearTimeout(timer)
-  if(recognition)recognition.onresult=recognition.onend=recognition.onerror=null
-  const transcript=(confirmed+' '+partial).trim()
-  if(!transcript)return fallback(msg||'No speech was detected.')
-  set('<label>Review your words<textarea rows="5" id="transcript">'+esc(transcript)+'</textarea></label><p role="status" id="mic-hint">'+esc(msg||'')+'</p>','<button class="primary" id="insert-words">Insert text</button>')
-  $('#insert-words').onclick=()=>{
-   const words=$('#transcript').value.trim()
-   if(!words){$('#mic-hint').textContent='Enter text or cancel.';return}
-   const pre=original.slice(0,start),post=original.slice(end)
-   const value=(/\S$/.test(pre)?' ':'')+words+(/^\S/.test(post)?' ':'')
-   if(input.maxLength>=0&&pre.length+value.length+post.length>input.maxLength){
-    $('#mic-hint').textContent='Shorten by '+(pre.length+value.length+post.length-input.maxLength)+' characters.';return
-   }
-   cancel();input.setRangeText(value,start,end,'end')
-   input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()
+ host.querySelector('.mic-fallback')?.remove()
+ if(!Recognition||!window.isSecureContext||policy?.allowsFeature?.('microphone')===false)
+  return fallback('Dictation is unavailable here.')
+ let recognition,timeout,stopping=false,finishing=false,ended=false,words=''
+ const strip=document.createElement('div')
+ const button=(id,icon,label)=>'<button type="button" class="quiet" id="'+id+'" aria-label="'+label+'" title="'+label+'">'+glyph(icon)+'</button>'
+ strip.className='mic-strip'
+ strip.innerHTML='<div id="mic-live" dir="auto"></div><div class="mic-row">'+button('cancel-mic','close','Cancel dictation')+
+  '<div class="sound-dots" aria-hidden="true">'+'<i></i>'.repeat(76)+'</div>'+
+  button('stop-mic','stop','Stop dictation')+button('insert-words','yes','Insert dictated text')+
+  '</div><div id="mic-state" role="status">Your browser may use its speech service.</div>'
+ host.classList.add('dictating');host.append(strip)
+ const status=$('#mic-state'),accept=$('#insert-words'),halt=$('#stop-mic'),live=$('#mic-live')
+ accept.disabled=true;input.readOnly=true
+ // Keep keyboard and pointer actions local until the recording is accepted or cancelled.
+ const locked=[]
+ for(let el=strip;el&&el!==sheet&&el.tagName!=='MAIN';el=el.parentElement){
+  for(const sib of el.parentElement.children)if(sib!==el&&!sib.inert){sib.inert=true;locked.push(sib)}
+ }
+ const detach=()=>{
+  clearTimeout(timeout)
+  if(recognition){
+   recognition.onresult=recognition.onerror=recognition.onend=recognition.onstart=null
+   recognition.onspeechstart=recognition.onspeechend=null
+   try{recognition.abort()}catch{}
   }
  }
- if(!possible)return fallback('Dictation is unavailable in this view.')
- const begin=()=>{
-  if(closed||recognition)return
-  micNoticeSeen=true;stop()
-  set('<div class="listening"><i></i><i></i><i></i><i></i><i></i><span id="mic-state" role="status">Starting…</span></div><p id="mic-live"></p>','<button class="primary" id="stop-mic">'+glyph('stop')+' Stop</button>')
-  try{
-   recognition=new Recognition()
-   recognition.lang=navigator.language||'en-US'
-   recognition.continuous=true;recognition.interimResults=true
-   recognition.onstart=()=>{if(!closed&&!stopping)$('#mic-state').textContent='Listening…'}
-   recognition.onresult=e=>{
-    if(closed)return
-    const parts=Array.from(e.results)
-    const combine=final=>parts.filter(x=>x.isFinal===final).map(x=>x[0].transcript.trim()).join(' ')
-    confirmed=combine(true);partial=combine(false)
-    $('#mic-live').textContent=(confirmed+' '+partial).trim()
-   }
-   recognition.onerror=e=>review(['not-allowed','service-not-allowed'].includes(e.error)?'Microphone access is unavailable.':e.error==='no-speech'?'No speech detected.':'Dictation was interrupted.')
-   recognition.onend=()=>review()
-   const finish=()=>{
-    if(stopping||closed)return
-    stopping=true;$('#stop-mic').disabled=true;$('#mic-state').textContent='Finishing…'
-    clearTimeout(timer)
-    timer=setTimeout(()=>{review();try{recognition.abort()}catch{}},3500)
-    try{recognition.stop()}catch{review()}
-   }
-   $('#stop-mic').onclick=finish
-   timer=setTimeout(finish,120000)
-   recognition.start()
-  }catch{clearTimeout(timer);fallback('Speech recognition could not start.')}
+ function cancel(){
+  if(dictating?.cancel!==cancel)return
+  dictating=null;detach()
+  for(const item of locked)item.inert=false
+  host.classList.remove('dictating');strip.remove();input.readOnly=false
+  if(input.isConnected){input.focus({preventScroll:true});input.setSelectionRange(start,end)}
  }
- if(micNoticeSeen)return begin()
- set('<p>Your browser may send speech to its transcription service. FrameLab keeps no audio. Review the words before inserting them.</p>','<button class="primary" id="start-mic">'+glyph('mic')+' Start dictation</button>')
- $('#start-mic').onclick=begin
+ dictating={cancel}
+ $('#cancel-mic').onclick=cancel
+ $('#cancel-mic').focus({preventScroll:true})
+ const failed=msg=>{cancel();fallback(msg)}
+ const text=()=> (/\S$/.test(before)?' ':'')+words+(/^\S/.test(after)?' ':'')
+ function update(){
+  live.textContent=words;live.scrollTop=live.scrollHeight
+  const extra=before.length+text().length+after.length-input.maxLength
+  const tooLong=input.maxLength>=0&&extra>0
+  accept.disabled=!words||tooLong
+  status.textContent=tooLong?'Over the limit by '+extra+' characters. Cancel and try a shorter phrase.':
+   ended?'Check to insert, or cancel.':'Listening · Your browser may use its speech service.'
+ }
+ function insert(){
+  if(accept.disabled||dictating?.cancel!==cancel)return
+  cancel()
+  input.setRangeText(text(),start,end,'end')
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ function finish(){
+  if(ended||dictating?.cancel!==cancel)return
+  ended=true;detach()
+  if(!words)return failed('No speech detected.')
+  strip.classList.remove('speaking')
+  halt.hidden=true;update()
+  if(finishing&&!accept.disabled)insert()
+  else if(!accept.disabled)accept.focus({preventScroll:true})
+ }
+ function stopMic(commit){
+  if(ended){if(commit)insert();return}
+  stopping=true;finishing=commit
+  halt.disabled=true;accept.disabled=true
+  clearTimeout(timeout);timeout=setTimeout(finish,2000)
+  try{recognition.stop()}catch{finish()}
+ }
+ halt.onclick=()=>stopMic(false)
+ accept.onclick=()=>stopMic(true)
+ try{
+  recognition=new Recognition()
+  recognition.lang=navigator.language||'en-US'
+  recognition.interimResults=true;recognition.continuous=true
+  recognition.onstart=update
+  recognition.onspeechstart=()=>strip.classList.add('speaking')
+  recognition.onspeechend=()=>strip.classList.remove('speaking')
+  recognition.onresult=e=>{
+   words=Array.from(e.results,r=>r[0].transcript.trim()).join(' ').trim()
+   update()
+   if(stopping)accept.disabled=true
+  }
+  recognition.onerror=e=>failed(['not-allowed','service-not-allowed'].includes(e.error)?'Microphone access is unavailable.':e.error==='no-speech'?'No speech detected.':'Dictation was interrupted.')
+  recognition.onend=finish
+  timeout=setTimeout(()=>stopMic(false),90000)
+  recognition.start()
+ }catch{failed('Couldn’t start dictation.')}
 }
-window.addEventListener('pagehide',()=>stopDictation())
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&voiceDialog.open&&$('#stop-mic'))stopDictation()})
+document.addEventListener('keydown',e=>{
+ if(!dictating)return
+ if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();stopDictation()}
+ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))e.preventDefault()
+},true)
+sheet.addEventListener('close',()=>{if(!sheet.open&&sheet.querySelector('.mic-strip'))stopDictation()})
+window.addEventListener('pagehide',stopDictation)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopDictation()})
+
+// RMS envelope in 72 equal windows of the shipped voice samples, in display pixels.
+const envelopes={"reed": [2, 5, 20, 17, 3, 13, 6, 2, 22, 25, 3, 2, 14, 15, 10, 2, 7, 20, 17, 4, 4, 3, 2, 2, 2, 8, 16, 2, 3, 8, 15, 11, 7, 12, 8, 2, 2, 2, 7, 9, 9, 2, 10, 12, 7, 2, 2, 2, 13, 16, 12, 5, 2, 10, 4, 2, 2, 3, 3, 2, 4, 9, 17, 14, 14, 14, 4, 2, 2, 2, 2, 2], "mira": [2, 6, 21, 24, 2, 3, 17, 2, 20, 25, 3, 2, 17, 18, 11, 4, 10, 21, 8, 2, 2, 2, 2, 2, 2, 2, 14, 17, 2, 3, 12, 10, 4, 4, 2, 2, 2, 2, 3, 19, 11, 7, 2, 11, 14, 7, 5, 2, 9, 9, 4, 2, 9, 8, 5, 2, 2, 8, 7, 2, 8, 17, 11, 11, 8, 3, 3, 2, 2, 2, 2, 2], "ellis": [2, 7, 16, 7, 10, 10, 17, 15, 5, 14, 19, 15, 3, 19, 12, 3, 9, 4, 2, 2, 2, 2, 2, 2, 2, 2, 19, 4, 8, 15, 20, 20, 11, 11, 4, 2, 2, 11, 20, 21, 11, 17, 25, 18, 13, 10, 20, 20, 5, 9, 8, 8, 9, 2, 2, 2, 2, 4, 14, 15, 2, 10, 22, 21, 19, 12, 7, 4, 2, 2, 2, 2]}
+let tuning=false
 function voiceView(){
- const tags=['Understated','Clear','Energetic'];
- return '<div class="voices">'+Object.keys(namedVoices).map((k,i)=>'<div><button class="'+(p.voice===k?'selected':'')+'" data-voice="'+k+'" aria-pressed="'+(p.voice===k)+'"><strong>'+labels[k]+'</strong><small>'+tags[i]+'</small></button><button class="play" data-play="'+k+'" aria-label="Play '+labels[k]+'" aria-pressed="false">▶ Play</button></div>').join('')+'</div>'+
- fld('voice','Narrator options')+(p.voice==='custom'?fld('customVoice','Voice description or authorized reference'):'')+
- '<p>Play a sample, then select a name. Speed, pitch and gain affect playback.</p>'+
+ const tags=['Understated','Clear','Energetic']
+ return '<div class="voices">'+Object.keys(namedVoices).map((k,i)=>
+  '<div><button class="play" data-play="'+k+'" aria-label="Play '+labels[k]+'" aria-pressed="false">'+glyph('play')+'</button>'+
+  '<button data-voice="'+k+'" aria-pressed="'+(p.voice===k)+'"><span><strong>'+labels[k]+'</strong><small>'+tags[i]+'</small></span>'+
+  '<span class="envelope" aria-hidden="true">'+envelopes[k].map((h,n)=>'<i style="height:'+h+'px;animation-delay:-'+(n*97%790)+'ms"></i>').join('')+'</span>'+
+  (p.voice===k?glyph('yes'):'')+'</button></div>').join('')+'</div>'+
+ '<div class="setting-row">'+glyph('mic')+fld('voice','Narration')+'</div>'+
+ (p.voice==='custom'?fld('customVoice','Voice description or authorized reference'):'')+
+ '<details id="tuning" '+(tuning?'open':'')+'><summary>Fine-tune voice'+chevron+'</summary><div class="stack">'+
+
  grid(fld('rate','Speed'),fld('pitch','Pitch'),fld('gain','Voice gain'),fld('pause','Pause'),fld('emotion','Expression'))+
  fld('voiceNote','Direct the performance','Start quietly and build to the reveal.','area')+
  grid(fld('accent','Accent'),fld('tone','Tone'))+
- fld('pronounce','Pronunciations','Spell unfamiliar terms phonetically.','area')
+ fld('pronounce','Pronunciations','Spell unfamiliar terms phonetically.','area')+'</div></details>'
 }
-function audioView(){return grid(fld('sampleRate','Sample rate'),fld('mix','Channels'),fld('loudness','Mix target'),fld('audioRate','Audio bitrate'))+fld('music','Sound direction','Ambient sounds only')}
+function audioView(){return wordPicker('music','Sound direction')+grid(fld('sampleRate','Sample rate'),fld('mix','Channels'),fld('loudness','Mix target'),fld('audioRate','Audio bitrate'))}
 function videoView(){return grid(fld('framing','Aspect ratio'),fld('resolution','Resolution'),fld('fps','Frame rate'),fld('quality','Quality'),fld('codec','Codec'),fld('colors','Color space'))+
- fld('bitrate','Video bitrate')+fld('captions','Captions')+grid(fld('palette','Palette','Ink and amber'),fld('typography','Type','Editorial serif'))+
+ fld('bitrate','Video bitrate')+fld('captions','Captions')+
  fld('renderNote','Custom picture & export settings','Specify lenses, transitions, motion, container, custom dimensions or caption styling.','area')+
  '<p>These are production targets. ChatGPT checks the actual export and flags any limits.</p>'}
 function agentsView(){
- return fld('mode','Creative team')+'<p>One creative lead makes decisions by default. Roles give ChatGPT specific responsibilities. Separate agents depend on the tools available in your chat.</p>'+
+ return fld('mode','Team setup')+'<p>One creative lead makes decisions by default. Roles give ChatGPT specific responsibilities. Separate agents depend on the tools available in your chat.</p>'+
  (p.mode==='Creative lead'?'':roles.map((r,i)=>'<div class="box"><div class="row"><input data-role="active" data-i="'+i+'" type="checkbox" aria-label="Enable role '+(i+1)+'" '+(r.active?'checked':'')+'><input data-role="name" aria-label="Role name" maxlength="60" class="fill" data-i="'+i+'" value="'+esc(r.name)+'"><button class="flat" data-remove="'+i+'">Remove</button></div><textarea aria-label="Assignment" data-i="'+i+'" data-role="task" maxlength="350">'+esc(r.task)+'</textarea><button data-run="'+i+'">'+(web?'Copy assignment':'Run in chat')+'</button></div>').join('')+'<button id="add">+ Add role</button>')+
  fld('teamNote','How should they work?','Suggest alternatives, challenge weak ideas, or work as a single creative team.','area')+
- grid(fld('passes','Review passes'),fld('retries','Production retries'))+
- fld('cadence','Production schedule')+(p.cadence!=='Manual'?grid(fld('when','Date or timing','Friday at 9 AM'),fld('zone','Time zone'))+'<button id="schedule">'+(web?'Copy schedule request':'Request schedule in ChatGPT')+'</button><p>Runs only after ChatGPT confirms a task. Publishing requires a separate review.</p>':'')
+ grid(fld('passes','Review passes'),fld('retries','Production retries'))
+}
+function scheduleView(){
+ return '<p>Plan when ChatGPT should create a video. Choose a YouTube release time separately in Publish.</p>'+
+ fld('cadence','Create video')+(p.cadence!=='Manual'?grid(fld('when','Date or timing','Friday at 9 AM'),fld('zone','Time zone'))+'<button id="schedule">'+(web?'Copy schedule request':'Request schedule in ChatGPT')+'</button><p>Runs only after ChatGPT confirms a task. Publishing requires a separate review.</p>':'')
 }
 function jobsView(){
  if(checkingSession)return '<p role="status">Loading drafts…</p>'
  const locked=current&&!['paused','draft','ready'].includes(current.state);
  const cards=jobs.map((j,i)=>'<div class="job"><button class="'+(j.id===current?.id?'selected':'')+'" data-job="'+i+'">'+esc(j.preferences.title||j.topic)+'<small>'+esc(j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button><button class="flat" data-del="'+i+'">Remove</button></div>').join('');
  let local=p.releaseAt?new Date(p.releaseAt):null;local=local&&!isNaN(local)?new Date(local.getTime()-local.getTimezoneOffset()*60000).toISOString().slice(0,16):'';
- if(web&&!$('#login').hidden)return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('upload')+'New videos</h2><p>Sign in to save release drafts. Mark a draft ready to choose a file and upload it to YouTube.</p></div><a class="btn primary" target="_top" href="/signin-with-chatgpt?return_to=%2F%3Fview%3Djobs">Sign in with ChatGPT</a></div>'
- return '<div class="row"><h3 class="queue-title">'+glyph('upload')+'New videos</h3><button id="refresh" class="flat">Refresh</button><button id="new">New draft</button></div>'+
- (cards?'<div class="stack">'+cards+'</div>':'<p>'+ (read?'Your queue is empty. Each job saves its own brief and release settings.':'Refresh to load your saved jobs.')+'</p>')+
+ if(web&&!$('#login').hidden)return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('upload')+'Release drafts</h2><p>Sign in to save release drafts. Mark a draft ready to choose a file and upload it to YouTube.</p></div><a class="btn primary" target="_top" href="/signin-with-chatgpt?return_to=%2F%3Fview%3Djobs">Sign in with ChatGPT</a></div>'
+ return '<div class="row"><h3 class="queue-title">'+glyph('upload')+'Release drafts</h3><button id="refresh" class="flat">Refresh</button><button id="new">New draft</button></div>'+
+ (cards?'<div class="stack">'+cards+'</div>':'<p>'+ (read?'Save a draft to keep the brief and release settings together.':'Refresh to load saved drafts.')+'</p>')+
  (locked?'<p>'+esc(current.state==='transferred'?'Video transferred. Manage it in YouTube Studio.':'Check this upload in YouTube Studio before trying again.')+'</p>':
  '<div class="box"><h3>'+(current?'Edit job · '+esc(current.state):'New release')+'</h3>'+fld('title','YouTube title','Add a title or save a topic as a draft')+fld('description','Description','Chapters, links and credits','area')+grid(fld('channel','Channel','Optional channel name, handle or ID'),fld('visibility','Visibility'))+
  (p.visibility==='scheduled'?'<label>Public release · '+esc(tz)+'<input type="datetime-local" id="release" value="'+local+'"></label>':'')+
@@ -805,7 +1119,7 @@ function bindJobs(){
 // Preview speed and pitch independently using a pitch-preserving media player and a resampled WAV.
 let ac,player,level,sourceAudio,active='',playSeq=0,blobURL;
 const clips={};
-function playUI(){for(const b of $$('[data-play]')){const hit=active===b.dataset.play;b.setAttribute('aria-pressed',String(hit));b.setAttribute('aria-label',(hit?'Stop ':'Play ')+labels[b.dataset.play]);b.textContent=hit?'■ Stop':'▶ Play'}}
+function playUI(){for(const b of $$('[data-play]')){const hit=active===b.dataset.play;b.setAttribute('aria-pressed',String(hit));b.setAttribute('aria-label',(hit?'Stop ':'Play ')+labels[b.dataset.play]);b.innerHTML=glyph(hit?'stop':'play')}}
 function stop(){playSeq++;if(player){player.onended=null;player.pause();player.removeAttribute('src');sourceAudio?.disconnect();level?.disconnect()}if(blobURL)URL.revokeObjectURL(blobURL);
  active='';player=null;blobURL=null;playUI()}
 function wave(buffer,factor){
@@ -840,17 +1154,14 @@ function closeReview(){
  reviewing=false;render();focusControl($('#preview'))
 }
 function startEdit(key){
- if(key==='agents'){
-  reviewing=false;tab='agents';render();focusControl($('#pick-mode'));return
- }
  const row=briefSections(targets(),topic).find(r=>r.key===key)
- editSession={key,label:row.label,original:{...p},topic,dirty}
+ editSession={key,label:row.label,original:{...p},priorRoles:roles.map(r=>({...r})),topic,dirty}
  reviewing=false;render()
  focusControl($('#idea')||area.querySelector('#customize button,#customize input'))
 }
 function cancelEdit(){
  const {original,topic:prior,dirty:oldDirty,key}=editSession
- p=original;topic=prior;dirty=oldDirty
+ roles=editSession.priorRoles;p=original;topic=prior;dirty=oldDirty
  openReview(key)
 }
 function editText(){
@@ -866,6 +1177,7 @@ function editText(){
  raw.focus()
 }
 function bindBriefActions(){
+ if(guide)return bindGuide()
  if($('#send'))$('#send').onclick=guard(()=>{
   if(!validateBrief())return
   return send(promptText())
@@ -880,7 +1192,7 @@ function bindBriefActions(){
   $('#revert').onclick=cancelEdit
   $('#done').onclick=guard(()=>{if(validateBrief())openReview(editSession.key)})
  }else{
-  $('#brief-more').onclick=showActions
+  $('#guide').onclick=()=>{stop();guide={idea:topic,step:0,draft:{...p}};render();focusControl($('.guide h2'))}
   $('#preview').onclick=guard(()=>{if(validateBrief())openReview()})
   $('#tune').onclick=()=>toggleCustomize(!expanded)
   for(const part of area.querySelectorAll('[data-part]'))part.ontoggle=()=>{
@@ -897,7 +1209,7 @@ function bindBriefActions(){
  bindBrief()
 }
 document.addEventListener('keydown',e=>{
- if(tab!=='brief'||e.defaultPrevented||e.isComposing||e.keyCode===229||owner||document.querySelector('dialog[open]'))return
+ if(dictating||guide||tab!=='brief'||e.defaultPrevented||e.isComposing||e.keyCode===229||owner||document.querySelector('dialog[open]'))return
  if(e.key==='Escape'&&(reviewing||editSession)){
   e.preventDefault();if(!e.repeat)editSession?cancelEdit():closeReview()
   return
@@ -923,19 +1235,36 @@ function openWebLink(url){
 }
 function channelView(){
  if(web&&typeof channelDesk!=='undefined'&&window.top===window.self)return channelDesk.view();
- return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('video')+'Existing YouTube videos</h2><p>Review edits to titles, descriptions and thumbnails before applying them.</p></div><button class="primary" id="open-channel">Open Channel in FrameLab '+glyph('linkOut')+'</button></div>'
+ return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('video')+'Existing YouTube videos</h2><p>Review edits to titles, descriptions and thumbnails before applying them.</p></div><button class="primary" id="open-channel">Manage existing videos in Studio '+glyph('linkOut')+'</button></div>'
 }
+let publishView='jobs'
+async function switchView(key){
+ if(dictating||guide||editSession)return
+ interacted=true;stop();reviewing=false;tab=key
+ render()
+ if(tab==='jobs'&&!checkingSession&&!read&&(!web||$('#login').hidden))await refreshJobs()
+}
+function navigation(){
+ const publishing=tab==='jobs'||tab==='channel'
+ if(publishing)publishView=tab
+ const locked=guide||editSession?' disabled':''
+ $('nav').innerHTML='<button data-tab="brief" aria-pressed="'+!publishing+'"'+locked+'>Brief</button>'+
+  '<button data-publish aria-pressed="'+publishing+'"'+locked+'>Publish</button>'+settingsButton
+ const sub=$('#publish-nav')
+ sub.hidden=!publishing
+ sub.innerHTML=publishing?['jobs','channel'].map(k=>'<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+tabs[k]+'</button>').join(''):''
+ $('#brief-more').disabled=!!locked
+ $('#brief-more').onclick=showActions
+ for(const b of $$('nav [data-tab],nav [data-publish]'))b.onclick=guard(()=>switchView(b.dataset.tab||publishView))
+}
+
 function render(){
- dismiss();if(voiceDialog.open)stopDictation()
+ dismiss();stopDictation()
  const landing=Object.hasOwn(parts,tab)?tab:''
- if(landing){openPart=landing;tab='brief';expanded=true}
- document.body.classList.toggle('brief-mode',tab==='brief')
+ if(landing){openPart=landing;tab='brief';if(!['voice','visual'].includes(landing))expanded=true}
  area.dataset.panel=tab;
- if(web)$('#login a').style.display=tab==='jobs'?'none':'';
- if(web)$('#login a').href='/signin-with-chatgpt?return_to='+encodeURIComponent(tab==='jobs'?'/?view=jobs':'/');
- $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<button aria-pressed="'+(tab===k)+'" data-tab="'+k+'">'+v+'</button>').join('');
- area.innerHTML=({brief:briefView,agents:agentsView,jobs:jobsView,channel:channelView})[tab]();
- for(let b of $$('[data-tab]'))b.onclick=guard(async()=>{interacted=true;stop();reviewing=false;editSession=null;tab=b.dataset.tab;render();if(tab==='jobs'&&!checkingSession&&!read&&(!web||$('#login').hidden))await refreshJobs()});
+ navigation()
+ area.innerHTML=({brief:briefView,jobs:jobsView,channel:channelView})[tab]();
  if(tab==='channel'){
    $('#msg').textContent='';
    if($('#open-channel'))$('#open-channel').onclick=guard(async()=>{
@@ -985,8 +1314,7 @@ area.addEventListener('keydown',()=>{interacted=true})
 if(web)window.addEventListener('hashchange',()=>{
  const key=location.hash.slice(1)||'brief'
  if(!Object.hasOwn(tabs,key)&&!Object.hasOwn(parts,key))return
- if(Object.hasOwn(tabs,key))$('[data-tab="'+key+'"]').click()
- else{stop();reviewing=false;editSession=null;tab=key;render()}
+ if(!$('nav button:disabled'))guard(()=>switchView(key))()
 })
 hydrate();render();
 if(web){

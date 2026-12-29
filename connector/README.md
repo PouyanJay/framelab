@@ -7,7 +7,7 @@ This service hosts the eight FrameLab tools and a matching web studio on a singl
 1. Choose FrameLab in ChatGPT and open the connection prompt.
 2. Create a studio with a passkey or choose an existing passkey. Use a synced passkey to work across devices. Lost passkeys cannot currently be recovered by FrameLab.
 3. Read the requested permissions and choose **Allow access**. The connector can read and change settings and release drafts. It has no tool for uploading video.
-4. Open Jobs in the matching web studio. Use the same passkey on a new device. Use **Manage account** for sign-out, revocation or studio deletion.
+4. Open **Publish → New videos** in the matching web studio. Use the same passkey on a new device. Use **Settings → Manage account** for sign-out, revocation or studio deletion.
 
 ## Local development
 

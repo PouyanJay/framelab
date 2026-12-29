@@ -169,6 +169,13 @@ await bad('show_studio',{topic:'b'.repeat(4001)},'brief-test');
 assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-v2.html'})).contents[0].uri,'ui://framelab/workbench-v2.html');
 console.log('Passed Brief conflict resolution, missing directions, defaults, compatibility and project isolation.');
 
+const bilingual=choices({language:'English and Persian',palette:'Indigo and gold',typography:'Book serif',music:'Ambient sounds only'})
+assert.equal(briefConflicts(bilingual,'Narrate in Farsi.').length,0)
+assert.equal(briefConflicts(bilingual,'Narrate in French.')[0].k,'language')
+const directed=makeBrief(bilingual,'A night walk')
+for(const term of ['English and Persian','Indigo and gold','Book serif','Ambient sounds only']){
+ assert.equal(directed.split(term).length,2)
+}
 const grouped=briefSections(choices({voice:'mira',format:'short'}),'A drop of rain')
 assert.deepEqual(grouped.map(r=>r.key),['idea','output','video','voice','audio'])
 assert.match(grouped[2].value,/9:16/)

@@ -23,7 +23,7 @@ function add(name,title,description,properties={},required=[],write=false,destru
 }
 const topic={type:'string',maxLength:4000};
 const tab={type:'string',enum:['brief','voice','video','agents','jobs','channel']};
-add('show_studio','Open FrameLab','Open the studio. Voice and video open sections within Brief. Use the channel tab for the YouTube editor. Only the creator can apply changes in Studio. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
+add('show_studio','Open FrameLab','Open the studio. Voice, video and creative team open within Brief. Jobs opens Publish → New videos. Channel opens Publish → Existing videos. Only the creator can apply changes in Studio. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
 add('production_context','Read creative settings','Read production targets and the selected narrator. Use arguments as temporary overrides. Carry out the user’s creative brief with available ChatGPT tools. No rendering, schedule or upload happens in this call.',{topic,...schema});
 add('save_preferences','Save defaults','Replace only the specified reusable settings on explicit request. Per-video metadata stays in the draft.',schema,[],true,true);
 add('reset_preferences','Clear defaults','Clear my saved defaults only when explicitly requested. Does not change queued drafts.',{},[],true,true);
@@ -112,7 +112,7 @@ async function invoke(name,args,db,owner,web){
   if(!key.meta.changes)throw Error('Remove an old record first. The limit is 50 jobs.');
   return answer({job:{id,topic,preferences,updated,state:'draft'}},'Saved draft '+id+' at '+updated+'. No upload is scheduled.');
  }
- if(name==='show_studio' && tab==='channel')return answer({preferences,topic,tab,studioUrl:studioOrigin+'/#channel'},'Open the Channel tab at '+studioOrigin+'/#channel to connect your own YouTube account, review and approve edits. No video has changed.');
+ if(name==='show_studio' && tab==='channel')return answer({preferences,topic,tab,studioUrl:studioOrigin+'/#channel'},'Open Publish → Existing videos at '+studioOrigin+'/#channel to connect your own YouTube account, review and approve edits. No video has changed.');
  if(name==='show_studio')return answer({preferences,topic,tab},'FrameLab is ready. You can also describe anything you want to change in chat.');
  const brief=makeBrief(preferences,topic);
  return answer({preferences,topic,brief},brief);

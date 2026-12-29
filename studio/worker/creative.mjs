@@ -70,7 +70,11 @@ export function briefConflicts(p,topic=''){
  add('format','format',/\b(?:a |an |make |create |format\s*[:=]\s*|produce |as |turn .{0,40} into (?:an? )?)(?:\d+[- ‐‑](?:second|minute|hour)s? )?((?:youtube )?short|explainer|lecture|documentary|tutorial|interview|trailer)\b/gi,
   word=>{const format=normalized(word).replace(/^youtube /,'');return format!==p.format?{format}:null},p.format==='custom'?p.customFormat:term('format',p.format))
  add('language','language',/\b(?:in |language\s*[:=]\s*|speak |narrate in |use )((?:English|Mandarin|Chinese|Spanish|French|German|Italian|Japanese|Portuguese|Korean|Persian|Farsi|Arabic|Hindi|Dutch|Russian|Turkish|Swedish|Bengali|Urdu|Punjabi|Vietnamese|Polish))\b(?!\s+(?:subtitles|captions|history|words|literature|translation|titles|and|or|accents?)\b)/gi,
-  w=>{const same=x=>normalized(x).replace('farsi','persian').split(' (')[0];return same(w)!==same(p.language)?{language:w[0].toUpperCase()+w.slice(1).toLowerCase()}:null},p.language)
+  w=>{
+   const language=x=>normalized(x).replace('farsi','persian').split(' (')[0]
+   const matches=p.language.split(/\s*(?:,|\/|&|\+|\band\b)\s*/i).some(lang=>language(lang)===language(w))
+   return matches?null:{language:w[0].toUpperCase()+w.slice(1).toLowerCase()}
+  },p.language)
  add('audience','audience',/\bfor (?:an audience of )?(curious beginners|beginners|advanced learners|experts|researchers|professionals|high school students|university students|children|general audiences?)\b/gi,
   w=>!normalized(p.audience).includes(normalized(w))?{audience:w[0].toUpperCase()+w.slice(1)}:null,p.audience)
  add('style','visual style',/\b(3d animation|screen recording|mixed media|cinematic|minimal)\b/gi,w=>{
@@ -109,19 +113,19 @@ export function briefSections(p,topic){
   {key:'output',label:'Output',value:join(format,length,p.language),detail:[deliverable,p.audience&&'For '+p.audience,p.deliver].filter(Boolean).join('\n')}
  ]
  const style=['custom','bespoke'].includes(p.style)?p.styleNote:join(term('style',p.style),p.styleNote)
- if(style)rows[1].detail+='\n'+style
+ if(style||p.palette||p.typography)rows.push({key:'visual',label:'Visual direction',value:join(style,p.palette,p.typography)})
  if(!['concept','package'].includes(p.scope)){
   const ratio=p.framing==='Auto'?(p.format==='short'?'9:16':'16:9'):p.framing
   rows.push({key:'video',label:'Video',value:join(ratio,p.resolution,p.fps+' fps'),
-   detail:join(p.quality,p.codec==='Auto'?'':p.codec,p.bitrate?p.bitrate+' Mbps':'',p.colors==='Auto'?'':p.colors,p.captions==='None'?'No captions':p.captions,p.palette,p.typography,p.renderNote)})
+   detail:join(p.quality,p.codec==='Auto'?'':p.codec,p.bitrate?p.bitrate+' Mbps':'',p.colors==='Auto'?'':p.colors,p.captions==='None'?'No captions':p.captions,p.renderNote)})
   const narrator=namedVoices[p.voice],silent=p.voice==='silent'
   rows.push({key:'voice',label:'Voice',value:silent?'Silent narration track':join(narrator?.name||(p.voice==='custom'?p.customVoice||'Custom narrator':labels[p.voice]),p.rate+'× speed',p.tone,p.accent),
    detail:silent?'':join(p.pitch+' semitones',p.gain+' dB voice gain',p.pause+' s pauses','Expression '+p.emotion+'/100',p.pronounce,p.voiceNote),voiceId:narrator?.id})
-  rows.push({key:'audio',label:'Audio',value:join(p.mix,p.sampleRate,p.loudness+' LUFS'),detail:join(p.audioRate+' kbps',p.music)})
+  rows.push({key:'audio',label:'Sound',value:join(p.mix,p.sampleRate,p.loudness+' LUFS'),detail:join(p.audioRate+' kbps',p.music)})
  }
  const activeRoles=p.mode!=='Creative lead'&&p.roles?JSON.parse(p.roles).filter(r=>r.active).map(r=>r.name+' — '+r.task):[]
  const direction=join(p.teamNote,p.passes!==1?p.passes+' review passes':'',p.retries!==2?p.retries+' retries for recoverable production failures':'')
- if(activeRoles.length||direction)rows.push({key:'agents',label:'Agents',value:activeRoles.join('\n')||direction,detail:activeRoles.length?direction:''})
+ if(activeRoles.length||direction)rows.push({key:'agents',label:'Creative team',value:activeRoles.join('\n')||direction,detail:activeRoles.length?direction:''})
  return rows
 }
 export function makeBrief(p,topic,{discuss=false}={}){
