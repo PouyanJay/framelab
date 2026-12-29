@@ -26,17 +26,13 @@
     }
   },
   "active": "primary",
-  "phase": "verifying",
+  "phase": "verified",
   "head": "d522ce984a8af1f9e7a72f7c3dc772e53d6346ea",
   "counts": {
     "studio": 1,
     "website": 1,
     "framelab": 1,
     "preview": 1
-  },
-  "lease": {
-    "owner": "949f400e-18d3-4c6f-b9b7-4c7c9b6759a1",
-    "until": 1798576567919
   },
   "nextAt": 1798575833593
 }
