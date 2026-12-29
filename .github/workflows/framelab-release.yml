@@ -1,0 +1,47 @@
+name: FrameLab release checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: connector/package-lock.json
+      - run: npm ci --prefix connector --include=dev
+      - run: node tools/release-check.mjs
+      - run: node worker/check.mjs
+        working-directory: studio
+      - run: node tools/check-release.mjs
+      - run: npm --prefix connector run test:vercel
+      - run: npx playwright install --with-deps chromium
+        working-directory: connector
+      - run: npm --prefix connector run browser:vercel
+      - run: python3 tools/package-plugin.py
+  live-web:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tools/release-check.mjs --live
