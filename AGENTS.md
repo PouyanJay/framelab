@@ -8,6 +8,10 @@ A request to ship or deploy includes the main Studio, creator site, Vercel Studi
 - The command updates packages, lockfiles, the portable manifest, website versions and the release history used by both servers and UIs. Keep all historical resource aliases. Never publish two sets of bytes under one version or silently accept a plugin's automatic patch increment.
 - Never store credentials, customer data, installed app IDs or private archives in Git, CI variables, build logs or workflow artifacts. Retain the last verified commit, Sites revisions and private release IDs in the release session for recovery.
 
+## Mandatory recovery staging
+
+Follow [the publisher runbook](tools/release/README.md). Stage and test the previous runtime under the next higher patch before the candidate. Require a checked standby tree, saved archives for both versions and an approved plan on framelab-release-state before merging. Run `node --test tools/release/*.test.mjs`. Never replace an unfinished release plan. Once the candidate is merged, use the authenticated publisher for the promotion and verification steps below. The hourly recovery task may resume this same authorized plan only. A bare push cannot authorize a separate release. Keep this gate closed if a proof is unavailable.
+
 ## Prepare before merging
 
 1. Fetch main, inspect the PR, compare the exact base and check out the approved head. Preserve unrelated edits. On Node 24 run `npm ci --prefix connector --include=dev`, `node tools/release-check.mjs`, `(cd studio && node worker/check.mjs)`, `node tools/check-release.mjs`, `npm --prefix connector run test:vercel`, `npm --prefix connector run browser:vercel` and `python3 tools/package-plugin.py`. Install Playwright Chromium or set CHROME_BIN. Confirm GitHub tests and Vercel preview for the exact SHA.
