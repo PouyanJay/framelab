@@ -71,11 +71,22 @@ try {
   await waitFor(() => level.gain.value > 1)
   await press('Stop Reed')
   await waitFor(() => player === null && !active && level === null)
+  await press('Jobs')
+  assert.equal(await frame.locator('#openupload').count(),0)
   await press('Channel')
-  await frame.getByText('Open Channel in Studio').waitFor({ state: 'visible', timeout: 3500 })
+  await frame.getByText('Existing YouTube videos').waitFor({state:'visible',timeout:3500})
+  await frame.getByText('Open Channel in FrameLab').waitFor({ state: 'visible', timeout: 3500 })
   await press('Brief')
   await frame.getByText('Mira', { exact: true }).first().waitFor({ state: 'visible', timeout: 3500 })
   assert.equal(await frame.locator('[data-tab=voice],[data-tab=video]').count(),0)
+  for(const scheme of ['light','dark']){
+    await page.emulateMedia({colorScheme:scheme})
+    assert(await child.evaluate(()=>{
+      const label=getComputedStyle(document.querySelector('#label-voice'))
+      const value=getComputedStyle(document.querySelector('#pick-voice'))
+      return label.color!==value.color && parseFloat(value.fontSize)>parseFloat(label.fontSize)
+    }))
+  }
   await frame.locator('#idea').fill('Describe atmospheric drag at 30 fps.')
   await frame.getByText('Which frame rate should we use?').waitFor({timeout:3500})
   await frame.locator('[data-side="prompt"]').click()

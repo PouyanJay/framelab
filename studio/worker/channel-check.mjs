@@ -130,6 +130,7 @@ const desk = runInNewContext(instrumented + '\n;channelDesk', {
   fetch,
   clientID: 'fixture',
   publicClient: true,
+  glyph: () => '',
   infoURL: 'https://framelab.pouyan.ai',
   channel: null,
   token: '',
@@ -142,7 +143,10 @@ const desk = runInNewContext(instrumented + '\n;channelDesk', {
   $: () => null,
   esc: (v) => String(v || '').replaceAll('<', '&lt;'),
 })
-assert.match(desk.view(), /Connect YouTube/)
+assert.match(desk.view(), /Existing YouTube videos/)
+assert.equal(desk.view().match(/Connect YouTube/g)?.length, 1)
+assert.match(desk.view(), /Open YouTube Studio in a new tab/)
+assert.doesNotMatch(desk.view(), /Choose upload channel|Review upload/)
 await desk.connect()
 await desk.pageOfVideos(true)
 assert.equal(desk.videos.size, 3)

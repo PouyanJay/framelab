@@ -104,9 +104,13 @@ async function authorize(req, env, user) {
   return new Response(null, { status: 303, headers: grant.headers })
 }
 
-const widgetURI = 'ui://widget/framelab-v3-2.html'
-const priorWidgetURI = 'ui://widget/framelab-v3-1.html'
-const legacyWidgetURI = 'ui://widget/framelab-v3.html'
+const widgetURI = 'ui://widget/framelab-v3-3.html'
+const supportedWidgetURIs = [
+  widgetURI,
+  'ui://widget/framelab-v3-2.html',
+  'ui://widget/framelab-v3-1.html',
+  'ui://widget/framelab-v3.html',
+]
 const previousURI = 'ui://framelab/workbench-v2.html'
 
 // JSON-RPC callers may use 64-bit integer IDs. An ordinary parse/stringify
@@ -164,7 +168,7 @@ function widgetResponse(payload, uri, req, id) {
   const stream = /(?:^|,)\s*text\/event-stream\s*(?:;|,|$)/i.test(req.headers.get('accept') || '')
   console.info(
     'FrameLab resource',
-    uri === widgetURI ? 'v3' : 'v2',
+    supportedWidgetURIs.includes(uri) ? 'v3' : 'v2',
     stream ? 'sse' : 'json',
     id !== undefined ? 'wide-id' : typeof payload.id,
   )
@@ -193,7 +197,7 @@ async function callStudio(req, env, owner, web) {
   const widget = hosted && data.method === 'resources/read'
   const requestedURI = widget && data.params?.uri
   const rpcBody =
-    [widgetURI, priorWidgetURI, legacyWidgetURI].includes(requestedURI)
+    supportedWidgetURIs.includes(requestedURI)
       ? JSON.stringify({ ...data, params: { ...data.params, uri: previousURI } })
       : body
   if (web && data.method !== 'tools/call') return invalid(403)

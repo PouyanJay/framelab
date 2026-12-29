@@ -62,7 +62,7 @@ await build({
           const contents = input
             .replaceAll('https://studio.framelab.pouyan.ai', ORIGIN)
             .replaceAll('https://framelab-pj.jahangiri-pouyan.chatgpt.site', ORIGIN)
-            .replace("version:'2.2.0'", "version:'" + VERSION + "'")
+            .replace("version:'2.3.0'", "version:'" + VERSION + "'")
           if (
             !contents.includes(ORIGIN + '/icon/') ||
             !contents.includes("studioOrigin='" + ORIGIN + "'")

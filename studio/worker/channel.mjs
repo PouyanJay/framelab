@@ -620,7 +620,7 @@ const channelDesk = (() => {
       btn('disconnect', 'Disconnect') +
       '</div>'
     const intro =
-      '<div class="yt-intro"><h2>Your YouTube channel</h2><p>Choose videos, compare edits and approve them together.</p></div>' +
+      '<div class="yt-intro"><h2>' + glyph('video') + 'Existing YouTube videos</h2><p>Edit titles, descriptions and thumbnails for videos already on your channel.</p></div>' +
       (!publicClient
         ? '<p>Google sign-in is unavailable. Open the official FrameLab Studio.</p>'
         : btn(
@@ -630,7 +630,7 @@ const channelDesk = (() => {
               : 'Connect YouTube',
             true,
           )) +
-      '<p>Start with read access. Google asks for editing access only when you apply a change. Your connection stays in this tab.</p>'
+      '<p>FrameLab starts with read access. Google asks for editing permission when you apply changes.</p>'
     let content = !account
       ? intro
       : accountRow +
@@ -660,13 +660,15 @@ const channelDesk = (() => {
       esc(notice) +
       '</p>' +
       content +
-      '<p class="yt-links">YouTube API Services · ' +
+      '<div class="yt-foot"><a class="external-studio" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube Studio in a new tab">YouTube Studio' +
+      glyph('linkOut') +
+      '</a><p class="yt-links">YouTube API Services · ' +
       ext('https://www.youtube.com/t/terms', 'YouTube Terms') +
       ' · ' +
       ext(infoURL + '/privacy/', 'Privacy') +
       ' · ' +
       ext('https://myaccount.google.com/permissions', 'Google access') +
-      '</p></div>'
+      '</p></div></div>'
     )
   }
   function say(msg) {

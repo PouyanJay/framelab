@@ -15,14 +15,18 @@ function metadata(s,now=Date.now()){
 }
 const publicClient = /^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(clientID);
 function uploadView(){
- const good=token&&channel&&expiry>Date.now()+60000;
- const account=good?'<div class="row"><strong>'+esc(channel.title)+'</strong><button id="disconnect">Disconnect</button></div><p>'+esc(channel.handle||channel.id)+'</p>':
- !publicClient?'<p>Direct upload is awaiting Google setup. You can use YouTube Studio now.</p>':
- !$('#login').hidden?'<p>Connecting YouTube is optional. You’ll choose your own Google account and channel.</p>':
- '<p>Choose the channel for this upload. FrameLab uses Google access to check your channel and send a video only after your approval. Access lasts for this browser session and can expire.</p><button class="primary" id="connect">'+(channel?'Reconnect YouTube':'Connect YouTube')+'</button>';
- return '<div class="box"><h3>YouTube</h3>'+account+
- (good&&current?.state==='ready'?'<label>Final video file<input type="file" id="file" accept="video/*"></label><button class="primary" id="inspect">Review upload</button>':'')+
- '<p><a class="link" href="https://studio.youtube.com/" target="_blank" rel="noopener">Open YouTube Studio</a></p><p><a target="_blank" rel="noopener" href="'+infoURL+'/privacy/">Privacy</a> · <a target="_blank" rel="noopener" href="'+infoURL+'/terms/">Terms</a></p></div>'
+ // A saved draft is the prerequisite for an upload. Always allow an active session to disconnect.
+ if(!$('#login').hidden)return ''
+ const good=token&&channel&&expiry>Date.now()+60000
+ const connected=good?'<div class="row upload-account"><span>Upload channel · <strong>'+esc(channel.handle||channel.title||channel.id)+'</strong></span><button id="disconnect" class="flat">Disconnect</button></div>':''
+ if(current?.state!=='ready')return connected
+ const heading='<h3>Upload a new video</h3>'
+ if(!publicClient)return '<div class="box">'+heading+'<p>Direct upload is unavailable here. Open YouTube Studio to upload manually.</p><a class="link" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Studio ↗</a></div>'
+ const action=good
+  ?connected+'<label>Final video file<input type="file" id="file" accept="video/*"></label><button class="primary" id="inspect">Review upload</button>'
+  :'<p>Choose the destination and grant upload access. You’ll review the file and channel before sending.</p><button class="primary" id="connect">Choose upload channel</button>'
+ return '<div class="box">'+heading+action+
+  '<p class="yt-links"><a target="_blank" rel="noopener" href="'+infoURL+'/privacy/">Privacy</a> · <a target="_blank" rel="noopener" href="'+infoURL+'/terms/">Terms</a></p></div>'
 }
 function googleLogin(){
  if(!$('#login').hidden)throw Error('Sign in with ChatGPT to manage your jobs.');
@@ -31,7 +35,7 @@ function googleLogin(){
  if(!window.google?.accounts?.oauth2){
   if(loadingGIS)return;
   loadingGIS=true;const el=document.createElement('script');el.src='https://accounts.google.com/gsi/client';
-  el.onload=()=>{loadingGIS=false;note('Google is ready. Select Connect YouTube to open sign-in.')};
+  el.onload=()=>{loadingGIS=false;note('Google is ready. Select Choose upload channel to continue.')};
   el.onerror=()=>{loadingGIS=false;note('Could not load Google sign-in. Check browser settings.')};document.head.append(el);note('Loading Google sign-in…');return;
  }
  const auth=google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',include_granted_scopes:false,
@@ -49,7 +53,7 @@ function googleLogin(){
  auth.requestAccessToken({prompt:'select_account'});
 }
 function bindUpload(){
- if(publicClient&&!window.google?.accounts?.oauth2&&!loadingGIS&&$('#login').hidden){
+ if($('#connect')&&publicClient&&!window.google?.accounts?.oauth2&&!loadingGIS&&$('#login').hidden){
   const b=$('#connect');loadingGIS=true;if(b)b.disabled=true;const tag=document.createElement('script');
   tag.src='https://accounts.google.com/gsi/client';tag.onload=tag.onerror=()=>{loadingGIS=false;if($('#connect'))$('#connect').disabled=false};document.head.append(tag)
  }

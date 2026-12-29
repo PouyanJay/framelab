@@ -1,5 +1,5 @@
 import {choices,defaults,schema,makeBrief,compact} from './creative.mjs';
-const uri='ui://framelab/workbench-v2-2.html';
+const uri='ui://framelab/workbench-v2-3.html';
 export const studioOrigin='https://studio.framelab.pouyan.ai';
 const panelMetadata={
   ui:{domain:studioOrigin,prefersBorder:false,csp:{connectDomains:[],resourceDomains:[]}},
@@ -128,7 +128,7 @@ export async function serve(request,DB,source,logic,assets={}){
  const error=(code,message)=>Response.json({jsonrpc:'2.0',id:id??null,error:{code,message}});
  const fail=msg=>result({isError:true,content:[{type:'text',text:msg}]});
  const capabilities={tools:{},resources:{}};
- const serverInfo={name:'framelab',title:'FrameLab',version:'2.2.0',icons,websiteUrl:'https://framelab.pouyan.ai/'};
+ const serverInfo={name:'framelab',title:'FrameLab',version:'2.3.0',icons,websiteUrl:'https://framelab.pouyan.ai/'};
  if(method==='server/discover')return result({supportedVersions:['2026-07-28'],serverInfo,capabilities});
  if(method==='initialize')return result({protocolVersion:['2025-03-26','2025-06-18','2025-11-25','2026-07-28'].includes(params?.protocolVersion)?params.protocolVersion:'2025-11-25',serverInfo,capabilities});
  if(typeof method!=='string')return error(-32600,'Invalid request');
@@ -138,7 +138,7 @@ export async function serve(request,DB,source,logic,assets={}){
  if(method==='resources/list')return result({resources:[resource]});
  if(method==='resources/templates/list')return result({resourceTemplates:[]});
  if(method==='resources/read'){
-  if(params?.uri!==uri&&params?.uri!=='ui://framelab/workbench-v2-1.html'&&params?.uri!=='ui://framelab/workbench-v2.html')return error(-32002,'Unknown resource');
+  if(![uri,'ui://framelab/workbench-v2-2.html','ui://framelab/workbench-v2-1.html','ui://framelab/workbench-v2.html'].includes(params?.uri))return error(-32002,'Unknown resource');
   return result({contents:[{...resource,uri:params.uri,text:html(source,logic,false,assets),_meta:panelMetadata}]})
  }
  if(method!=='tools/call')return error(-32601,'Method not found');

@@ -73,6 +73,10 @@ try {
       automaticPresenceSimulation: true,
     },
   })
+  await tab.goto(ORIGIN + '/#jobs')
+  await tab.getByText('Sign in to FrameLab', { exact: true }).waitFor()
+  assert.equal(await tab.locator('#connect,#openupload,#inspect,a[href*="studio.youtube.com"]').count(),0)
+  await tab.getByRole('heading',{name:'New videos'}).waitFor()
   await tab.goto(ORIGIN + '/login')
   if (process.env.QA_DIR) await tab.screenshot({ path: process.env.QA_DIR + '/mobile.png' })
   // A browser can reject the request without ever offering a passkey dialog.
@@ -118,6 +122,17 @@ try {
   for (const width of [320, 390, 480, 710, 1280]) {
     await tab.setViewportSize({ width, height: 844 })
     assert.equal(await tab.isVisible('#surprise span'), width > 520)
+    const style=await tab.evaluate(()=>{
+      const label=getComputedStyle(document.querySelector('#label-format'))
+      const value=getComputedStyle(document.querySelector('#pick-format'))
+      return {
+        rows:new Set([...document.querySelectorAll('nav button')].map(b=>b.offsetTop)).size,
+        color:label.color!==value.color,
+        size:parseFloat(label.fontSize)<parseFloat(value.fontSize),
+        weight:Number(label.fontWeight)<Number(value.fontWeight)
+      }
+    })
+    assert.deepEqual(style,{rows:1,color:true,size:true,weight:true})
     assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
   }
   await tab.setViewportSize({ width: 390, height: 844 })
@@ -236,6 +251,7 @@ try {
   assert.equal(await tab.getAttribute('[data-tab=brief]','aria-pressed'),'true')
   await tab.click('[data-tab="jobs"]')
   await tab.waitForSelector('#screen')
+  assert.equal(await tab.locator('#connect,#inspect,#openupload').count(),0)
   assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
   assert.equal(await tab.locator('#send,#preview').count(),0)
   await tab.click('[data-tab=brief]')

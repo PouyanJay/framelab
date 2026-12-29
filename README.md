@@ -68,7 +68,7 @@ Channel starts with read access. It asks for editing permission when you apply a
 
 For writing suggestions, choose **Edit with ChatGPT** and **Copy for ChatGPT**. Review the selected details before pasting them into your chat. Paste the returned JSON back into Channel to preview it. Suggestions can only change titles, descriptions and tags.
 
-For enabled testers, [Jobs](https://studio.framelab.pouyan.ai/#jobs) opens a separate Google authorization flow. Each creator selects their own channel. The uploader asks for a ready draft, a local video, and a final review of the destination and visibility. The browser sends the approved video directly to Google. The Google access token stays in page memory. Creators can also finish in [YouTube Studio](https://studio.youtube.com/).
+[Jobs](https://studio.framelab.pouyan.ai/#jobs) is for new videos. Save a draft and select **Mark ready**. For enabled testers, **Choose upload channel** requests upload permission separately. Each creator selects their own channel. The uploader asks for a ready draft, a local video, and a final review of the destination and visibility. The browser sends the approved video directly to Google. The Google access token stays in page memory. Creators can also finish in [YouTube Studio](https://studio.youtube.com/).
 
 [Privacy policy](https://framelab.pouyan.ai/privacy/) · [Terms](https://framelab.pouyan.ai/terms/) · [Support](https://framelab.pouyan.ai/support/)
 

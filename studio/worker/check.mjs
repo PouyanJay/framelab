@@ -107,10 +107,14 @@ const uploadHtml=(clientID,signedIn,extra={})=>runInNewContext(assets.upload+';u
  clientID,current:null,esc:v=>v,$:s=>s==='#login'?{hidden:signedIn}:null,...extra
 });
 const fake='0123456789-example.apps.googleusercontent.com';
-assert.match(uploadHtml('',true),/awaiting Google setup/);
-assert.doesNotMatch(uploadHtml('',true),/testID|client ID|id="connect"/);
-assert.match(uploadHtml(fake,false),/Connecting YouTube is optional/);
-assert.match(uploadHtml(fake,true),/Connect YouTube/);
+const readyDraft={current:{state:'ready'}}
+assert.equal(uploadHtml(fake,false,readyDraft),'')
+assert.equal(uploadHtml(fake,true),'')
+for(const state of ['draft','paused','transferred','uncertain','uploading'])assert.equal(uploadHtml(fake,true,{current:{state}}),'')
+assert.match(uploadHtml('',true,readyDraft),/upload manually/)
+assert.doesNotMatch(uploadHtml('',true,readyDraft),/testID|client ID|id="connect"/)
+assert.match(uploadHtml(fake,true,readyDraft),/Choose upload channel/)
+assert.doesNotMatch(uploadHtml(fake,true,readyDraft),/Connect YouTube|studio\.youtube\.com/)
 let requested,details,connectedMessage;
 const google={accounts:{oauth2:{initTokenClient:options=>{details=options;return {requestAccessToken:r=>{requested=r}}},hasGrantedAllScopes:()=>true}}};
 const isolated={clientID:fake,window:{google},google,$:()=>({hidden:true}),esc:s=>s,current:null,render:()=>{},note:m=>connectedMessage=m,
@@ -122,7 +126,7 @@ assert(details.scope.endsWith('/youtube.readonly')&&details.scope.includes('/you
 await details.callback({error:'access_denied'});assert.match(connectedMessage,/not connected/);
 await details.callback({access_token:'test-only',expires_in:3600});assert.match(sampleApi.uploadView(),/@example/);
 assert.doesNotMatch(sampleApi.uploadView(),/Review upload/);isolated.current={state:'ready'};assert.match(sampleApi.uploadView(),/Review upload/);
-assert.match(doc.text,/Open YouTube uploader/);assert.doesNotMatch(doc.text,/initTokenClient/);
+assert.match(doc.text,/Upload a new video in FrameLab/);assert.doesNotMatch(doc.text,/initTokenClient/);
 console.log('Passed simulated Google selection, declined access, channel identity, and ready-job checks. No live uploads.');
 const channelPage=html(source,logic,true,{...assets,upload:assets.upload+'\n;'+read('channel.mjs')});
 new Script(channelPage.split('<script>')[1].split('</script>')[0]);
@@ -172,4 +176,4 @@ assert.match(grouped[3].value,/Mira/)
 assert.deepEqual(briefSections(choices({scope:'concept'}),'Sketch').map(r=>r.key),['idea','output'])
 assert.match(brief,/## Idea\nPrototype\noriginal\n\n## Output/)
 assert.match(brief,/Do not upload or publish\./)
-assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-v2-1.html'})).contents[0].text,doc.text)
+for(const path of ['v2-1','v2-2'])assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-'+path+'.html'})).contents[0].text,doc.text)

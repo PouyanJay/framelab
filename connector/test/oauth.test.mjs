@@ -217,8 +217,10 @@ test('independent OAuth connection and private Studio', async (t) => {
         )
       }
     }
-    assert.equal(init.serverInfo.version, '3.2.0')
-    assert.equal(widget.uri, 'ui://widget/framelab-v3-2.html')
+    assert.equal(init.serverInfo.version, '3.3.0')
+    assert.equal(widget.uri, 'ui://widget/framelab-v3-3.html')
+    const v32 = 'ui://widget/framelab-v3-2.html'
+    assert.equal((await run('resources/read', { uri: v32 })).contents[0].uri, v32)
     const prior = 'ui://widget/framelab-v3-1.html'
     assert.equal((await run('resources/read', { uri: prior })).contents[0].uri, prior)
     const previous = 'ui://widget/framelab-v3.html'

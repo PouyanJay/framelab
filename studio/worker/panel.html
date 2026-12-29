@@ -30,11 +30,13 @@ body.web main{border-color:#1e1e20}
 .web .primary{color:#180b03}
 .web :is(input,textarea):focus-visible{border-color:var(--accent);outline:none}
 .field{display:flex;flex-direction:column;gap:6px}
-.field label{cursor:pointer;font-size:.875rem;line-height:1.45}
+/* Use size, weight and contrast to distinguish a field name from its current value. */
+.field>label{cursor:pointer;color:var(--muted);font-size:.875rem;font-weight:500;line-height:1.4;letter-spacing:.012em}
+.web .field>label{font-weight:500}
 .picker{
  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;
- min-height:45px;flex:1;padding:10px 12px 10px 14px;line-height:1.4;font-size:.9375rem;font-weight:480;
- border-radius:11px;letter-spacing:inherit;transition:background-color .16s,border-color .16s;
+ min-height:46px;flex:1;padding:10px 12px 10px 14px;line-height:1.4;font-size:1rem;font-weight:590;color:var(--fg);
+ border-radius:11px;letter-spacing:-.012em;transition:background-color .16s,border-color .16s;
  -webkit-tap-highlight-color:transparent
 }
 .picker span{overflow-wrap:anywhere}
@@ -65,19 +67,31 @@ body.web main{border-color:#1e1e20}
 #choices[data-keyboard] .choice.hot{box-shadow:inset 0 0 0 1px var(--accent)}
 @media(hover:hover){.picker:hover{border-color:color-mix(in srgb,var(--muted) 60%,var(--line))}.picker[aria-expanded=true]:hover{border-color:var(--accent)}}
 @media(pointer:coarse),(max-width:520px){.choice{min-height:45px}.picker{min-height:46px;gap:6px;padding-inline:11px}.web nav{padding-inline:3%}}
-@media(max-width:470px){.grid:has(#pick-format),.grid:has(#pick-category),.grid:has(#pick-visibility){grid-template-columns:1fr}.web nav button{font-size:.82rem}.picker{font-size:.9125rem}}
+@media(max-width:470px){.grid:has(#pick-format),.grid:has(#pick-category),.grid:has(#pick-visibility){grid-template-columns:1fr}.web nav button{font-size:.82rem}}
 @media(max-width:350px){.web nav button{font-size:.775rem;padding-inline:1px}.web nav{gap:1px}}
 @media(prefers-reduced-motion:reduce){#choices:not([hidden]){animation:none}.picker,.picker svg,.web nav button{transition:none}}
 @media(forced-colors:active){#choices .choice.hot{outline:1px solid Highlight;outline-offset:-2px}}
 /* Keep the creator's controls usable in the narrow ChatGPT panel. */
 nav{gap:2px;padding-inline:3%;flex-wrap:wrap}
 nav button{flex:1;padding-inline:3px}
-@media(max-width:480px){nav,.web nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}nav button,.web nav button{font-size:.86rem;min-height:40px}}
+@media(max-width:480px){nav,.web nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}nav button,.web nav button{font-size:clamp(.81rem,3.6vw,.875rem);min-height:44px;padding-inline:1px}}
 .yt-stack,.yt-stack article{display:grid;gap:16px}
 .yt-stack article{padding:16px 0;border-top:1px solid var(--line)}
 .yt-stack article:first-child{border-top:0}
 .yt-intro{display:grid;gap:6px;padding:16px 0 4px}
-.yt-intro h2{font-size:1.3rem}
+.yt-intro h2,.queue-title{display:flex;align-items:center;gap:10px;letter-spacing:-.025em}
+.yt-intro h2{font-size:1.2rem;line-height:1.35}
+.yt-intro h2 .fl-icon,.queue-title .fl-icon{color:var(--accent);width:22px;height:22px}
+.yt-intro p{line-height:1.55}
+.yt-stack>.primary,.yt-stack>.btn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px}
+.yt-stack a.primary{font-size:.9rem;border-radius:12px;padding:9px 12px}
+.external-studio{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:.875rem;font-weight:550;text-decoration:none;min-height:40px}
+.external-studio .fl-icon{width:16px;height:16px}
+.external-studio:hover,.external-studio:focus-visible{color:var(--fg);text-decoration:underline}
+.yt-stack .yt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;justify-content:space-between}
+.upload-account{font-size:.875rem}
+.upload-account span{overflow-wrap:anywhere}
+.upload-account span strong{font-weight:620}
 .yt-stack summary{padding:4px}
 .yt-stack details>div{margin-top:12px}
 .yt-stack strong,.yt-stack h3{overflow-wrap:anywhere}
@@ -117,7 +131,7 @@ body.web main:has(#channel-desk){overflow:clip}
 .yt-pair p,.yt-stack article small{overflow-wrap:anywhere}
 .yt-visibility input{width:100%;height:100%}
 .yt-stack [data-remove-image]{display:block;margin-top:6px}
-body:has(#channel-desk) #login{display:none!important}
+body:has(#screen[data-panel=channel]) #login{display:none!important}
 /* Brief */
 .fl-icon{flex:none;width:19px;height:19px;vertical-align:middle}
 .fl-line,.brief-head,.fl-tools,.quiet,#preview,#send,#extras,.resolve-card h3,#voice-input button,.fl-list button{display:flex;align-items:center;gap:9px}
@@ -146,8 +160,6 @@ body:has(#channel-desk) #login{display:none!important}
 #extras span{font-size:.82rem;font-weight:450;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;color:var(--muted)}
 .brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .brief-grid>div{align-self:start}
-.brief-grid .picker{font-size:.94rem;font-weight:480;min-height:46px;text-align:left}
-.brief-grid .picker span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #extras{margin-top:10px;width:100%;justify-content:flex-start;min-height:49px}
 .style-add{border:0;background:transparent;padding:0;margin-top:10px}
 .style-add summary{color:var(--muted);font-size:.86rem;min-height:34px;padding-block:6px}
@@ -199,14 +211,13 @@ body:has(#channel-desk) #login{display:none!important}
 @media(max-width:520px){
  #surprise span{display:none}
  #surprise .fl-icon{width:22px;height:22px}
- .brief-grid{gap:12px 10px}
- .brief-grid .picker{font-size:.865rem}
+ .brief-grid{gap:14px 12px}
  #composer{padding:12px 10px 8px}
  #preview,#send{font-size:.85rem}
  #send{padding-inline:12px}
  #extras span{font-size:.78rem}
 }
-@media(max-width:410px){
+@media(max-width:470px){
  #preview span{display:none}
  #preview{min-width:44px}
  .brief-grid{grid-template-columns:1fr}
@@ -283,6 +294,7 @@ const area=$('#screen'),tabs={brief:'Brief',agents:'Agents',jobs:'Jobs',channel:
 let tab='brief',topic='',p={...defaults,zone:tz},roles=[],jobs=[],current=null,dirty=false,interacted=false,bridge,ready=false,seq=0,read=false,msgTimer;
 const channelLanding=web&&(location.hash==='#channel'||new URLSearchParams(location.search).get('view')==='channel');
 const requestedTab=web&&/^#(brief|voice|video|agents|jobs|audio)$/.test(location.hash)?location.hash.slice(1):''
+let checkingSession=web
 const jobsLanding=web&&(location.hash==='#jobs'||new URLSearchParams(location.search).get('view')==='jobs');
 const pending=new Map(),note=t=>{clearTimeout(msgTimer);$('#msg').textContent=t;msgTimer=setTimeout(()=>$('#msg').textContent='',12500)};
 function guard(fn){return async e=>{const b=e?.currentTarget;if(b)b.disabled=true;try{await fn(e)}catch(err){note(err.message||'Could not complete this action.')}finally{if(b)b.disabled=false}}}
@@ -454,7 +466,7 @@ function fld(k,title,hint='',kind='text'){
  return label+'</span>'+(kind==='area'?'<textarea'+a+attr+' rows="'+(k==='description'?5:3)+'">'+esc(v)+'</textarea>':'<input'+a+attr+' value="'+esc(v)+'">')+'</label>'
 }
 // Hugeicons free stroke icons, MIT (media/hugeicons-license.txt).
-const glyphs={"mic":"<path d=\"M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z\"/><path d=\"M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22\"/>","lamp":"<path d=\"M17.2916 16C18.9525 14.5341 20 12.3894 20 10C20 5.58173 16.4182 2 12 2C7.58173 2 4 5.58173 4 10C4 12.3894 5.04751 14.5341 6.70836 16\"/><path d=\"M12 11V16\"/><path d=\"M8.5 19H15.5\"/><path d=\"M10 22H14\"/>","eye":"<path d=\"M2 8C2 8 6.47715 3 12 3C17.5228 3 22 8 22 8\"/><path d=\"M21.544 13.045C21.848 13.4713 22 13.6845 22 14C22 14.3155 21.848 14.5287 21.544 14.955C20.1779 16.8706 16.6892 21 12 21C7.31078 21 3.8221 16.8706 2.45604 14.955C2.15201 14.5287 2 14.3155 2 14C2 13.6845 2.15201 13.4713 2.45604 13.045C3.8221 11.1294 7.31078 7 12 7C16.6892 7 20.1779 11.1294 21.544 13.045Z\"/><path d=\"M15 14C15 12.3431 13.6569 11 12 11C10.3431 11 9 12.3431 9 14C9 15.6569 10.3431 17 12 17C13.6569 17 15 15.6569 15 14Z\"/>","copy":"<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\"/><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\"/>","more":"<path d=\"M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z\"/>","yes":"<path d=\"M5 14L8.5 17.5L19 6.5\"/>","stop":"<path d=\"M4 12C4 8.72077 4 7.08116 4.81382 5.91891C5.1149 5.48891 5.48891 5.1149 5.91891 4.81382C7.08116 4 8.72077 4 12 4C15.2792 4 16.9188 4 18.0811 4.81382C18.5111 5.1149 18.8851 5.48891 19.1862 5.91891C20 7.08116 20 8.72077 20 12C20 15.2792 20 16.9188 19.1862 18.0811C18.8851 18.5111 18.5111 18.8851 18.0811 19.1862C16.9188 20 15.2792 20 12 20C8.72077 20 7.08116 20 5.91891 19.1862C5.48891 18.8851 5.1149 18.5111 4.81382 18.0811C4 16.9188 4 15.2792 4 12Z\"/>","close":"<path d=\"M18.9991 19L5 5.00098\"/><path d=\"M19 5L5.00092 18.999\"/>","edit":"<path d=\"M2.99982 12.0002H10.9998\"/><path d=\"M13.9998 5.00015L20.9998 5.00015\"/><path d=\"M11.9998 19.0002L20.9998 19.0002\"/><path d=\"M2.99982 5.00015H9.99982M9.99982 5.00015V3.00015M9.99982 5.00015V7.00015\"/><path d=\"M2.99982 19.0002H7.99982M7.99982 19.0002V17.0002M7.99982 19.0002V21.0002\"/><path d=\"M14.9998 12.0002L20.9998 12.0002M14.9998 12.0002V10.0002M14.9998 12.0002V14.0002\"/>","plus":"<path d=\"M12 4V20M20 12H4\"/>","send":"<path d=\"M21.0477 3.05293C18.8697 0.707363 2.48648 6.4532 2.50001 8.551C2.51535 10.9299 8.89809 11.6617 10.6672 12.1581C11.7311 12.4565 12.016 12.7625 12.2613 13.8781C13.3723 18.9305 13.9301 21.4435 15.2014 21.4996C17.2278 21.5892 23.1733 5.342 21.0477 3.05293Z\"/><path d=\"M11.4999 12.5L14.9999 9\"/>","choice":"<path d=\"M6 8C7.10457 8 8 7.10457 8 6C8 4.89543 7.10457 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z\"/><path d=\"M12 20C13.1046 20 14 19.1046 14 18C14 16.8954 13.1046 16 12 16C10.8954 16 10 16.8954 10 18C10 19.1046 10.8954 20 12 20Z\"/><path d=\"M18 8C19.1046 8 20 7.10457 20 6C20 4.89543 19.1046 4 18 4C16.8954 4 16 4.89543 16 6C16 7.10457 16.8954 8 18 8Z\"/><path d=\"M6.01734 8.74067C6.01734 10.4142 5.77537 12.1995 9.22051 11.9855H12.0053M17.9929 8.57617C18.1259 11.9855 16.9199 11.7648 15.7861 11.9855H12.0053M12.0053 15.7001V11.9855\"/>","chat":"<path d=\"M16 22C12.6863 22 10 19.3137 10 16C10 12.6863 12.6863 10 16 10C19.3137 10 22 12.6863 22 16C22 16.8449 21.8966 17.6171 21.6091 18.3339C21.1679 19.4341 21.2535 20.3731 22 21.3684C21.1401 21.7881 19.8728 21.7739 19.1579 21.0984C18.2401 21.6683 17.1598 22 16 22Z\"/><path d=\"M8 19.5C7.38818 19.2825 6.80668 18.9851 6.26316 18.6476C5.19084 19.6608 3.28981 19.6821 2 19.0526C3.11974 17.5596 3.24821 16.1512 2.58633 14.5009C2.1551 13.4257 2 12.2673 2 11C2 6.02944 6.02944 2 11 2C14.7292 2 18.1345 4.26806 19.5 7.5\"/>","save":"<path d=\"M8 22V19C8 17.1144 8 16.1716 8.58579 15.5858C9.17157 15 10.1144 15 12 15C13.8856 15 14.8284 15 15.4142 15.5858C16 16.1716 16 17.1144 16 19V22\"/><path d=\"M10 7H14\"/><path d=\"M3 11.8584C3 7.28199 3 4.99376 4.38674 3.54394C4.43797 3.49038 4.49038 3.43797 4.54394 3.38674C5.99376 2 8.28199 2 12.8584 2C13.943 2 14.4655 2.00376 14.9628 2.18936C15.4417 2.3681 15.8429 2.70239 16.6452 3.37099L18.8411 5.20092C19.9027 6.08561 20.4335 6.52795 20.7168 7.13266C21 7.73737 21 8.42833 21 9.81025V13C21 16.7497 21 18.6246 20.0451 19.9389C19.7367 20.3634 19.3634 20.7367 18.9389 21.0451C17.6246 22 15.7497 22 12 22C8.25027 22 6.3754 22 5.06107 21.0451C4.6366 20.7367 4.26331 20.3634 3.95491 19.9389C3 18.6246 3 16.7497 3 13V11.8584Z\"/>","reset":"<path d=\"M20.4879 15C19.2524 18.4956 15.9187 21 12 21C7.02943 21 3 16.9706 3 12C3 7.02943 7.02943 3 12 3C15.7292 3 18.9286 5.26806 20.2941 8.5\"/><path d=\"M15 9H18C19.4142 9 20.1213 9 20.5607 8.56066C21 8.12132 21 7.41421 21 6V3\"/>","pencil":"<path d=\"M16.4249 4.60509L17.4149 3.6151C18.2351 2.79497 19.5648 2.79497 20.3849 3.6151C21.205 4.43524 21.205 5.76493 20.3849 6.58507L19.3949 7.57506M16.4249 4.60509L9.76558 11.2644C9.25807 11.772 8.89804 12.4078 8.72397 13.1041L8 16L10.8959 15.276C11.5922 15.102 12.228 14.7419 12.7356 14.2344L19.3949 7.57506M16.4249 4.60509L19.3949 7.57506\"/><path d=\"M18.9999 13.5C18.9999 16.7875 18.9999 18.4312 18.092 19.5376C17.9258 19.7401 17.7401 19.9258 17.5375 20.092C16.4312 21 14.7874 21 11.4999 21H11C7.22876 21 5.34316 21 4.17159 19.8284C3.00003 18.6569 3 16.7712 3 13V12.5C3 9.21252 3 7.56879 3.90794 6.46244C4.07417 6.2599 4.2599 6.07417 4.46244 5.90794C5.56879 5 7.21252 5 10.5 5\"/>","video":"<path d=\"M2 11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4H10C13.2998 4 14.9497 4 15.9749 5.02513C17 6.05025 17 7.70017 17 11V13C17 16.2998 17 17.9497 15.9749 18.9749C14.9497 20 13.2998 20 10 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11Z\"/><path d=\"M17 8.90585L17.1259 8.80196C19.2417 7.05623 20.2996 6.18336 21.1498 6.60482C22 7.02628 22 8.42355 22 11.2181V12.7819C22 15.5765 22 16.9737 21.1498 17.3952C20.2996 17.8166 19.2417 16.9438 17.1259 15.198L17 15.0941\"/><circle cx=\"11.5\" cy=\"9.5\" r=\"1.5\"/>","audio":"<path d=\"M14 14.8135V9.18646C14 6.04126 14 4.46866 13.0747 4.0773C12.1494 3.68593 11.0603 4.79793 8.88232 7.02192C7.75439 8.17365 7.11085 8.42869 5.50604 8.42869C4.10257 8.42869 3.40084 8.42869 2.89675 8.77262C1.85035 9.48655 2.00852 10.882 2.00852 12C2.00852 13.118 1.85035 14.5134 2.89675 15.2274C3.40084 15.5713 4.10257 15.5713 5.50604 15.5713C7.11085 15.5713 7.75439 15.8264 8.88232 16.9781C11.0603 19.2021 12.1494 20.3141 13.0747 19.9227C14 19.5313 14 17.9587 14 14.8135Z\"/><path d=\"M17 9C17.6254 9.81968 18 10.8634 18 12C18 13.1366 17.6254 14.1803 17 15\"/><path d=\"M20 7C21.2508 8.36613 22 10.1057 22 12C22 13.8943 21.2508 15.6339 20 17\"/>","back":"<path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\"/>","output":"<path d=\"M2.5 10.5C2.5 6.72876 2.5 4.84315 3.67157 3.67157C4.84315 2.5 6.72876 2.5 10.5 2.5H13.5C17.2712 2.5 19.1569 2.5 20.3284 3.67157C21.5 4.84315 21.5 6.72876 21.5 10.5V13.5C21.5 17.2712 21.5 19.1569 20.3284 20.3284C19.1569 21.5 17.2712 21.5 13.5 21.5H10.5C6.72876 21.5 4.84315 21.5 3.67157 20.3284C2.5 19.1569 2.5 17.2712 2.5 13.5V10.5Z\"/><path d=\"M3 8H22\"/><path d=\"M6 8L11.5 2.5\"/><path d=\"M13 8L18.5 2.5\"/><path d=\"M6.5 17.5H10.5\"/><path d=\"M6.5 13.5L15.5 13.5\"/>","team":"<path d=\"M18.4995 20.5C18.2663 17.5685 15.8417 15.2477 12.808 15.0521L11.9995 15C11.7107 15.0076 11.4416 15.0178 11.1877 15.0298C8.18075 15.1723 5.7304 17.5974 5.49951 20.5\"/><path d=\"M15.2495 9.25C15.2495 11.0449 13.7944 12.5 11.9995 12.5C10.2046 12.5 8.74952 11.0449 8.74952 9.25C8.74952 7.45507 10.2046 6 11.9995 6C13.7944 6 15.2495 7.45507 15.2495 9.25Z\"/><path d=\"M5.50249 8.5C5.17908 7.99485 4.99158 7.39432 4.99158 6.75C4.99158 4.95507 6.44665 3.5 8.24157 3.5C8.68752 3.5 9.1125 3.58982 9.49939 3.75235\"/><path d=\"M18.4963 8.5C18.8197 7.99485 19.0072 7.39432 19.0072 6.75C19.0072 4.95507 17.5521 3.5 15.7572 3.5C15.3113 3.5 14.8863 3.58982 14.4994 3.75235\"/><path d=\"M22.0007 17.9996C21.8208 15.7374 19.9995 13.5 17.9995 13\"/><path d=\"M1.99927 17.9996C2.17923 15.7374 4.00049 13.5 6.00049 13\"/>"};
+const glyphs={"upload":"<path d=\"M5.25 21H18.75C18.9822 21 19.0983 21 19.196 20.9904C20.1456 20.8968 20.8968 20.1456 20.9904 19.196C21 19.0983 21 18.9822 21 18.75C21 18.5178 21 18.4017 20.9904 18.304C20.8968 17.3544 20.1456 16.6032 19.196 16.5096C19.0983 16.5 18.9822 16.5 18.75 16.5H17.0607C16.8324 16.5 16.7182 16.5 16.6087 16.5121C16.2317 16.5538 15.8742 16.7018 15.5781 16.939C15.4921 17.0079 15.4114 17.0886 15.25 17.25C15.0886 17.4114 15.0079 17.4921 14.9219 17.561C14.6258 17.7982 14.2683 17.9462 13.8913 17.9879C13.7818 18 13.6676 18 13.4393 18H10.5607C10.3324 18 10.2182 18 10.1087 17.9879C9.73165 17.9462 9.37423 17.7982 9.07814 17.561C8.99213 17.4921 8.91142 17.4114 8.75 17.25C8.58858 17.0886 8.50787 17.0079 8.42186 16.939C8.12577 16.7018 7.76835 16.5538 7.3913 16.5121C7.28177 16.5 7.16763 16.5 6.93934 16.5H5.25C5.01783 16.5 4.90175 16.5 4.80397 16.5096C3.85441 16.6032 3.10315 17.3544 3.00963 18.304C3 18.4017 3 18.5178 3 18.75C3 18.9822 3 19.0983 3.00963 19.196C3.10315 20.1456 3.85441 20.8968 4.80397 20.9904C4.90175 21 5.01783 21 5.25 21Z\"/><path d=\"M16.5 7.49996C16.5 7.49996 13.1858 3.00001 12 3C10.8141 2.99999 7.5 7.5 7.5 7.5M12 4V15\"/>","linkOut":"<path d=\"M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5\"/>","mic":"<path d=\"M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z\"/><path d=\"M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22\"/>","lamp":"<path d=\"M17.2916 16C18.9525 14.5341 20 12.3894 20 10C20 5.58173 16.4182 2 12 2C7.58173 2 4 5.58173 4 10C4 12.3894 5.04751 14.5341 6.70836 16\"/><path d=\"M12 11V16\"/><path d=\"M8.5 19H15.5\"/><path d=\"M10 22H14\"/>","eye":"<path d=\"M2 8C2 8 6.47715 3 12 3C17.5228 3 22 8 22 8\"/><path d=\"M21.544 13.045C21.848 13.4713 22 13.6845 22 14C22 14.3155 21.848 14.5287 21.544 14.955C20.1779 16.8706 16.6892 21 12 21C7.31078 21 3.8221 16.8706 2.45604 14.955C2.15201 14.5287 2 14.3155 2 14C2 13.6845 2.15201 13.4713 2.45604 13.045C3.8221 11.1294 7.31078 7 12 7C16.6892 7 20.1779 11.1294 21.544 13.045Z\"/><path d=\"M15 14C15 12.3431 13.6569 11 12 11C10.3431 11 9 12.3431 9 14C9 15.6569 10.3431 17 12 17C13.6569 17 15 15.6569 15 14Z\"/>","copy":"<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\"/><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\"/>","more":"<path d=\"M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z\"/>","yes":"<path d=\"M5 14L8.5 17.5L19 6.5\"/>","stop":"<path d=\"M4 12C4 8.72077 4 7.08116 4.81382 5.91891C5.1149 5.48891 5.48891 5.1149 5.91891 4.81382C7.08116 4 8.72077 4 12 4C15.2792 4 16.9188 4 18.0811 4.81382C18.5111 5.1149 18.8851 5.48891 19.1862 5.91891C20 7.08116 20 8.72077 20 12C20 15.2792 20 16.9188 19.1862 18.0811C18.8851 18.5111 18.5111 18.8851 18.0811 19.1862C16.9188 20 15.2792 20 12 20C8.72077 20 7.08116 20 5.91891 19.1862C5.48891 18.8851 5.1149 18.5111 4.81382 18.0811C4 16.9188 4 15.2792 4 12Z\"/>","close":"<path d=\"M18.9991 19L5 5.00098\"/><path d=\"M19 5L5.00092 18.999\"/>","edit":"<path d=\"M2.99982 12.0002H10.9998\"/><path d=\"M13.9998 5.00015L20.9998 5.00015\"/><path d=\"M11.9998 19.0002L20.9998 19.0002\"/><path d=\"M2.99982 5.00015H9.99982M9.99982 5.00015V3.00015M9.99982 5.00015V7.00015\"/><path d=\"M2.99982 19.0002H7.99982M7.99982 19.0002V17.0002M7.99982 19.0002V21.0002\"/><path d=\"M14.9998 12.0002L20.9998 12.0002M14.9998 12.0002V10.0002M14.9998 12.0002V14.0002\"/>","plus":"<path d=\"M12 4V20M20 12H4\"/>","send":"<path d=\"M21.0477 3.05293C18.8697 0.707363 2.48648 6.4532 2.50001 8.551C2.51535 10.9299 8.89809 11.6617 10.6672 12.1581C11.7311 12.4565 12.016 12.7625 12.2613 13.8781C13.3723 18.9305 13.9301 21.4435 15.2014 21.4996C17.2278 21.5892 23.1733 5.342 21.0477 3.05293Z\"/><path d=\"M11.4999 12.5L14.9999 9\"/>","choice":"<path d=\"M6 8C7.10457 8 8 7.10457 8 6C8 4.89543 7.10457 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z\"/><path d=\"M12 20C13.1046 20 14 19.1046 14 18C14 16.8954 13.1046 16 12 16C10.8954 16 10 16.8954 10 18C10 19.1046 10.8954 20 12 20Z\"/><path d=\"M18 8C19.1046 8 20 7.10457 20 6C20 4.89543 19.1046 4 18 4C16.8954 4 16 4.89543 16 6C16 7.10457 16.8954 8 18 8Z\"/><path d=\"M6.01734 8.74067C6.01734 10.4142 5.77537 12.1995 9.22051 11.9855H12.0053M17.9929 8.57617C18.1259 11.9855 16.9199 11.7648 15.7861 11.9855H12.0053M12.0053 15.7001V11.9855\"/>","chat":"<path d=\"M16 22C12.6863 22 10 19.3137 10 16C10 12.6863 12.6863 10 16 10C19.3137 10 22 12.6863 22 16C22 16.8449 21.8966 17.6171 21.6091 18.3339C21.1679 19.4341 21.2535 20.3731 22 21.3684C21.1401 21.7881 19.8728 21.7739 19.1579 21.0984C18.2401 21.6683 17.1598 22 16 22Z\"/><path d=\"M8 19.5C7.38818 19.2825 6.80668 18.9851 6.26316 18.6476C5.19084 19.6608 3.28981 19.6821 2 19.0526C3.11974 17.5596 3.24821 16.1512 2.58633 14.5009C2.1551 13.4257 2 12.2673 2 11C2 6.02944 6.02944 2 11 2C14.7292 2 18.1345 4.26806 19.5 7.5\"/>","save":"<path d=\"M8 22V19C8 17.1144 8 16.1716 8.58579 15.5858C9.17157 15 10.1144 15 12 15C13.8856 15 14.8284 15 15.4142 15.5858C16 16.1716 16 17.1144 16 19V22\"/><path d=\"M10 7H14\"/><path d=\"M3 11.8584C3 7.28199 3 4.99376 4.38674 3.54394C4.43797 3.49038 4.49038 3.43797 4.54394 3.38674C5.99376 2 8.28199 2 12.8584 2C13.943 2 14.4655 2.00376 14.9628 2.18936C15.4417 2.3681 15.8429 2.70239 16.6452 3.37099L18.8411 5.20092C19.9027 6.08561 20.4335 6.52795 20.7168 7.13266C21 7.73737 21 8.42833 21 9.81025V13C21 16.7497 21 18.6246 20.0451 19.9389C19.7367 20.3634 19.3634 20.7367 18.9389 21.0451C17.6246 22 15.7497 22 12 22C8.25027 22 6.3754 22 5.06107 21.0451C4.6366 20.7367 4.26331 20.3634 3.95491 19.9389C3 18.6246 3 16.7497 3 13V11.8584Z\"/>","reset":"<path d=\"M20.4879 15C19.2524 18.4956 15.9187 21 12 21C7.02943 21 3 16.9706 3 12C3 7.02943 7.02943 3 12 3C15.7292 3 18.9286 5.26806 20.2941 8.5\"/><path d=\"M15 9H18C19.4142 9 20.1213 9 20.5607 8.56066C21 8.12132 21 7.41421 21 6V3\"/>","pencil":"<path d=\"M16.4249 4.60509L17.4149 3.6151C18.2351 2.79497 19.5648 2.79497 20.3849 3.6151C21.205 4.43524 21.205 5.76493 20.3849 6.58507L19.3949 7.57506M16.4249 4.60509L9.76558 11.2644C9.25807 11.772 8.89804 12.4078 8.72397 13.1041L8 16L10.8959 15.276C11.5922 15.102 12.228 14.7419 12.7356 14.2344L19.3949 7.57506M16.4249 4.60509L19.3949 7.57506\"/><path d=\"M18.9999 13.5C18.9999 16.7875 18.9999 18.4312 18.092 19.5376C17.9258 19.7401 17.7401 19.9258 17.5375 20.092C16.4312 21 14.7874 21 11.4999 21H11C7.22876 21 5.34316 21 4.17159 19.8284C3.00003 18.6569 3 16.7712 3 13V12.5C3 9.21252 3 7.56879 3.90794 6.46244C4.07417 6.2599 4.2599 6.07417 4.46244 5.90794C5.56879 5 7.21252 5 10.5 5\"/>","video":"<path d=\"M2 11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4H10C13.2998 4 14.9497 4 15.9749 5.02513C17 6.05025 17 7.70017 17 11V13C17 16.2998 17 17.9497 15.9749 18.9749C14.9497 20 13.2998 20 10 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11Z\"/><path d=\"M17 8.90585L17.1259 8.80196C19.2417 7.05623 20.2996 6.18336 21.1498 6.60482C22 7.02628 22 8.42355 22 11.2181V12.7819C22 15.5765 22 16.9737 21.1498 17.3952C20.2996 17.8166 19.2417 16.9438 17.1259 15.198L17 15.0941\"/><circle cx=\"11.5\" cy=\"9.5\" r=\"1.5\"/>","audio":"<path d=\"M14 14.8135V9.18646C14 6.04126 14 4.46866 13.0747 4.0773C12.1494 3.68593 11.0603 4.79793 8.88232 7.02192C7.75439 8.17365 7.11085 8.42869 5.50604 8.42869C4.10257 8.42869 3.40084 8.42869 2.89675 8.77262C1.85035 9.48655 2.00852 10.882 2.00852 12C2.00852 13.118 1.85035 14.5134 2.89675 15.2274C3.40084 15.5713 4.10257 15.5713 5.50604 15.5713C7.11085 15.5713 7.75439 15.8264 8.88232 16.9781C11.0603 19.2021 12.1494 20.3141 13.0747 19.9227C14 19.5313 14 17.9587 14 14.8135Z\"/><path d=\"M17 9C17.6254 9.81968 18 10.8634 18 12C18 13.1366 17.6254 14.1803 17 15\"/><path d=\"M20 7C21.2508 8.36613 22 10.1057 22 12C22 13.8943 21.2508 15.6339 20 17\"/>","back":"<path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\"/>","output":"<path d=\"M2.5 10.5C2.5 6.72876 2.5 4.84315 3.67157 3.67157C4.84315 2.5 6.72876 2.5 10.5 2.5H13.5C17.2712 2.5 19.1569 2.5 20.3284 3.67157C21.5 4.84315 21.5 6.72876 21.5 10.5V13.5C21.5 17.2712 21.5 19.1569 20.3284 20.3284C19.1569 21.5 17.2712 21.5 13.5 21.5H10.5C6.72876 21.5 4.84315 21.5 3.67157 20.3284C2.5 19.1569 2.5 17.2712 2.5 13.5V10.5Z\"/><path d=\"M3 8H22\"/><path d=\"M6 8L11.5 2.5\"/><path d=\"M13 8L18.5 2.5\"/><path d=\"M6.5 17.5H10.5\"/><path d=\"M6.5 13.5L15.5 13.5\"/>","team":"<path d=\"M18.4995 20.5C18.2663 17.5685 15.8417 15.2477 12.808 15.0521L11.9995 15C11.7107 15.0076 11.4416 15.0178 11.1877 15.0298C8.18075 15.1723 5.7304 17.5974 5.49951 20.5\"/><path d=\"M15.2495 9.25C15.2495 11.0449 13.7944 12.5 11.9995 12.5C10.2046 12.5 8.74952 11.0449 8.74952 9.25C8.74952 7.45507 10.2046 6 11.9995 6C13.7944 6 15.2495 7.45507 15.2495 9.25Z\"/><path d=\"M5.50249 8.5C5.17908 7.99485 4.99158 7.39432 4.99158 6.75C4.99158 4.95507 6.44665 3.5 8.24157 3.5C8.68752 3.5 9.1125 3.58982 9.49939 3.75235\"/><path d=\"M18.4963 8.5C18.8197 7.99485 19.0072 7.39432 19.0072 6.75C19.0072 4.95507 17.5521 3.5 15.7572 3.5C15.3113 3.5 14.8863 3.58982 14.4994 3.75235\"/><path d=\"M22.0007 17.9996C21.8208 15.7374 19.9995 13.5 17.9995 13\"/><path d=\"M1.99927 17.9996C2.17923 15.7374 4.00049 13.5 6.00049 13\"/>"};
 const glyph=k=>'<svg class="fl-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+glyphs[k]+'</svg>';
 const audiences=['General audience','Curious beginners','High school students','University students','Advanced learners','Professionals','Researchers','Experts','Children']
 const languages='English|Spanish|French|Persian|Arabic|Chinese (Mandarin)|German|Portuguese|Italian|Japanese|Korean|Hindi|Bengali|Dutch|Greek|Hebrew|Indonesian|Polish|Punjabi|Russian|Swedish|Tamil|Thai|Turkish|Ukrainian|Urdu|Vietnamese|Multilingual'.split('|')
@@ -749,19 +761,20 @@ function agentsView(){
  fld('cadence','Production schedule')+(p.cadence!=='Manual'?grid(fld('when','Date or timing','Friday at 9 AM'),fld('zone','Time zone'))+'<button id="schedule">'+(web?'Copy schedule request':'Request schedule in ChatGPT')+'</button><p>Runs only after ChatGPT confirms a task. Publishing requires a separate review.</p>':'')
 }
 function jobsView(){
+ if(checkingSession)return '<p role="status">Loading drafts…</p>'
  const locked=current&&!['paused','draft','ready'].includes(current.state);
  const cards=jobs.map((j,i)=>'<div class="job"><button class="'+(j.id===current?.id?'selected':'')+'" data-job="'+i+'">'+esc(j.preferences.title||j.topic)+'<small>'+esc(j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button><button class="flat" data-del="'+i+'">Remove</button></div>').join('');
  let local=p.releaseAt?new Date(p.releaseAt):null;local=local&&!isNaN(local)?new Date(local.getTime()-local.getTimezoneOffset()*60000).toISOString().slice(0,16):'';
- if(web&&!$('#login').hidden)return '<div class="box"><h3>Release queue</h3><p>Sign in with ChatGPT to see your private drafts. You can choose your YouTube channel when you’re ready to upload.</p><a class="link" target="_top" href="/signin-with-chatgpt?return_to=%2F%3Fview%3Djobs">Sign in with ChatGPT</a></div>'+uploadView();
- return '<div class="row"><h3>Release queue</h3><button id="refresh" class="flat">Refresh</button><button id="new">New draft</button></div>'+
+ if(web&&!$('#login').hidden)return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('upload')+'New videos</h2><p>Sign in to save release drafts. Mark a draft ready to choose a file and upload it to YouTube.</p></div><a class="btn primary" target="_top" href="/signin-with-chatgpt?return_to=%2F%3Fview%3Djobs">Sign in with ChatGPT</a></div>'
+ return '<div class="row"><h3 class="queue-title">'+glyph('upload')+'New videos</h3><button id="refresh" class="flat">Refresh</button><button id="new">New draft</button></div>'+
  (cards?'<div class="stack">'+cards+'</div>':'<p>'+ (read?'Your queue is empty. Each job saves its own brief and release settings.':'Refresh to load your saved jobs.')+'</p>')+
  (locked?'<p>'+esc(current.state==='transferred'?'Video transferred. Manage it in YouTube Studio.':'Check this upload in YouTube Studio before trying again.')+'</p>':
  '<div class="box"><h3>'+(current?'Edit job · '+esc(current.state):'New release')+'</h3>'+fld('title','YouTube title','Add a title or save a topic as a draft')+fld('description','Description','Chapters, links and credits','area')+grid(fld('channel','Channel','Optional channel name, handle or ID'),fld('visibility','Visibility'))+
  (p.visibility==='scheduled'?'<label>Public release · '+esc(tz)+'<input type="datetime-local" id="release" value="'+local+'"></label>':'')+
  grid(fld('category','Category'),fld('notify','Notify subscribers'),fld('kids','Made for kids?'),fld('disclose','Altered or synthetic?'))+fld('tags','Tags','Separate tags with commas')+
  more('Manual finishing steps',fld('playlist','Playlist for YouTube Studio'),fld('releaseNote','Release checklist','Add a thumbnail, subtitles or an end screen.','area'))+
- '<div class="row"><button id="jobSave" class="primary fill">'+(current?'Save edits':'Save draft')+'</button>'+(current?'<button data-state="'+(current.state==='ready'?'draft':'ready')+'">'+(current.state==='ready'?'Reopen':'Mark ready')+'</button><button data-state="'+(current.state==='paused'?'draft':'paused')+'">'+(current.state==='paused'?'Resume':'Pause')+'</button>':'')+'</div><p>Saving a draft or marking it ready never publishes it. Scheduling takes effect after YouTube accepts an approved upload.</p></div>')+
- (web?uploadView():'<button class="fill" id="openupload">Open YouTube uploader ↗</button><p>Open the web workspace to select a file and review the destination. Files stay on your device until upload.</p>')
+ '<div class="row"><button id="jobSave" class="primary fill">'+(current?'Save edits':'Save draft')+'</button>'+(current?'<button data-state="'+(current.state==='ready'?'draft':'ready')+'">'+(current.state==='ready'?'Reopen':'Mark ready')+'</button><button data-state="'+(current.state==='paused'?'draft':'paused')+'">'+(current.state==='paused'?'Resume':'Pause')+'</button>':'')+'</div><p>Mark a saved draft ready to choose a file. Uploading or scheduling requires your approval.</p></div>')+
+ (web?uploadView():current?.state==='ready'?'<button class="fill" id="openupload">Upload a new video in FrameLab ↗</button><p>Choose this ready draft in the web studio to review the file and destination.</p>':'')
 }
 async function refreshJobs(){
  const r=await call('list_jobs');jobs=r.jobs;read=true;
@@ -776,7 +789,7 @@ async function saveJob(state){
  loadJob(result.job);note('Job saved · '+current.state);await refreshJobs()
 }
 function bindJobs(){
- if(web&&!$('#login').hidden){bindUpload();return}
+ if(checkingSession||(web&&!$('#login').hidden))return
  $('#refresh').onclick=guard(refreshJobs);$('#new').onclick=guard(async()=>{
  if(dirty&&!await ask('Leave unsaved changes and start another job?'))return;
  current=null;for(const k of [...jobFields,'kids','disclose','notify','visibility'])p[k]=defaults[k];dirty=false;render()
@@ -787,7 +800,7 @@ function bindJobs(){
  if($('#release'))$('#release').oninput=e=>{const d=new Date(e.target.value);p.releaseAt=isNaN(d)?'':d.toISOString();edited()};
  if($('#jobSave'))$('#jobSave').onclick=guard(()=>saveJob());
  for(const b of $$('[data-state]'))b.onclick=guard(()=>saveJob(b.dataset.state));
- if(web)bindUpload();else $('#openupload').onclick=guard(async()=>{const url=host+'/#jobs';if(ready&&bridge?.openLinks)await rpc('ui/open-link',{url});else if(window.openai?.openExternal)window.openai.openExternal({href:url});else if(!window.open(url,'_blank','noopener'))preview(url)})
+ if(web)bindUpload();else if($('#openupload'))$('#openupload').onclick=guard(async()=>{const url=host+'/#jobs';if(ready&&bridge?.openLinks)await rpc('ui/open-link',{url});else if(window.openai?.openExternal)window.openai.openExternal({href:url});else openWebLink(url)})
 }
 // Preview speed and pitch independently using a pitch-preserving media player and a resampled WAV.
 let ac,player,level,sourceAudio,active='',playSeq=0,blobURL;
@@ -904,9 +917,13 @@ document.addEventListener('keydown',e=>{
  $('#send')?.click()
 })
 
+function openWebLink(url){
+ const link=document.createElement('a')
+ link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.click()
+}
 function channelView(){
  if(web&&typeof channelDesk!=='undefined'&&window.top===window.self)return channelDesk.view();
- return '<div class="yt-stack"><div class="yt-intro"><h2>Manage your YouTube videos</h2><p>Select videos, refine titles and descriptions, update thumbnails or plan a release. You approve changes in Studio.</p></div><button class="primary" id="open-channel">Open Channel in Studio</button><p>Connect your own Google account. Channel access stays in the web browser.</p></div>'
+ return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('video')+'Existing YouTube videos</h2><p>Review edits to titles, descriptions and thumbnails before applying them.</p></div><button class="primary" id="open-channel">Open Channel in FrameLab '+glyph('linkOut')+'</button></div>'
 }
 function render(){
  dismiss();if(voiceDialog.open)stopDictation()
@@ -918,7 +935,7 @@ function render(){
  if(web)$('#login a').href='/signin-with-chatgpt?return_to='+encodeURIComponent(tab==='jobs'?'/?view=jobs':'/');
  $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<button aria-pressed="'+(tab===k)+'" data-tab="'+k+'">'+v+'</button>').join('');
  area.innerHTML=({brief:briefView,agents:agentsView,jobs:jobsView,channel:channelView})[tab]();
- for(let b of $$('[data-tab]'))b.onclick=guard(async()=>{interacted=true;stop();reviewing=false;editSession=null;tab=b.dataset.tab;render();if(tab==='jobs'&&!read&&(!web||$('#login').hidden))await refreshJobs()});
+ for(let b of $$('[data-tab]'))b.onclick=guard(async()=>{interacted=true;stop();reviewing=false;editSession=null;tab=b.dataset.tab;render();if(tab==='jobs'&&!checkingSession&&!read&&(!web||$('#login').hidden))await refreshJobs()});
  if(tab==='channel'){
    $('#msg').textContent='';
    if($('#open-channel'))$('#open-channel').onclick=guard(async()=>{
@@ -926,7 +943,7 @@ function render(){
     if(web&&window.top===window.self){location.assign(url);return}
     if(ready&&bridge?.openLinks)await rpc('ui/open-link',{url});
     else if(window.openai?.openExternal)window.openai.openExternal({href:url});
-    else {const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.click()}
+    else openWebLink(url)
    });
    else channelDesk.bind();
    return
@@ -973,11 +990,21 @@ if(web)window.addEventListener('hashchange',()=>{
 })
 hydrate();render();
 if(web){
- if(channelLanding||requestedTab){tab=requestedTab||'channel';render()}document.body.classList.add('web');call('show_studio').then(setup).catch(()=>{$('#login').hidden=false;if(interacted)return;if(requestedTab)tab=requestedTab;else if(jobsLanding)tab='jobs';else if(channelLanding)tab='channel';render();if(!['channel','brief'].includes(tab))note('Sign in to use saved defaults and jobs.')})
+ if(channelLanding||requestedTab||jobsLanding){tab=requestedTab||(channelLanding?'channel':'jobs');render()}
+ document.body.classList.add('web')
+ call('show_studio').then(data=>{
+  checkingSession=false
+  if(!interacted)return setup(data)
+  if(tab==='jobs'){render();guard(refreshJobs)()}
+ }).catch(()=>{
+  checkingSession=false
+  $('#login').hidden=false
+  if(!interacted||tab==='jobs')render()
+ })
 }else{
  window.addEventListener('message',onHost);
  new ResizeObserver(()=>post('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
- rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.2.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
+ rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.3.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
  .then(r=>{bridge=r.hostCapabilities||{};ctx(r.hostContext);ready=true;post('ui/notifications/initialized',{})}).catch(()=>setup(window.openai?.toolOutput))
 }
 </script></body></html>
