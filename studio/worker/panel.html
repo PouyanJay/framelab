@@ -301,7 +301,7 @@ nav button[aria-pressed=true],.web nav button[aria-pressed=true]{background:none
 .look-list button[aria-pressed=true] strong{color:var(--accent)}
 .look-list strong{font-size:.92rem;font-weight:590;margin-top:4px}
 .look-list small{font-size:.76rem;font-weight:440}
-.tones,.words button span,#value-palette,#value-typography{display:flex;align-items:center;gap:10px}
+.tones,.words button span{display:flex;align-items:center;gap:10px}
 .tones,.words button .tones{gap:4px;flex:none}
 .tones i{display:block;background:var(--well);height:21px;width:21px;border-radius:5px;box-shadow:inset 0 0 0 1px #8885}
 .part-hint .tones i{width:14px;height:14px;border-radius:4px}
@@ -313,34 +313,126 @@ nav button[aria-pressed=true],.web nav button[aria-pressed=true]{background:none
  #visual-settings .part-hint:has(.tones)>span:last-child{display:none}
  #guide{gap:5px;padding-inline:2px}
 }
+/* Keep all three style actions in one row, including in the review editor. */
+.look-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;container-type:inline-size}
+.look-tools button,.look-tools #design-colors{display:flex;justify-content:center;align-items:center;gap:9px;padding:6px 10px;min-height:46px;font-size:.9rem;font-weight:580;overflow:hidden}
+.look-tools button:hover,.look-tools button:focus-visible{background:var(--well)}
+.look-tools .choice-name,.plan-row strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.look-tools .type-sample{font-size:1.06rem;flex:none}
+.look-tools .color-band{flex:none;width:35px;height:16px;border-radius:5px}
+.look-tools svg,.look-tools .type-sample{color:var(--muted)}
+.look-tools .compact{display:none}
+@container(max-width:480px){
+ .look-tools button,.look-tools #design-colors{gap:6px;padding-inline:5px;font-size:.84rem}
+ .look-tools .full{display:none}
+ .look-tools .compact{display:inline}
+ .look-tools .color-band{width:23px;height:15px}
+}
+@container(max-width:340px){
+ .look-tools button,.look-tools #design-colors{font-size:.79rem;gap:4px;padding-inline:3px}
+ .look-tools .fl-icon{width:16px;height:16px}
+}
 /* A sample button never selects a voice. Only the active sample animates. */
-.voices{grid-template-columns:minmax(0,1fr);gap:0;container-type:inline-size}
-.voices>div{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.voice-list,.voices>div{container-type:inline-size}
+.voices{grid-template-columns:minmax(0,1fr);gap:0 24px}
+.voices>div{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:6px;border-bottom:1px solid var(--line)}
 .voices button.play,.mic-strip button{display:flex;align-items:center;justify-content:center;border-radius:50%;height:44px;width:44px;min-height:44px;padding:0}
 .mic-strip button{border:1px solid var(--line)}
 .voices .play{position:relative;border:0;background:none;color:var(--fg)}
-.voices .play::before{position:absolute;inset:8px;content:"";border:1.5px solid currentColor;border-radius:50%}
+.voices .play::before{position:absolute;inset:7px;content:"";border:1.5px solid currentColor;border-radius:50%}
 .voices .play svg{width:15px;height:15px;stroke-width:2}
 .voices .play:hover,.voices .play:focus-visible{color:var(--accent)}
-.voices button[data-voice]{display:grid;align-items:center;grid-template-columns:56px 3.45em minmax(0,1fr) 21px;gap:15px;text-align:left;padding:0;min-height:49px;border:0;border-radius:5px;background:none}
+.voices button[data-voice]{display:grid;align-items:center;grid-template-columns:minmax(30px,1fr) 3.1rem 6.15rem 18px;gap:9px;text-align:left;padding:0;min-height:53px;border:0;border-radius:5px;background:none}
 .voices button strong{font-weight:650;font-size:1rem}
-.voices small{font-size:.92rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.voices [data-voice] svg{width:20px;height:20px;color:var(--accent)}
+.voices small{font-size:.88rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.voices [data-voice] svg{width:18px;height:18px;color:var(--accent)}
 .envelope,.sound-dots{display:flex;align-items:center;justify-content:space-between;height:26px;gap:2px;overflow:hidden}
-.envelope{height:18px;color:var(--muted);gap:0}
+.envelope{height:20px;color:var(--muted);gap:0;margin-right:4px}
 .envelope i,.sound-dots i{flex:1;max-width:3px;min-width:1px;border-radius:4px;background:currentColor}
 .voices .play[aria-pressed=true]+button .envelope,.voices button[data-voice]:hover strong{color:var(--accent)}
 @keyframes level{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-@container(max-width:365px){
- .voices>div{gap:4px}
- .voices button[data-voice]{grid-template-columns:42px 3em minmax(0,1fr) 18px;gap:9px}
+.voices #more-voices{margin:5px 0 0}
+@container(min-width:600px){
+ .voices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .voices #more-voices[aria-expanded=false]{grid-column:1/-1}
+ .voices #more-voices[aria-expanded=true]{margin:0;border-radius:0;border-bottom:1px solid var(--line)}
+}
+@container(width < 600px){
+ .voices:has([aria-expanded=false])>div:nth-child(4){display:none}
+}
+@container(max-width:315px){
+ .voices button[data-voice]{grid-template-columns:minmax(28px,1fr) 2.83rem 5.93rem 18px;gap:7px}
  .voices button strong{font-size:.94rem}
  .voices small{font-size:.83rem}
- .envelope i{max-width:2px}
 }
-@container(max-width:305px){
- .voices button[data-voice]{grid-template-columns:36px 2.75em minmax(0,1fr) 18px;gap:6px}
+@container(min-width:381px){
+ .voices button[data-voice]{grid-template-columns:minmax(50px,1fr) 3.25rem 6.6rem 20px;gap:13px}
+ .voices small{font-size:.92rem}
 }
+@container(width < 306px){
+ .envelope i:not(:nth-child(3n+1)){display:none}
+}
+@container(306px <= width < 378px){
+ .envelope i:nth-child(even){display:none}
+}
+/* Settings share the same rows in the Brief and its review editor. */
+.plan{display:grid;gap:0;container-type:inline-size}
+.segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;background:var(--well);border-radius:15px}
+.segments button{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;min-height:44px;background:none;color:var(--muted);padding:4px;font-size:.89rem}
+.segments button:hover,.segments button[aria-pressed=true]{background:var(--bg);color:var(--fg);border-color:var(--line)}
+.segments button[aria-pressed=true]{font-weight:650}
+.segments svg{width:18px;height:18px;flex:none}
+.segments button[aria-pressed=true] svg{color:var(--accent)}
+.plan-row{display:flex;align-items:center;gap:10px;min-height:52px;background:none;border:0;border-radius:0;color:var(--muted);font-size:.93rem;font-weight:500;padding:2px 0;text-align:left}
+.plan-row+.plan-row,.plan-counts{border-top:1px solid var(--line)}
+.plan-row span:first-of-type{flex:none}
+.plan-row strong{margin-left:auto;color:var(--fg);font-weight:600;text-align:right}
+.plan-row svg:first-child{width:19px;height:19px;flex:none}
+.plan-row svg:last-child{width:16px;height:16px;flex:none;transform:rotate(-90deg)}
+.plan-row:hover strong,.plan-row:focus-visible strong{color:var(--accent)}
+.plan-counts{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:7px}
+.counter,.stepper{display:flex;align-items:center;gap:3px}
+.counter{justify-content:space-between;color:var(--muted);font-size:.9rem;font-weight:500}
+.counter output{color:var(--fg);font-weight:660;font-size:1rem;font-variant-numeric:tabular-nums;text-align:center;min-width:16px}
+.stepper{color:var(--fg)}
+.stepper button{position:relative;background:none;border:0;border-radius:50%;display:grid;place-items:center;width:44px;height:44px;padding:0}
+.stepper button::before{position:absolute;inset:7px;border:1px solid var(--line);border-radius:50%;content:""}
+.stepper button:hover:enabled{color:var(--accent)}
+.stepper svg{width:15px;height:15px}
+@container(max-width:540px){
+ .plan-counts{gap:0;padding-top:11px}
+ .counter{flex-direction:column;gap:1px;font-size:.845rem}
+ .counter+.counter{border-left:1px solid var(--line)}
+}
+@container(max-width:410px){
+ .segments button{font-size:.83rem;gap:5px}
+ .segments svg{width:16px;height:16px}
+ .plan-row{font-size:.88rem}
+}
+@container(max-width:362px){
+ .segments button{font-size:.79rem}
+ #pick-mode svg{display:none}
+}
+.role-line{display:flex;gap:7px;align-items:center;border-bottom:1px solid var(--line)}
+.role-line label{align-items:center;flex-direction:row;flex:1;min-height:48px;font-size:.96rem;overflow-wrap:anywhere;cursor:pointer}
+.role-line input{flex:none;margin-right:6px}
+.role-line button{flex:none}
+#role-list{overflow-y:auto;max-height:48dvh}
+#new-role,#review-role,#schedule{display:flex;gap:7px;align-items:center;justify-content:center;min-height:44px}
+#new-role{margin-top:-7px}
+#remove-role{margin-right:auto}
+#role-error:empty{display:none}
+#schedule{margin-top:4px}
+#schedule svg{width:17px;height:17px}
+#time-editor{display:grid;gap:12px}
+#time-editor input{min-width:0;width:100%;font-size:1rem}
+#time-day{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+#time-day button{padding:1px;min-height:44px;font-size:.84rem;border:1px solid transparent;background:none}
+#time-day button:hover{background:var(--well)}
+#time-day button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+#time-editor .typed-value input{width:auto}
+#time-editor .fl-line button{min-height:44px}
+#time-editor .primary{flex:1}
 /* Dictation stays in the field. Dots show speech activity rather than a level meter. */
 .dictating :is(.fl-tools,.mic){display:none}
 .typed-value{flex-wrap:wrap}
@@ -405,7 +497,7 @@ nav button[aria-pressed=true],.web nav button[aria-pressed=true]{background:none
 #more-voices,#more-looks{justify-content:center;gap:7px;min-height:44px;color:var(--fg)}
 #voice-settings[open]>summary{font-size:1.08rem;font-weight:650;color:var(--fg);margin-bottom:0}
 #voice-settings[open]>summary>svg:first-child{width:22px;height:22px}
-#more-voices{color:var(--muted);font-size:.94rem;margin-top:-10px}
+#more-voices{color:var(--muted);font-size:.94rem}
 #more-voices:hover{color:var(--fg)}
 :is(#more-voices,#more-looks)[aria-expanded=true] svg{transform:rotate(180deg)}
 #tuning>summary{font-size:1.05rem;font-weight:600}
@@ -595,7 +687,7 @@ function actionNote(){
  if(sent)return 'Sent to this chat. Follow the response here.'
  if(intent==='research')return 'Ask ChatGPT for three sourced ideas. Production waits for your choice.'
  if(intent==='refine')return 'Ask ChatGPT to refine the idea with you before production.'
- if(intent==='schedule')return 'Request a task for '+p.cadence+' · '+p.when+' · '+p.zone+'. Check the confirmation in chat.'
+ if(intent==='schedule')return 'Check for confirmation in chat. Nothing publishes to YouTube.'
  if(intent.startsWith('role-'))return 'Run only the assignment for '+roles[Number(intent.slice(5))].name+'.'
  return 'ChatGPT will work on this package with the tools available in this chat. Nothing publishes to YouTube.'
 }
@@ -922,7 +1014,7 @@ function pickLength(){
 function pickWords(k,label,values){
  const raw=values.includes(p[k])||k==='palette'&&selectedLook()?'':p[k]
  const hint=k==='language'?'Search or type languages':'Search or type your own'
- showSheet(label,'<div class="typed-value"><input type="text" id="choose-word" placeholder="'+hint+'" maxlength="'+texts[k]+'" aria-label="Search or enter a custom '+label.toLowerCase()+'" value="'+esc(raw)+'">'+microphone('choose-word',label)+'</div>'+(k==='language'?'<p class="mini">For more than one, type both names, such as English and Persian.</p>':'')+'<div class="fl-list words"></div><button class="flat" id="word-reset">Choose for me</button>')
+ showSheet(label,'<div class="typed-value"><input type="text" id="choose-word" placeholder="'+hint+'" maxlength="'+texts[k]+'" aria-label="Search or enter a custom '+label.toLowerCase()+'" value="'+esc(raw)+'">'+microphone('choose-word',label)+'</div>'+(k==='language'?'<p class="mini">For more than one, type both names, such as English and Persian.</p>':'')+'<div class="fl-list words"></div><button class="flat" id="word-reset">'+(k==='zone'?'Use device time zone':'Choose for me')+'</button>')
  const input=$('#choose-word'),menu=sheet.querySelector('.words')
  function set(v){p[k]=v;edited();sheet.close();render();$('#pick-'+k).focus({preventScroll:true})}
  function filter(initial=false){
@@ -935,7 +1027,7 @@ function pickWords(k,label,values){
  }
  input.oninput=filter
  input.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&input.value.trim()){e.preventDefault();menu.querySelector('button')?.click()}else if(e.key==='ArrowDown'){e.preventDefault();menu.firstElementChild?.focus()}}
- $('#word-reset').onclick=()=>set('')
+ $('#word-reset').onclick=()=>set(k==='zone'?tz:'')
  sheet.querySelector('[data-dictate]').onclick=()=>dictate(input)
  filter(true);input.focus();input.select()
 }
@@ -1317,6 +1409,21 @@ function bindColors(){
  $('#design-colors').onclick=()=>designPalette()
 }
 
+function lookTools(look){
+ const palette=look?.name||p.palette
+ const button=(id,label,value,mark,caption)=>{
+  const title=label+(value?' · '+value:'')
+  const type=id==='pick-typography'&&Object.hasOwn(fonts,value)
+  const short=type?value.split(' ').pop():''
+  const selected=short?'<span class="full">'+esc(value)+'</span><span class="compact">'+esc(short[0].toUpperCase()+short.slice(1))+'</span>':esc(value)
+  return '<button id="'+id+'" aria-label="'+esc(title)+'" title="'+esc(title)+'" aria-haspopup="dialog">'+
+   mark+'<span class="choice-name">'+(value?selected:caption)+'</span></button>'
+ }
+ return '<div class="look-tools">'+
+  button('pick-palette','Palette',palette,look?stripOfColors(look.tones,look.shares):glyph('palette'),'Palette')+
+  button('design-colors','Design palette','',glyph('pencil'),'<span class="full">Design palette</span><span class="compact">Design</span>')+
+  button('pick-typography','Typography',p.typography,typeSample(p.typography),'<span class="full">Typography</span><span class="compact">Type</span>')+'</div>'
+}
 function visualView(){
  const current=selectedLook()
  return referencePicker()+fld('style','Visual style')+
@@ -1324,10 +1431,7 @@ function visualView(){
   (current||!p.palette?specimen(current||looks[0],true):'<p>Custom palette · Preview available for presets</p>')+
   '<div class="look-list">'+(allLooks?looks:looks.slice(0,6)).map((l,i)=>'<button type="button" data-look="'+i+'" aria-pressed="'+(l===current&&p.typography===l.type)+'" aria-label="Use '+l.name+' palette and '+l.type+'">'+specimen(l)+'<strong>'+l.name+'</strong><small>'+l.use+'</small></button>').join('')+'</div>'+
   '<button class="quiet" id="more-looks" aria-expanded="'+allLooks+'">'+(allLooks?'Show fewer looks':'All '+looks.length+' looks')+chevron+'</button>'+
-  '<p class="mini">Each look pairs a palette and typeface. Change either below.</p></div>'+
-  wordPicker('palette','Palette')+
-  (current?stripOfColors(current.tones,current.shares):'')+
-  '<button id="design-colors">'+glyph('palette')+' Design palette</button>'+wordPicker('typography','Typography')+
+  '</div>'+lookTools(current)+
   manualField('styleNote',p.style==='bespoke'?'Custom visual direction':'Visual notes','Describe the lighting, camera movement or a reference…')
 }
 function partHint(key){
@@ -1516,17 +1620,24 @@ function briefView(){
   '<div class="fl-line brief-bar"><button class="primary" id="preview">'+glyph('eye')+'<span>Review package</span></button></div>'
 }
 function reviewView(){
- const icons={idea:'lamp',output:'output',video:'video',voice:'mic',audio:'audio',agents:'team',visual:'palette'}
+ const icons={idea:'lamp',output:'output',video:'video',voice:'mic',audio:'audio',agents:'team',visual:'palette',assignment:'person'}
  const palette=selectedLook()
  const sections=intent==='research'?researchSections():briefSections(targets(),topic)
- const rows=sections.map(({key,label,value,detail})=>
+ const timing=intent==='schedule'?'<div class="brief-row">'+glyph('calendar')+
+  '<div><h3>Production schedule</h3><div class="review-value">'+esc([p.cadence,p.when,p.zone].join(' · '))+'</div></div>'+
+  '<button id="edit-timing" class="quiet" aria-label="Edit production schedule">'+glyph('pencil')+'</button></div>':''
+ if(intent.startsWith('role-')){
+  const role=roles[Number(intent.slice(5))]
+  sections.unshift({key:'assignment',label:'Assignment',value:role.name,detail:role.task})
+ }
+ const rows=sections.filter(r=>!intent.startsWith('role-')||r.key!=='agents').map(({key,label,value,detail})=>
   '<div class="brief-row">'+glyph(icons[key])+'<div><h3>'+label+'</h3><div class="review-value">'+
   (key==='visual'&&palette?esc(value.replace(p.palette,palette.name))+mixLegend(palette):esc(value))+'</div>'+
-  (detail?'<p>'+esc(detail)+'</p>':'')+'</div><button class="quiet" data-edit="'+key+'" aria-label="Edit '+label.toLowerCase()+'" title="Edit '+label.toLowerCase()+'">'+glyph('pencil')+'</button></div>').join('')
+  (detail?'<p>'+esc(detail)+'</p>':'')+'</div>'+(key==='assignment'?'':'<button class="quiet" data-edit="'+key+'" aria-label="Edit '+label.toLowerCase()+'" title="Edit '+label.toLowerCase()+'">'+glyph('pencil')+'</button>')+'</div>').join('')
  const title=intent==='build'?'Review package':intent==='research'?'Research request':intent==='refine'?'Refine your idea':intent==='schedule'?'Review schedule':'Review assignment'
  const signIn=web&&canContinue&&!$('#login').hidden?'<p class="mini"><a class="link" href="/signin-with-chatgpt" target="_blank" rel="noopener">Sign in with ChatGPT</a> in another tab, then return here to continue.</p>':''
  return '<div class="section-heading"><h2 tabindex="-1" id="review-title">'+title+'</h2>'+(!chatView||sent?'':'<button id="as-text" class="flat">Edit as text</button>')+'</div>'+
-  '<div id="brief-review">'+rows+'</div><p class="mini" role="status" id="action-note">'+esc(actionNote())+'</p>'+signIn+'<div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
+  '<div id="brief-review">'+timing+rows+'</div><p class="mini" role="status" id="action-note">'+esc(actionNote())+'</p>'+signIn+'<div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
 }
 function autoSize(el){el.style.height='auto';el.style.height=Math.min(320,el.scrollHeight+2)+'px'}
 function reviewSettings(){
@@ -1704,8 +1815,8 @@ window.addEventListener('pagehide',stopDictation)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopDictation()})
 
 let paused=false,retuneOnResume=false
-// Twelve RMS levels per shipped voice sample, in display pixels.
-const envelopes={"reed":[10,11,10,6,7,8,5,6,9,2,10,2],"mira":[11,12,12,3,7,6,8,7,6,4,8,2],"ellis":[8,12,8,2,8,11,12,15,6,7,13,3],"iris":[9,11,12,5,11,7,11,11,9,8,12,2],"miles":[2,9,8,9,12,11,12,6,12,4,2,2],"nika":[11,7,6,4,6,7,8,9,8,7,10,2],"theo":[12,11,12,5,9,10,12,10,9,9,11,3],"luna":[11,14,9,3,2,5,13,9,11,8,8,4],"kai":[10,5,6,12,10,7,12,4,2,2,2,2]}
+// Responsive sample envelopes, condensed on the narrowest rows.
+const envelopes={"reed":[4,19,10,5,24,3,15,7,15,13,4,2,6,12,6,13,10,6,2,8,7,11,5,2,15,9,7,3,3,3,7,16,14,3,2,2],"mira":[5,23,3,12,23,3,18,8,17,6,2,2,2,16,3,11,4,2,2,14,9,8,11,4,9,3,9,4,6,5,14,11,6,3,2,2],"ellis":[5,13,10,16,11,17,14,9,7,2,2,2,2,14,12,20,11,3,8,21,15,22,12,20,7,8,7,2,3,15,7,22,16,6,2,2],"iris":[9,15,9,18,13,9,18,10,17,9,6,2,8,11,21,15,6,2,13,13,14,11,12,18,12,15,7,5,8,16,21,12,9,3,2,2],"miles":[2,2,3,6,12,14,4,2,17,8,2,17,24,10,3,2,14,19,16,16,14,5,9,7,18,17,6,5,5,5,4,3,2,3,2,2],"nika":[5,22,8,5,13,7,9,2,10,6,5,2,2,13,4,12,10,5,8,11,12,15,8,9,12,8,10,5,2,14,12,17,8,4,2,2],"theo":[7,22,12,14,12,14,18,5,20,9,6,2,4,13,15,18,11,2,16,13,17,12,11,14,10,15,9,10,11,15,18,16,7,5,2,2],"luna":[13,9,19,18,13,20,10,15,10,5,2,2,3,2,2,2,2,12,5,23,15,10,12,13,16,9,16,9,9,12,9,13,7,9,2,2],"kai":[3,5,21,11,2,2,11,2,7,24,13,4,2,15,15,10,4,10,23,14,3,6,7,2,2,2,2,2,2,2,2,2,2,2,2,2]}
 let tuning=true,showAllVoices=false
 const accents=['General American','Canadian English','Southern British English','Scottish English','Irish English','Australian English','New Zealand English','Indian English','Nigerian English','South African English','Tehran Persian','Mexican Spanish','Castilian Spanish','Québec French','Parisian French']
 const tones=['Conversational','Warm and reassuring','Calm and measured','Curious','Documentary','Authoritative','Academic','Playful','Energetic','Dramatic','Reflective','Deadpan']
@@ -1715,17 +1826,17 @@ function voiceView(){
  const modes=[['natural','Auto','Choose for me'],['match','Previous','Match previous narrator'],['custom','Custom','Describe a voice'],['silent','Off','No narration']]
  const choices=modes.map(([k,text,title])=>'<button type="button" title="'+title+'" aria-label="'+title+'" aria-pressed="'+(p.voice===k)+'" data-voice="'+k+'">'+text+'</button>').join('')
  const header='<div role="group" aria-label="Narration options" class="narration-options">'+choices+'</div>'
- const names=more?list:list.indexOf(p.voice)>=3?[p.voice,...list.slice(0,2)]:list.slice(0,3)
- const samples='<div class="voices">'+names.map(k=>
+ const names=more?list:list.indexOf(p.voice)>=3?[p.voice,...list.slice(0,3)]:list.slice(0,4)
+ const samples=names.map(k=>
   '<div><button class="play" data-play="'+k+'" aria-label="Play '+labels[k]+'" aria-pressed="false">'+glyph('play')+'</button>'+
   '<button data-voice="'+k+'" aria-label="Select '+labels[k]+'" aria-pressed="'+(p.voice===k)+'">'+
   '<span class="envelope" aria-hidden="true">'+envelopes[k].map((h,n)=>'<i style="height:'+h+'px;animation-delay:-'+(n*193%790)+'ms"></i>').join('')+'</span>'+
   '<strong>'+labels[k]+'</strong><small>'+namedVoices[k].tag+'</small>'+
-  (p.voice===k?glyph('yes'):'')+'</button></div>').join('')+'</div>'
+  (p.voice===k?glyph('yes'):'')+'</button></div>').join('')
  const moreButton='<button class="quiet" id="more-voices" aria-expanded="'+more+'">'+
   (more?'Show fewer voices':'All '+list.length+' voices')+chevron+'</button>'
  const modeNote={match:'Use the previous narrator if available.',silent:'No narration. Select a voice to turn it back on.'}
- return samples+moreButton+header+(p.voice==='custom'?manualField('customVoice','Describe a voice','A warm, low voice with a slow, thoughtful delivery…'):
+ return '<div class="voice-list"><div class="voices">'+samples+moreButton+'</div></div>'+header+(p.voice==='custom'?manualField('customVoice','Describe a voice','A warm, low voice with a slow, thoughtful delivery…'):
    modeNote[p.voice]?'<p class="mini">'+modeNote[p.voice]+'</p>':'')+
   (p.voice==='silent'?'':'<details id="tuning" '+(tuning?'open':'')+'><summary>Fine-tune voice'+chevron+'</summary><div class="stack">'+
   grid(wordPicker('accent','Accent'),wordPicker('tone','Tone'))+
@@ -1739,8 +1850,9 @@ function bindVoice(){
  $('#more-voices').onclick=()=>{
   stop()
   showAllVoices=$('#more-voices').getAttribute('aria-expanded')!=='true'
+  const visible=$$('.voices>div').filter(row=>row.offsetWidth).length
   render()
-  focusControl(showAllVoices?$('.voices>div:nth-child(4) .play'):$('#more-voices'))
+  focusControl(showAllVoices?$$('.voices .play')[visible]:$('#more-voices'))
  }
  if($('#tuning'))$('#tuning').ontoggle=e=>{if(e.target.isConnected)tuning=e.target.open}
  if($('#pick-accent'))$('#pick-accent').onclick=()=>pickWords('accent','Accent',accents)
@@ -1751,15 +1863,191 @@ function videoView(){return grid(fld('framing','Aspect ratio'),fld('resolution',
  fld('bitrate','Video bitrate')+fld('captions','Captions')+
  fld('renderNote','Custom picture & export settings','Specify lenses, transitions, motion, container, custom dimensions or caption styling.','area')+
  '<p>These are production targets. ChatGPT checks the actual export and flags any limits.</p>'}
-function agentsView(){
- return fld('mode','Team setup')+'<p>One creative lead makes decisions by default. Roles give ChatGPT specific responsibilities. Separate agents depend on the tools available in your chat.</p>'+
- (p.mode==='Creative lead'?'':roles.map((r,i)=>'<div class="box"><div class="row"><input data-role="active" data-i="'+i+'" type="checkbox" aria-label="Enable role '+(i+1)+'" '+(r.active?'checked':'')+'><input data-role="name" aria-label="Role name" maxlength="60" class="fill" data-i="'+i+'" value="'+esc(r.name)+'"><button class="flat" data-remove="'+i+'">Remove</button></div><textarea aria-label="Assignment" data-i="'+i+'" data-role="task" maxlength="350">'+esc(r.task)+'</textarea><button data-run="'+i+'">'+('Review assignment')+'</button></div>').join('')+'<button id="add">+ Add role</button>')+
- fld('teamNote','How should they work?','Suggest alternatives, challenge weak ideas, or work as a single creative team.','area')+
- grid(fld('passes','Review passes'),fld('retries','Production retries'))
+function segments(id,label,items,selected){
+ return '<div class="segments" id="'+id+'" role="group" aria-label="'+label+'">'+
+  items.map(([value,title,svg])=>'<button data-choice="'+value+'" aria-pressed="'+(value===selected)+'">'+svg+title+'</button>').join('')+'</div>'
 }
+function planRow(id,label,value,symbol){
+ const mark=symbol==='globe'?icon('M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2ZM2 12H22M12 2Q4 12 12 22Q20 12 12 2Z'):glyph(symbol)
+ return '<button id="'+id+'" class="plan-row" aria-haspopup="dialog">'+mark+'<span>'+label+'</span><strong>'+esc(value)+'</strong>'+chevron+'</button>'
+}
+function counter(key,label){
+ const [min,max]=ranges[key]
+ function step(n,verb,symbol){
+  return '<button data-step="'+n+'" aria-label="'+verb+' '+label.toLowerCase()+'" '+(p[key]+n<min||p[key]+n>max?'disabled':'')+'>'+symbol+'</button>'
+ }
+ return '<div class="counter" data-counter="'+key+'"><span>'+label+'</span><div class="stepper">'+
+  step(-1,'Decrease',icon('M5 12H19'))+'<output aria-label="'+label+'">'+p[key]+'</output>'+step(1,'Increase',glyph('plus'))+'</div></div>'
+}
+function agentsView(){
+ const selected=roles.filter(r=>r.active).map(r=>r.name)
+ const modes=[['Creative lead','One lead',glyph('person')],['Pick roles','Pick roles',glyph('team')],['Custom team','Custom',glyph('plus')]]
+ return '<div class="plan">'+segments('pick-mode','Team setup',modes,p.mode)+
+  (p.mode==='Creative lead'?'':planRow('team-roles','Roles',selected.join(', ')||'Choose roles','team'))+
+  planRow('team-notes','Direction',p.teamNote||'Add notes','pencil')+
+  '<div class="plan-counts">'+counter('passes','Review passes')+counter('retries','Retries')+'</div></div>'
+}
+function applyPlan(changes,focus){
+ Object.assign(p,changes)
+ if(sheet.open)sheet.close()
+ edited();render();focusControl($(focus))
+}
+function teamNotes(){
+ showSheet('Team direction','<div class="fl-free"><label><textarea id="team-note" rows="3" aria-label="Team notes" maxlength="'+texts.teamNote+'" placeholder="How should the team work?">'+esc(p.teamNote)+'</textarea></label>'+microphone('team-note','team notes')+'</div><button id="save-note" class="primary">Done</button>',{symbol:'pencil'})
+ const input=$('#team-note')
+ sheet.querySelector('[data-dictate]').onclick=()=>dictate(input)
+ $('#save-note').onclick=()=>applyPlan({teamNote:input.value.trim()},'#team-notes')
+ input.focus()
+}
+// Keep the roster local until confirmed, including edits to individual assignments.
+function chooseRoles(mode){
+ const draft=roles.map(r=>({...r}))
+ function apply(index){
+  roles=draft
+  applyPlan({mode,roles:JSON.stringify(roles)},'#team-roles')
+  if(index!==undefined)reviewFor('role-'+index)
+ }
+ function listRoles(){
+  showSheet('Team roles','<div id="role-list">'+draft.map((r,i)=>'<div class="role-line"><label>'+
+   '<input type="checkbox" data-enable="'+i+'" '+(r.active?'checked':'')+'>'+esc(r.name)+'</label>'+
+   '<button class="quiet" data-edit-role="'+i+'" aria-label="Edit '+esc(r.name)+'">'+glyph('pencil')+'</button></div>').join('')+'</div>'+
+   '<button id="new-role" class="quiet" '+(draft.length>=12?'disabled':'')+'>'+glyph('plus')+'Add role</button>'+
+   '<button class="primary" id="use-team">Use team</button>',{symbol:'team'})
+  const sync=()=>{$('#use-team').disabled=!draft.some(r=>r.active)}
+  for(const input of $$('[data-enable]'))input.onchange=()=>{draft[+input.dataset.enable].active=input.checked;sync()}
+  for(const b of $$('[data-edit-role]'))b.onclick=()=>editRole(+b.dataset.editRole)
+  $('#new-role').onclick=()=>editRole(draft.length)
+  $('#use-team').onclick=()=>apply()
+  sync()
+ }
+ function editRole(i){
+  const current=draft[i]
+  const allowReview=!editSession
+  showSheet(current?'Edit role':'Add role','<label>Role<input id="role-name" maxlength="60" placeholder="Fact checker" value="'+esc(current?.name)+'"></label>'+
+   '<label>Assignment<textarea id="role-task" rows="3" maxlength="350" placeholder="Check each claim against its source.">'+esc(current?.task)+'</textarea></label>'+
+   '<small id="role-error" role="alert"></small>'+
+   (allowReview?'<button id="review-role">'+glyph('eye')+'Review assignment</button>':'')+
+   '<div class="fl-line">'+(current?'<button class="flat" id="remove-role">Remove role</button>':'')+'<button class="primary fill" id="save-role">Done</button></div>',{back:listRoles})
+  const name=$('#role-name'),task=$('#role-task')
+  function validate(){
+   const role={name:name.value.trim(),task:task.value.trim(),active:current?.active??true}
+   const next=draft.slice();next[i]=role
+   const tooLong=JSON.stringify(next).length>texts.roles
+   $('#role-error').textContent=tooLong?'Shorten the assignments to fit this team.':''
+   $('#save-role').disabled=!role.name||tooLong
+   if(allowReview)$('#review-role').disabled=!role.name||!role.task||tooLong
+   return role
+  }
+  name.oninput=task.oninput=validate
+  if(current)$('#remove-role').onclick=()=>{draft.splice(i,1);listRoles()}
+  $('#save-role').onclick=()=>{draft[i]=validate();listRoles();focusControl($('[data-edit-role="'+i+'"]'))}
+  if(allowReview)$('#review-role').onclick=()=>{draft[i]=validate();apply(i)}
+  validate()
+  if(!current)name.focus()
+ }
+ if(mode==='Custom team'&&p.mode!==mode&&draft.length<12)editRole(draft.length)
+ else listRoles()
+}
+function bindTeam(){
+ if(!$('#pick-mode'))return
+ for(const b of $$('#pick-mode button'))b.onclick=()=>{
+  const mode=b.dataset.choice
+  if(mode==='Creative lead')applyPlan({mode},'#pick-mode button')
+  else chooseRoles(mode)
+ }
+ if($('#team-roles'))$('#team-roles').onclick=()=>chooseRoles(p.mode)
+ $('#team-notes').onclick=teamNotes
+ for(const group of $$('[data-counter]')){
+  const k=group.dataset.counter,[min,max]=ranges[k]
+  const buttons=Array.from(group.querySelectorAll('button'))
+  for(const b of buttons)b.onclick=()=>{
+   p[k]=Math.min(max,Math.max(min,p[k]+Number(b.dataset.step)))
+   group.querySelector('output').textContent=p[k]
+   buttons[0].disabled=p[k]===min;buttons[1].disabled=p[k]===max
+   if(b.disabled)buttons[Number(p[k]===min)].focus({preventScroll:true})
+   edited()
+  }
+ }
+}
+const repeats=presets.cadence.filter(c=>c!=='Once'&&c!=='Manual')
+const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
 function scheduleView(){
- return '<p>Plan when ChatGPT should create a video. Choose a YouTube release time separately in Publish.</p>'+
- fld('cadence','Create video')+(p.cadence!=='Manual'?grid(fld('when','Date or timing','Friday at 9 AM'),fld('zone','Time zone'))+'<button id="schedule">'+('Review schedule')+'</button><p>Runs only after ChatGPT confirms a task. Publishing requires a separate review.</p>':'')
+ const choices=[['Manual','Manual',glyph('play')],['Once','Once',glyph('calendar')],['Repeat','Repeat',icon('M16 2L20 6L16 10M4 11V10A4 4 0 0 1 8 6H20M8 22L4 18L8 14M20 13V14A4 4 0 0 1 16 18H4')]]
+ const repeat=repeats.includes(p.cadence)
+ return '<div class="plan">'+segments('pick-cadence','Production schedule',choices,repeat?'Repeat':p.cadence)+
+  (p.cadence==='Manual'?'':(repeat?planRow('frequency','Frequency',p.cadence,'calendar'):'')+
+   planRow('set-time','When',p.when||'Set time','length')+planRow('pick-zone','Time zone',p.zone||tz,'globe')+
+   '<button id="schedule">Review schedule'+glyph('next')+'</button>')+'</div>'
+}
+function setCadence(value){
+ if(value===p.cadence)return
+ const compatible=['Daily','Weekdays'].includes(value)&&['Daily','Weekdays'].includes(p.cadence)
+ applyPlan({cadence:value,when:compatible?p.when:'',zone:p.zone||tz},'#pick-cadence [aria-pressed=true]')
+}
+function frequencyPicker(){
+ showSheet('Frequency','<div class="sheet-options">'+repeats.map(c=>
+  '<button data-repeat="'+c+'" aria-pressed="'+(c===p.cadence)+'">'+c+(c===p.cadence?tick:'')+'</button>').join('')+'</div>',{symbol:'calendar'})
+ for(const b of $$('[data-repeat]'))b.onclick=()=>{
+  sheet.close();setCadence(b.dataset.repeat);focusControl($('#frequency'))
+ }
+}
+// Only the existing "when" string is saved. Keep nonstandard and older schedules editable.
+function timePicker(){
+ const once=p.cadence==='Once',weekly=p.cadence==='Weekly',monthly=p.cadence==='Monthly',custom=p.cadence==='Custom'
+ const days=weekly?weekdays:monthly?Array.from({length:31},(_,n)=>'Day '+(n+1)):[]
+ const match=p.when.match(/^(?:(.+) · )?(\d{2}:\d{2})$/)
+ const known=once?/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(p.when):
+  match&&(days.length?days.includes(match[1]):!match[1])
+ let typed=p.when,native=known?p.when:''
+ function draw(free){
+  const [day,time]=days.length?native.split(' · '):['',native]
+  const dayGrid=days.length?'<div role="group" aria-label="Day" id="time-day">'+days.map((d,i)=>
+   '<button data-day="'+d+'" aria-label="'+d+'" title="'+d+'" aria-pressed="'+((day||days[0])===d)+'">'+
+   (weekly?d.slice(0,2):i+1)+'</button>').join('')+'</div>':''
+  const field=free?'<div class="typed-value"><input id="timing" type="text" aria-label="Timing" maxlength="'+texts.when+'" placeholder="'+(custom?'Every other Friday at 9 AM':'Friday at 9 AM')+'" value="'+esc(typed)+'">'+microphone('timing','timing')+'</div>':
+   dayGrid+'<label>'+(once?'Date and time':'Time')+'<input required id="timing" type="'+(once?'datetime-local':'time')+'" value="'+esc(time?.replace(' ','T'))+'"></label>'
+  showSheet('When','<div id="time-editor">'+field+'<small>'+esc(p.zone||tz)+'</small><div class="fl-line">'+
+   (custom?'':'<button class="quiet" id="time-mode">'+(free?'Use picker':'Type instead')+'</button>')+
+   '<button class="primary" id="time-save">Done</button></div></div>',{symbol:'length'})
+  const input=$('#timing'),save=$('#time-save')
+  const buttons=$$('#time-day button')
+  for(const b of buttons)b.onclick=()=>{
+   for(const option of buttons)option.setAttribute('aria-pressed',String(option===b))
+  }
+  const value=()=>free?input.value.trim():input.value?(days.length?$('#time-day [aria-pressed=true]').dataset.day+' · ':'')+input.value.replace('T',' '):''
+  input.oninput=()=>{save.disabled=!value()||!input.validity.valid}
+  input.oninput()
+  if(free)sheet.querySelector('[data-dictate]').onclick=()=>dictate(input)
+  if(!custom)$('#time-mode').onclick=()=>{
+   if(free)typed=value()
+   else native=value()
+   draw(!free)
+  }
+  save.onclick=()=>applyPlan({when:value()},'#set-time')
+  input.onkeydown=e=>{if(free&&!dictating&&!e.isComposing&&e.key==='Enter'){e.preventDefault();save.click()}}
+ }
+ draw(custom||!!p.when&&!known)
+}
+function bindSchedule(){
+ if(!$('#pick-cadence'))return
+ for(const b of $$('#pick-cadence button'))b.onclick=()=>{
+  if(b.dataset.choice==='Repeat'){
+   if(repeats.includes(p.cadence))frequencyPicker()
+   else setCadence('Weekly')
+  }else setCadence(b.dataset.choice)
+ }
+ if(!$('#schedule'))return
+ if($('#frequency'))$('#frequency').onclick=frequencyPicker
+ $('#set-time').onclick=timePicker
+ $('#pick-zone').onclick=()=>{
+  const zones=Intl.supportedValuesOf?.('timeZone')||[]
+  pickWords('zone','Time zone',[...new Set([p.zone,tz,'UTC',...zones].filter(Boolean))])
+ }
+ $('#schedule').onclick=()=>{
+  if(!p.when.trim())return timePicker()
+  if(!p.zone.trim())return $('#pick-zone').click()
+  reviewFor('schedule')
+ }
 }
 function jobsView(){
  if(checkingSession)return '<p role="status">Loading drafts…</p>'
@@ -1895,6 +2183,9 @@ function bindBriefActions(){
  })
  if(reviewing){
   $('#back').onclick=closeReview
+  if($('#edit-timing'))$('#edit-timing').onclick=()=>{
+   openPart='schedule';expanded=true;closeReview();focusControl($('#set-time')||$('#pick-cadence button'))
+  }
   if($('#as-text'))$('#as-text').onclick=editText
   for(const button of area.querySelectorAll('[data-edit]'))button.onclick=()=>startEdit(button.dataset.edit)
   return
@@ -2011,18 +2302,11 @@ function render(){
   else listen(active,true)
  }
  
- if(['format','scope','style','mode','cadence','visibility'].includes(k))render()
+ if(['format','scope','style','visibility'].includes(k))render()
  }}
  for(const b of $$('[data-voice]'))b.onclick=()=>{stop();p.voice=b.dataset.voice;edited();render();$('[data-voice="'+p.voice+'"]').focus({preventScroll:true})};
  for(const b of $$('[data-play]'))b.onclick=()=>toggleSample(b.dataset.play);playUI();
- for(const el of $$('[data-role]'))el.oninput=()=>{roles[Number(el.dataset.i)][el.dataset.role]=el.type==='checkbox'?el.checked:el.value;edited()};
- for(const b of $$('[data-remove]'))b.onclick=()=>{roles.splice(Number(b.dataset.remove),1);edited();render()};
- for(const b of $$('[data-run]'))b.onclick=()=>reviewFor('role-'+b.dataset.run)
- if($('#add'))$('#add').onclick=()=>{if(roles.length===12)return note('Up to 12 roles per project.');roles.push({name:'New role',task:'',active:true});edited();render()};
- if($('#schedule'))$('#schedule').onclick=guard(()=>{
-  if(!p.when.trim()||!p.zone.trim())throw Error('Add a time and time zone.')
-  reviewFor('schedule')
- })
+ bindTeam();bindSchedule()
  if(tab==='jobs')bindJobs()
 }
 /*UPLOAD*/

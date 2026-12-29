@@ -68,6 +68,7 @@ for(const output of [doc.text,page]){
 let total=0;
 for(const [k,values] of Object.entries(presets)){
  if(k==='voice')assert(source.includes('data-voice='))
+ else if(k==='mode'||k==='cadence')assert(source.includes("segments('pick-"+k+"'"),k+' choices missing in studio')
  else assert(source.includes("fld('"+k+"'"),k+' missing in studio');
  for(const value of values){
   assert(term(k,value).trim());

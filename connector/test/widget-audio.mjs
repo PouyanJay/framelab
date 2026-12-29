@@ -68,7 +68,9 @@ try {
   }
   assert(await child.evaluate(()=>[...document.querySelectorAll('.envelope')].every(el=>{
     const wave=el.getBoundingClientRect(),name=el.nextElementSibling.getBoundingClientRect()
-    return el.childElementCount===12 && wave.width>=36 && wave.width<=56 &&
+    const bars=[...el.children].filter(bar=>bar.offsetWidth>0)
+    return bars.length>=12 && wave.width>=44 && wave.width<el.parentElement.clientWidth &&
+      el.parentElement.querySelector('small').scrollWidth<=el.parentElement.querySelector('small').clientWidth &&
       wave.right<name.left && Math.abs(wave.y+wave.height/2-name.y-name.height/2)<2
   })))
   assert(await frame.locator('#tuning').evaluate(el=>el.open))
@@ -159,6 +161,22 @@ try {
   })
   await frame.getByText('Draft unavailable',{exact:true}).waitFor({timeout:3500})
   assert.equal(await page.evaluate(()=>messages.length),1)
+  await press('Close')
+  await page.evaluate(()=>{
+    const id='29c55d40-06fc-4767-90a3-66707671747f'
+    window.job={id,state:'draft',topic:'Production test',intent:'schedule',
+      preferences:{cadence:'Weekly',when:'Friday · 09:30',zone:'America/Vancouver'}}
+    document.querySelector('iframe').contentWindow.postMessage({jsonrpc:'2.0',method:'openai/notifications/navigate',
+      params:{url:'/brief/'+id}},'*')
+  })
+  await frame.getByText('Review schedule',{exact:true}).waitFor({timeout:3500})
+  const timing='Weekly · Friday · 09:30 · America/Vancouver'
+  assert.ok((await frame.locator('#brief-review').innerText()).includes(timing))
+  assert.equal(await page.evaluate(()=>messages.length),1)
+  await press('Request schedule')
+  await frame.locator('#send:disabled').waitFor({timeout:3500})
+  const request=await page.evaluate(()=>messages.at(-1).content[0].text)
+  assert.ok(request.includes(timing) && request.includes('No uploads.'))
   console.log('PASS current chat, one-time edits, no automatic sends, saved deep link, stale link, host rejection')
   assert.deepEqual(errors, [])
   console.log(

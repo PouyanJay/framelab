@@ -31,6 +31,8 @@ FrameLab is a free video workspace for ChatGPT. Start with a question, a line of
 5. Open **More settings → Length** for presets and **Custom length**. Choose the audience, languages, extras and sound. Under **Video**, choose 9:16, 1080p and 60 fps. Resolve conflicts and select **Review package**.
 6. Inside ChatGPT, select **Build in this chat**. On the connected website, use **Continue in ChatGPT** first. This saves a private draft and opens it in the same FrameLab account. The independent private Studio and the offline design preview cannot send to the connector.
 
+Under **More settings**, **Creative team** lets you assign roles, add notes and set review and retry limits. **Production schedule** starts on **Manual**. Choose **Once** or **Repeat**, set the time and time zone, then select **Review schedule**. A task starts only after ChatGPT confirms it. Manage YouTube release timing separately in **Publish**.
+
 Dictation uses your browser’s speech service where available. Tap the microphone, stop to review, then check to insert the words or cancel to discard them. Inserting text leaves it editable. You can also use your keyboard’s microphone.
 
 Select a pencil in **Review package** to edit a section. **Done** updates the brief and **Cancel** restores it. Inside ChatGPT, **Edit as text** changes only the outgoing message. Enter in the main idea box opens the review. Shift+Enter adds a line. Sending always takes a separate action.
