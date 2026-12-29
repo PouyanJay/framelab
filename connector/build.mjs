@@ -1,5 +1,6 @@
 import { build } from 'esbuild'
 import { buildWidget } from './widget.mjs'
+import { html } from '../studio/worker/server.mjs'
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { ORIGIN, VERSION } from './config.mjs'
 
@@ -101,6 +102,33 @@ writeFileSync(
 )
 
 if (vercel) {
+  // Preview deployments intentionally reject API requests. Render the same Brief
+  // with public samples and a read-only fixture, without provisioning a database.
+  if (process.env.VERCEL_ENV === 'preview') {
+    const source = (name) => readFileSync('../studio/worker/' + name, 'utf8')
+    const preview = source('panel.html')
+      .replace('<title>', `<meta name="robots" content="noindex">
+        <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+        <title>Preview · `)
+      .replace('From an idea to a video.', 'Design preview · No account or uploads')
+      .replace(/async function call\([\s\S]*?function setup\(/, `async function call(name){
+        if(name==='show_studio')return {preferences:{},tab:'brief'}
+        if(name==='list_jobs')return {jobs:[]}
+        throw Error('Saving is unavailable in this preview.')
+      }
+      function setup(`)
+      .replace("if(web&&(checkingSession||!$('#login').hidden))", 'if(web)')
+      .replace('id="open-channel"', 'id="open-channel" disabled')
+      .replace('Manage existing videos in Studio', 'Channel access is off in preview')
+    if (preview.includes('fetch(') || !preview.includes('async function call(name){'))
+      throw Error('Check the offline Studio preview before building')
+    writeFileSync(staticDir + '/studio-preview.html', html(preview, source('creative.mjs'), true, {
+      art: source('banner.txt'),
+      sounds: source('voices.txt'),
+      upload: `function uploadView(){return ''}
+        function bindUpload(){if($('#jobSave'))$('#jobSave').disabled=true}`,
+    }))
+  }
   // Publish only the approved walkthrough and its English captions.
   cpSync('demo/index.html', staticDir + '/demo.html')
   for (const file of ['FrameLab-3.0.0-Walkthrough.mp4', 'captions.vtt'])
