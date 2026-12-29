@@ -16,8 +16,17 @@ try {
       return route.fulfill({
         contentType: 'text/html',
         body: `<script>
+      window.messages=[];window.fail=false;window.reads=[]
       addEventListener('message',({source:s,data:d})=>{
-        if(d.method==='ui/initialize') s.postMessage({jsonrpc:'2.0',id:d.id,result:{hostCapabilities:{}}},'*')
+        if(d.method==='ui/initialize') s.postMessage({jsonrpc:'2.0',id:d.id,result:{hostContext:{'openai/deepLink':window.link},hostCapabilities:{message:{text:{}}}}},'*')
+        if(d.method==='ui/message'){
+          window.messages.push(d.params)
+          s.postMessage({jsonrpc:'2.0',id:d.id,result:{isError:window.fail}},'*')
+        }
+        if(d.method==='tools/call'){
+          window.reads.push(d.params)
+          s.postMessage({jsonrpc:'2.0',id:d.id,result:{structuredContent:{jobs:window.job?[window.job]:[]}}},'*')
+        }
         if(d.method==='ui/notifications/initialized')s.postMessage({jsonrpc:'2.0',method:'ui/notifications/tool-result',params:{structuredContent:{preferences:{},tab:'voice'}}},'*')
       })
     </script><iframe src="https://example.net/widget" style="width:710px;height:800px"></iframe>`,
@@ -52,12 +61,13 @@ try {
   const child = page.frames()[1]
   const waitFor = async (fn) => child.waitForFunction(fn, null, { timeout: 3500 })
   const press = (name) => frame.getByRole('button', { name, exact: true }).click({ timeout: 3500 })
-  for (const name of ['Ellis', 'Mira', 'Reed']) {
+  await press('All 9 voices')
+  for (const name of ['Ellis','Mira','Iris','Miles','Nika','Theo','Luna','Kai','Reed']) {
     await press('Play ' + name)
     await waitFor(() => !basic && player?.buffer && ac.currentTime - startTime > 0.12)
   }
   assert(await child.evaluate(()=>[...document.querySelectorAll('.envelope')].every(el=>el.clientWidth>200)))
-  await frame.locator('#tuning summary').click()
+  assert(await frame.locator('#tuning').evaluate(el=>el.open))
   const adjust = (key) => frame.getByRole('slider', { name: key, exact: true }).press('ArrowRight')
   await adjust('Pitch')
   await waitFor(() => !basic && player?.playbackRate.value > 1)
@@ -84,20 +94,58 @@ try {
   for(const scheme of ['light','dark']){
     await page.emulateMedia({colorScheme:scheme})
     assert(await child.evaluate(()=>{
-      const label=getComputedStyle(document.querySelector('#label-voice'))
-      const value=getComputedStyle(document.querySelector('#pick-voice'))
+      const label=getComputedStyle(document.querySelector('#label-accent'))
+      const value=getComputedStyle(document.querySelector('#pick-accent'))
       return label.color!==value.color && parseFloat(value.fontSize)>parseFloat(label.fontSize)
     }))
   }
   await frame.locator('#idea').fill('Describe atmospheric drag at 30 fps.')
   await frame.getByText('Which frame rate should we use?').waitFor({timeout:3500})
   await frame.locator('[data-side="prompt"]').click()
-  await press('Preview brief')
+  await press('Review package')
   assert.match(await frame.locator('#brief-review').innerText(), /30 fps/)
-  assert.equal(await frame.getByRole('button', {name:'Create in ChatGPT'}).isVisible(), true)
+  assert.equal(await frame.getByRole('button', {name:'Build in this chat'}).isVisible(), true)
+  assert.equal(await page.evaluate(()=>messages.length),0)
+  await page.evaluate(()=>window.fail=true)
+  await press('Build in this chat')
+  await frame.getByText(/Delivery unconfirmed/).waitFor({timeout:3500})
+  assert.equal(await page.evaluate(()=>messages.length),1)
+  await page.evaluate(()=>window.fail=false)
+  await press('Edit as text')
+  await frame.locator('#raw-brief').fill('One-time message')
+  await frame.locator('#raw-use').click()
+  await frame.locator('#send:disabled').waitFor({timeout:3500})
+  assert.equal(await page.evaluate(()=>messages.at(-1).content[0].text),'One-time message')
+  const id='b8e23858-b985-4837-a4f7-0f6798e5dfce'
+  await page.addInitScript(id=>{
+    window.job={id,topic:'Follow the last raindrop',state:'draft',intent:'build',
+      preferences:{voice:'iris',tone:'Warm',palette:'Custom — #AAAAAA 70%, #000000 30%'}}
+    window.link={url:'/brief/'+id}
+  },id)
+  await page.reload()
+  await frame.getByText('Follow the last raindrop',{exact:true}).waitFor({timeout:3500})
+  assert.deepEqual(await page.evaluate(()=>reads),[{name:'list_jobs',arguments:{id}}])
+  assert.equal(await page.evaluate(()=>messages.length),0)
+  await frame.locator('#review-title').press('Control+Enter')
+  assert.equal(await page.evaluate(()=>messages.length),0)
+  await press('Build in this chat')
+  await frame.locator('#send:disabled').waitFor({timeout:3500})
+  const delivered=await page.evaluate(()=>messages)
+  assert.equal(delivered.length,1)
+  assert.equal(delivered[0].role,'user')
+  const message=delivered[0].content[0].text
+  for(const word of ['Follow the last raindrop','Iris','Warm','#AAAAAA 70%','Do not upload or publish.'])assert.ok(message.includes(word),word)
+  await page.evaluate(()=>{
+    window.job=null
+    document.querySelector('iframe').contentWindow.postMessage({jsonrpc:'2.0',method:'openai/notifications/navigate',
+        params:{url:'/brief/10000000-0000-4000-8000-000000000000'}},'*')
+  })
+  await frame.getByText('Draft unavailable',{exact:true}).waitFor({timeout:3500})
+  assert.equal(await page.evaluate(()=>messages.length),1)
+  console.log('PASS current chat, one-time edits, no automatic sends, saved deep link, stale link, host rejection')
   assert.deepEqual(errors, [])
   console.log(
-    'PASS three embedded voices, independent pitch, timing, gain boost and stop with blob playback disabled',
+    'PASS nine embedded voices, independent pitch, timing, gain boost and stop with blob playback disabled',
   )
 } finally {
   await browser.close()

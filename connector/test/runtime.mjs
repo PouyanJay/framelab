@@ -9,6 +9,7 @@ export async function runtime() {
     REVIEW_KEY_SHA256: hash(key),
     REVIEW_UNTIL: String(Math.floor(Date.now() / 1000) + 3600),
     OPENAI_CHALLENGE: 'test-only',
+    FRAMELAB_PLUGIN_ID: 'plugin_framelab_fixture',
     YOUTUBE_CLIENT_ID: '99999-example.apps.googleusercontent.com',
   }
   if (process.env.DEPLOY_TARGET === 'vercel') {

@@ -22,6 +22,14 @@ npm run test:browser
 
 The browser test can use an existing Chromium binary via `CHROME_BIN`. It runs against a local worker with virtual passkeys. It verifies mobile sign-up, sign-out, desktop sign-in and consent. External destinations are blocked. The OAuth test runs against temporary D1 and KV stores, including a simulated ChatGPT callback. The test harness is separate from the published worker.
 
+## Continue a brief in ChatGPT
+
+The Vercel connector advertises the [global entry point](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#global-entrypoint) on `show_studio`. Set `FRAMELAB_PLUGIN_ID` to this connector’s registered ChatGPT plugin ID for the target environment. Leave it unset for a disconnected workspace. Keep private preview IDs out of public deployments. Refresh the plugin tool list and verify that the sidebar opens before enabling a public link.
+
+**Continue in ChatGPT** creates a private snapshot in the signed-in studio. The URL contains a random draft ID. FrameLab requests just that record with the current account’s OAuth connection. A missing, edited or inaccessible draft stops the handoff. Only the user’s confirmation inside the panel sends a message to the conversation. Named voices and color proportions are production instructions. ChatGPT’s available tools determine what can be rendered.
+
+Verify the real connection using one sample topic on web and mobile. Check that it opens the exact draft, that opening sends nothing, and that one click posts one request. The Vercel design preview simulates both steps locally and has no connection to the database or ChatGPT.
+
 ## Deploy on Vercel
 
 Import [PouyanJay/framelab](https://github.com/PouyanJay/framelab) as its own Vercel project named `framelab`. Use `main` and the repository root (`./`). Select **Other** for the framework and Node.js 24. The [root configuration](../vercel.json) runs the install and build, serves only the generated public directory, and routes dynamic requests to [one function](../api/framelab.js). Do not deploy the repository as a static site.

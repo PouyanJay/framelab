@@ -110,7 +110,18 @@ if (vercel) {
       .replace('<title>', `<meta name="robots" content="noindex">
         <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
         <title>Preview · `)
-      .replace('From an idea to a video.', 'Design preview · No account or uploads')
+      .replace('From an idea to a video.', 'Design preview · Simulated ChatGPT handoff')
+      .replace(/const canContinue=.*/, 'const canContinue=true')
+      .replace(/function actionNote\(\)\{[\s\S]*?async function continueInChat\(/, `function actionNote(){
+        return chatView?'ChatGPT preview. The next click is a simulation. Nothing is sent.':'Preview the next step here. Nothing is saved or sent to ChatGPT.'
+      }
+      async function continueInChat(`)
+      .replace(/async function continueInChat\([\s\S]*?const uuid=/, `async function send(){
+        if(!chatView){chatView=true;render();focusControl($('#review-title'));return}
+        if(sheet.open)sheet.close()
+        showSheet('End of preview','<p>In a connected chat, this step sends the reviewed request to ChatGPT. This demo keeps everything in this tab.</p>')
+      }
+      const uuid=`)
       .replace(/async function call\([\s\S]*?function setup\(/, `async function call(name){
         if(name==='show_studio')return {preferences:{},tab:'brief'}
         if(name==='list_jobs')return {jobs:[]}
@@ -120,7 +131,8 @@ if (vercel) {
       .replace("if(web&&(checkingSession||!$('#login').hidden))", 'if(web)')
       .replace('id="open-channel"', 'id="open-channel" disabled')
       .replace('Manage existing videos in Studio', 'Channel access is off in preview')
-    if (preview.includes('fetch(') || !preview.includes('async function call(name){'))
+    if (preview.includes('fetch(') || preview.includes('location.assign(url.href)') ||
+        !preview.includes('End of preview') || !preview.includes('async function call(name){'))
       throw Error('Check the offline Studio preview before building')
     writeFileSync(staticDir + '/studio-preview.html', html(preview, source('creative.mjs'), true, {
       art: source('banner.txt'),
@@ -137,7 +149,7 @@ if (vercel) {
   const media = staticDir + '/samples'
   mkdirSync(media, { recursive: true })
   const samples = JSON.parse(readFileSync('../studio/worker/voices.txt', 'utf8'))
-  for (const name of ['ellis', 'mira', 'reed']) {
+  for (const name of Object.keys(samples)) {
     writeFileSync(media + '/' + name + '.mp3', Buffer.from(samples[name], 'base64'))
   }
   writeFileSync(

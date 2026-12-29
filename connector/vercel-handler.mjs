@@ -51,6 +51,7 @@ export default {
       return await dispatch(request, {
         ...db,
         ASSETS: { fetch: () => fail(404) },
+        FRAMELAB_PLUGIN_ID: process.env.FRAMELAB_PLUGIN_ID,
         REVIEW_KEY_SHA256,
         REVIEW_UNTIL,
         OPENAI_CHALLENGE,

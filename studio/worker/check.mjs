@@ -67,7 +67,8 @@ for(const output of [doc.text,page]){
 // Every choice must round-trip through the same settings schema as the chat tool.
 let total=0;
 for(const [k,values] of Object.entries(presets)){
- assert(source.includes("fld('"+k+"'"),k+' missing in studio');
+ if(k==='voice')assert(source.includes('data-voice='))
+ else assert(source.includes("fld('"+k+"'"),k+' missing in studio');
  for(const value of values){
   assert(term(k,value).trim());
   assert.equal(choices({[k]:value})[k],value); total++;
@@ -82,6 +83,18 @@ assert.equal((await ok('show_studio',{},'other')).preferences.format,'explainer'
 assert((await ok('production_context')).brief.includes(namedVoices.mira.id));
 assert((await ok('production_context')).brief.includes('9:16'));
 await bad('save_preferences',{voice:'invalid'});await bad('save_preferences',{topic:'store'});await bad('save_preferences',{style:'custom'},null);
+// Website handoffs are private and expire on the first revision.
+await bad('create_job',{topic:'Video',intent:'build'})
+await bad('create_job',{topic:'Video',intent:'invalid'},'owner',true)
+const linked=(await ok('create_job',{topic:'Video',intent:'build',voice:'kai'},'owner',true)).job
+assert.deepEqual((await ok('list_jobs',{id:linked.id},'other')).jobs,[])
+const one=async()=>(await ok('list_jobs',{id:linked.id})).jobs[0]
+assert.equal((await one()).intent,'build')
+assert.equal((await one()).preferences.voice,'kai')
+const revision=(await ok('update_job',{id:linked.id,updated:linked.updated,topic:'New video'})).job
+assert.equal((await one()).intent,undefined)
+await ok('remove_job',{id:revision.id,updated:revision.updated})
+assert.equal(await one(),undefined)
 await bad('save_preferences',{rate:1.555});await bad('save_preferences',{roles:'{}'});await bad('create_job');
 await ok('reset_preferences');assert.equal((await ok('production_context')).preferences.voice,'natural');
 const j=(await ok('create_job',{topic:'How to see sound',title:'Waves'})).job;

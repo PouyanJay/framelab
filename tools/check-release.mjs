@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+import { namedVoices } from "../studio/worker/creative.mjs";
 import { serve } from "../studio/worker/server.mjs";
 
 const file = (path) => new URL("../" + path, import.meta.url);
@@ -96,8 +97,8 @@ const studio = await invoke("show_studio", { topic: "A city in the rain", tab: "
 assert.equal(studio.tab, "voice");
 assert.match(studio.topic, /rain/);
 const sounds = JSON.parse(assets.sounds);
-assert.deepEqual(Object.keys(sounds).sort(), ["ellis", "mira", "reed"]);
-assert.equal(new Set(Object.values(sounds)).size, 3);
+assert.deepEqual(Object.keys(sounds).sort(), Object.keys(namedVoices).sort());
+assert.equal(new Set(Object.values(sounds)).size, 9);
 const resource = tools.find(t => t.name === "show_studio")._meta.ui.resourceUri;
 const widget = (await rpc("resources/read", { uri: resource })).contents[0];
 for (const sound of Object.values(sounds)) assert(widget.text.includes(sound));

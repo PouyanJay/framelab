@@ -169,6 +169,7 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.equal(widget.uri, tools.find((tool) => tool.name === 'show_studio')._meta.ui.resourceUri)
   assert.equal(widget.mimeType, 'text/html;profile=mcp-app')
   if (process.env.DEPLOY_TARGET === 'vercel') {
+    assert.deepEqual(tools.find(t=>t.name==='show_studio')._meta['openai/ui'],{entrypoints:[{type:'global'}]})
     assert(Buffer.byteLength(widget.text) < 4096)
     assert.deepEqual(widget._meta.ui.csp, { connectDomains: [ORIGIN], resourceDomains: [ORIGIN] })
     const referenced = [

@@ -261,6 +261,7 @@ async function callStudio(req, env, owner, web) {
   const json = await response()
   for (const tool of json.result.tools) {
     if (hosted && tool.name === 'show_studio') {
+      tool._meta['openai/ui'] = { entrypoints: [{ type: 'global' }] }
       tool._meta.ui.resourceUri = widgetURI
       tool._meta['openai/outputTemplate'] = widgetURI
       tool.description =
@@ -317,7 +318,7 @@ async function app(req, env) {
       /^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(env.YOUTUBE_CLIENT_ID || '')
         ? env.YOUTUBE_CLIENT_ID
         : ''
-    return new Response(html(panel, logic, true, { ...assets, clientId }), {
+    return new Response(html(panel, logic, true, { ...assets, clientId, pluginId: env.FRAMELAB_PLUGIN_ID }), {
       headers: { 'Content-Type': 'text/html; charset=utf-8' },
     })
   }

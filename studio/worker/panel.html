@@ -315,7 +315,6 @@ nav button[aria-pressed=true],.web nav button[aria-pressed=true]{background:none
 }
 /* A sample button never selects a voice. Only the active sample animates. */
 .voices{grid-template-columns:minmax(0,1fr);gap:0}
-.voices+.setting-row{border-top:0}
 .voices>div{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:15px;border-bottom:1px solid var(--line)}
 .voices button.play,.mic-strip button{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;height:44px;width:44px;min-height:44px;padding:0}
 .voices .play svg{width:22px;height:22px}
@@ -389,6 +388,72 @@ nav button[aria-pressed=true],.web nav button[aria-pressed=true]{background:none
 @media(max-width:380px){#preview svg{display:none}#send{font-size:.81rem}}
 @media(max-width:345px){#back span{display:none}}
 
+.narration-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:var(--well);padding:4px;border-radius:14px}
+.narration-options button{font-size:.88rem;padding:4px 0;min-height:42px;border:1px solid transparent;background:none;color:var(--muted)}
+.narration-options button[aria-pressed=true],.narration-options button:hover{background:var(--bg);border-color:var(--line);color:var(--fg)}
+.narration-options button[aria-pressed=true]{color:var(--accent)}
+.narration-options+p{margin:-4px 2px 0}
+#more-voices,#more-looks{justify-content:center;gap:7px;min-height:44px;color:var(--fg)}
+:is(#more-voices,#more-looks)[aria-expanded=true] svg{transform:rotate(180deg)}
+#tuning>summary{font-size:1.05rem;font-weight:600}
+.import-row{display:grid;gap:6px;text-align:center}
+.import-row small{line-height:1.4}
+.import-row input[hidden]{display:none}
+#import-visual,#design-colors,#add-color,.ratio-opt{display:flex;align-items:center;justify-content:center;gap:9px}
+#import-visual{border:1px dashed var(--muted);min-height:54px}
+.ratio-opt{justify-content:flex-start;color:var(--fg)}
+.ratio-opt input{width:20px;height:20px;accent-color:var(--accent)}
+#reference-preview,#designer{display:grid;gap:12px;min-width:0}
+#reference-preview>*{margin:0}
+.references,.color-legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.references canvas{max-width:calc(20% - 6px);max-height:68px;border-radius:7px;object-fit:contain}
+.color-band{display:flex;height:32px;border-radius:9px;overflow:hidden;outline:1px solid var(--line)}
+.color-legend{font-variant-numeric:tabular-nums;font-size:.81rem;column-gap:16px;color:var(--muted)}
+.color-legend span{display:inline-flex;gap:5px;align-items:center}
+.color-legend i{width:13px;height:13px;border:1px solid var(--line);border-radius:50%}
+.brief-row .color-legend{margin-top:12px}
+#fl-sheet:has(#designer){width:min(560px,96%)}
+.mix-row{display:grid;align-items:center;grid-template-columns:38px 86px minmax(25px,1fr) 72px 38px;gap:9px;min-height:53px}
+.mix-row input{min-width:0;font-size:.9rem;min-height:39px;padding:5px}
+.mix-row .hex{font-family:ui-monospace,monospace}
+.mix-row [aria-invalid=true]{border-color:var(--accent)}
+.mix-row input[type=color]{height:38px;cursor:pointer;padding:0;overflow:hidden;border-radius:10px}
+.mix-row [type=color]::-webkit-color-swatch-wrapper{padding:0}
+.mix-row [type=color]::-webkit-color-swatch{border:0}
+.mix-row input[type=range]{width:100%;padding:0;margin:0;accent-color:var(--accent)}
+.mix-row label{display:flex;align-items:center;gap:3px}
+.mix-row label input{text-align:center}
+.mix-row .quiet{padding:0;justify-content:center}
+#mix-error{margin:0;min-height:2.5em}
+@media(max-width:480px){
+ .mix-row{grid-template-columns:32px 75px minmax(20px,1fr) 56px 30px;gap:5px}
+ .mix-row input{font-size:.83rem;padding:2px}
+ #fl-sheet:has(#designer){padding:14px 10px}
+ #designer button{font-size:.84rem;padding-inline:6px}
+ .narration-options button{font-size:.78rem}
+}
+@media(max-width:339px){
+ .mix-row{grid-template-columns:34px 1fr 58px 34px;row-gap:0}
+ .mix-row input[type=range]{grid-area:2/1/3/-1}
+}
+:is(#more-voices,#more-looks) svg{width:17px;height:17px;flex:none}
+#preview.primary{background:var(--accent);color:var(--bg);border-color:transparent;min-height:48px}
+.web #preview.primary{color:#180b03}
+#preview.primary:hover{filter:brightness(1.08)}
+#topic-ideas:not([hidden]){display:grid;gap:5px}
+#topic-ideas [data-idea]{display:grid;gap:5px;text-align:left;padding:13px;border:1px solid var(--line);background:transparent}
+#topic-ideas [data-idea]:hover{background:var(--well)}
+#topic-ideas [data-idea] span,#topic-ideas small{font-size:.88rem;line-height:1.5;color:var(--muted)}
+#topic-ideas small{text-align:center}
+#research{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}
+#action-note{margin:0;line-height:1.5}
+#send:disabled{opacity:.65}
+@media(max-width:425px){.brief-bar #back span{display:none}.brief-bar #send{font-size:.9rem}}
+.mix-row label{flex-direction:row;min-width:0;position:relative;justify-content:flex-end}
+.mix-row label input{padding-right:16px;text-align:right;appearance:textfield;-moz-appearance:textfield}
+.mix-row label input::-webkit-inner-spin-button{appearance:none}
+.mix-row label span{pointer-events:none;position:absolute;right:4px}
+#fl-sheet #designer .mix-row button{width:100%;min-width:0;padding:0}
 </style></head>
 <body><main><header><div><h1>FrameLab</h1><p>From an idea to a video.</p></div></header>
 <nav aria-label="Studio"></nav><nav id="publish-nav" aria-label="YouTube" hidden></nav><section id="screen"></section>
@@ -416,7 +481,13 @@ async function call(name,args={}){
  const params={name,arguments:args};let result;
  if(web){
  const req=await fetch('/actions',{method:'POST',headers:{'content-type':'application/json','X-Frame-Request':'1'},body:JSON.stringify({method:'tools/call',jsonrpc:'2.0',id:++seq,params})});
- if(!req.ok)throw Error('Sign in to the FrameLab workspace first.');result=(await req.json()).result;
+ if(req.status===401){
+  $('#login').hidden=false
+  if(reviewing)render()
+  throw Error('Sign in to the FrameLab workspace first.')
+ }
+ if(!req.ok)throw Error('FrameLab could not complete this request. Try again.')
+ result=(await req.json()).result;
  }else result=ready?await rpc('tools/call',params):await window.openai?.callTool?.(name,args);
  if(!result?.structuredContent||result.isError)throw Error(result?.content?.[0]?.text||'Could not confirm. Refresh before retrying.');
  return result.structuredContent
@@ -429,23 +500,116 @@ function onHost(e){
  if(web||e.source!==parent||e.data?.jsonrpc!=='2.0')return;const d=e.data;
  if(pending.has(d.id)){const cb=pending.get(d.id);pending.delete(d.id);return d.error?cb.reject(Error(d.error.message)):cb.resolve(d.result)}
  if(d.method==='ui/notifications/tool-result')setup(d.params?.structuredContent);
- if(d.method==='ui/notifications/host-context-changed')ctx(d.params);
+ if(d.method==='ui/notifications/host-context-changed'){ctx(d.params);navigateDraft(d.params?.['openai/deepLink']?.url)}
+ if(d.method==='openai/notifications/navigate')navigateDraft(d.params?.url)
  if(d.method==='ui/resource-teardown'){stopDictation();stop();parent.postMessage({jsonrpc:'2.0',id:d.id,result:{}},'*')}
 }
 function targets(){if(p.mode!=='Creative lead'||p.roles)p.roles=JSON.stringify(roles);return choices(p)}
 function promptText(discuss=false){return (discuss?'Help me refine this idea in conversation. Ask one useful question at a time and wait to produce anything until I say go. Treat the following as draft notes.\n\n':'')+makeBrief(targets(),topic,{discuss})}
-function manualCopy(text){
- showSheet('Copy manually','<p>'+(web?'Paste this message into ChatGPT.':'If nothing arrived in chat, copy and send this message.')+'</p><textarea readonly id="manual-copy" rows="10" aria-label="Message to copy"></textarea>')
- const field=$('#manual-copy');field.value=text;field.focus();field.select()
+// The web page saves a private snapshot. Only an explicit action inside the host can post it.
+const pluginId=/*PLUGIN*/""
+const canContinue=/^plugin_[a-zA-Z0-9_-]{1,120}$/.test(pluginId)
+let chatView=!web
+const connectNote='This studio can review the package. To send it, open the connected FrameLab studio in ChatGPT.'
+let intent='build',sent=false,sending=false,loadingDraft=false,activePath='',loadNumber=0
+const actionName=()=>({build:'Build in this chat',research:'Research in this chat',refine:'Refine in this chat',schedule:'Request schedule'}[intent]||'Run assignment')
+function outgoing(){
+ if(intent==='research')return 'Research topic ideas for this project.\n\n'+researchSections().map(r=>[r.label,r.value,r.detail].filter(Boolean).join('\n')).join('\n\n')
+ if(intent==='refine')return promptText(true)
+ if(intent==='schedule')return 'Set up a ChatGPT task for this production. '+p.cadence+' · '+p.when+' · '+p.zone+'. Confirm scheduling only after it succeeds. No uploads.\n'+promptText()
+ if(intent.startsWith('role-')){
+  const r=roles[Number(intent.slice(5))]
+  return 'Work only on this assignment as '+r.name+' — '+r.task+'\nUse the following production brief for context only.\n'+makeBrief({...targets(),mode:'Creative lead'},topic)
+ }
+ return promptText()
+}
+function researchSections(){
+ const [idea,output]=briefSections({...targets(),scope:'concept'},topic)
+ return [{...idea,value:topic.trim()||'Open to any original topic.'},{...output,detail:[
+  p.audience?'For '+p.audience:'',
+  'Suggest three distinct video topics. Give each a visual hook and a link to a credible source. Wait for my choice before production.'
+ ].filter(Boolean).join('\n')}]
+}
+function actionNote(){
+ if(web&&!canContinue)return connectNote
+ if(web)return 'Saves a private draft and opens it in ChatGPT. You choose when to send it.'
+ if(sent)return 'Sent to this chat. Follow the response here.'
+ if(intent==='research')return 'Ask ChatGPT for three sourced ideas. Production waits for your choice.'
+ if(intent==='refine')return 'Ask ChatGPT to refine the idea with you before production.'
+ if(intent==='schedule')return 'Request a task for '+p.cadence+' · '+p.when+' · '+p.zone+'. Check the confirmation in chat.'
+ if(intent.startsWith('role-'))return 'Run only the assignment for '+roles[Number(intent.slice(5))].name+'.'
+ return 'ChatGPT will work on this package with the tools available in this chat. Nothing publishes to YouTube.'
+}
+async function continueInChat(){
+ if(!canContinue)throw Error(connectNote)
+ if(checkingSession)throw Error('Checking your studio. Try again in a moment.')
+ // Never attach channel or release information to a production request.
+ const prefs=targets()
+ for(const k of [...jobFields,'category'])if(k!=='when')prefs[k]=defaults[k]
+ const {job}=await call('create_job',{...prefs,topic,intent})
+ if(!job?.id||!uuid.test(job.id))throw Error('Could not confirm this draft. Check your saved drafts.')
+ const url=new URL('https://chatgpt.com/plugins/'+pluginId+'/app/show_studio')
+ url.searchParams.set('path','/brief/'+job.id)
+ location.assign(url.href)
 }
 async function send(v){
+ if(sent||sending)return
+ sending=true
+ area.inert=true
  try{
- if(web){await navigator.clipboard.writeText(v);note('Copied. Paste into your FrameLab chat.');return}
- if(ready&&bridge?.message?.text){let r=await rpc('ui/message',{role:'user',content:[{type:'text',text:v}]});if(r?.isError)throw Error()}
- else if(window.openai?.sendFollowUpMessage)await window.openai.sendFollowUpMessage({prompt:v});else throw Error();
- note('Sent to ChatGPT.')
- }catch{manualCopy(v)}
+  if(web)return await continueInChat()
+  if(ready&&bridge?.message?.text){
+   const result=await rpc('ui/message',{role:'user',content:[{type:'text',text:v}]})
+   if(result?.isError)throw Error()
+  }else if(window.openai?.sendFollowUpMessage)await window.openai.sendFollowUpMessage({prompt:v})
+  else throw Error()
+  sent=true
+  if(sheet.open)sheet.close()
+  render()
+  note('Sent to this chat.')
+ }catch(error){
+  if(web)throw error
+  const warning='Delivery unconfirmed. Check the chat before trying again. Your package is still here.'
+  if(sheet.open&&$('#raw-status'))$('#raw-status').textContent=warning
+  else if($('#action-note'))$('#action-note').textContent=warning
+  else note(warning)
+ }finally{
+  sending=false;area.inert=false
+ }
 }
+const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i
+async function navigateDraft(path){
+ if(web||!path||path==='/'||path===activePath)return
+ const id=path.startsWith('/brief/')?path.slice(7):''
+ if(!uuid.test(id)){note('This link is invalid. Open the package again from FrameLab.');return}
+ if(guide||editSession||sheet.open||dictating||sending){note('Finish editing before opening a different draft.');return}
+ if(dirty&&!await ask('Leave your current edits and review the linked draft?'))return
+ const ticket=++loadNumber
+ interacted=true;activePath=path;loadingDraft=true;stop()
+ area.inert=true
+ note('Opening private draft…')
+ try{
+  const {jobs}=await call('list_jobs',{id})
+  if(ticket!==loadNumber)return
+  const j=jobs?.[0]
+  if(jobs?.length!==1||j?.id!==id||j.state!=='draft'||!j.intent)throw Error()
+  current=null;p=choices(j.preferences);adoptTopic(j.topic);hydrate()
+  dirty=false;tab='brief';sent=false;intent=j.intent
+  note('');openReview()
+ }catch{
+  if(ticket!==loadNumber)return
+  activePath=''
+  showSheet('Draft unavailable','<p>The draft may have changed, or you may be signed in to another studio. Reopen it from FrameLab with the same account.</p>')
+ }finally{
+  if(ticket===loadNumber){loadingDraft=false;area.inert=false}
+ }
+}
+function reviewFor(kind){
+ if(kind!=='research'&&!validateBrief())return
+ chatView=!web;intent=kind;sent=false;openReview()
+}
+
+
 const grid=(...rows)=>'<div class="grid">'+rows.join('')+'</div>',more=(title,...rows)=>'<details><summary>'+title+'</summary><div class="stack">'+rows.join('')+'</div></details>';
 const units={rate:'×',pitch:' st',gain:' dB',pause:' s',emotion:'%',loudness:' LUFS',audioRate:' kbps',bitrate:' Mbps'},num=k=>k==='bitrate'&&!p[k]?'Auto':p[k]+(units[k]||'');
 // Select-only combobox. The popup is outside the clipped card so it can open in either direction.
@@ -607,6 +771,7 @@ const sheet=document.createElement('dialog')
 sheet.id='fl-sheet'
 sheet.setAttribute('aria-labelledby','sheet-label')
 document.body.append(sheet)
+sheet.addEventListener('close',()=>{if(!sheet.open)sheet.replaceChildren()})
 function showSheet(title,content){
  dismiss()
  sheet.innerHTML='<div class="fl-line"><h3 id="sheet-label">'+esc(title)+'</h3><button type="button" class="quiet" id="sheet-close" aria-label="Close">'+glyph('close')+'</button></div>'+content
@@ -615,11 +780,11 @@ function showSheet(title,content){
 }
 function showActions(){
  showSheet('Settings','<div class="fl-list">'+[
-  ['discuss','chat',web?'Copy a request to refine in chat':'Refine in chat'],
+  ['discuss','chat','Refine in chat'],
   ['save','save','Save as my defaults'],['clear','reset','Reset saved defaults']
  ].map(([id,ic,title])=>'<button id="'+id+'">'+glyph(ic)+title+'</button>').join('')+'</div>'+(web&&$('#login').hidden?/*ACCOUNT*/'':'')+
  (web&&!$('#login').hidden?'<p><a class="link" href="/signin-with-chatgpt?return_to='+encodeURIComponent(tab==='jobs'?'/?view=jobs':'/')+'" target="_top">Sign in with ChatGPT to save your work ↗</a></p>':'')+'<p class="mini">Your prompt stays with this project.</p>')
- $('#discuss').onclick=guard(()=>{sheet.close();return send(promptText(true))})
+ $('#discuss').onclick=guard(()=>{sheet.close();reviewFor('refine')})
  $('#save').onclick=guard(async()=>{
    if(!validateBrief(false))return
    const save=targets()
@@ -642,7 +807,7 @@ function wordPicker(k,label){
  return '<div class="field"><label id="label-'+k+'" for="pick-'+k+'">'+label+'</label><button class="picker" id="pick-'+k+'" aria-haspopup="dialog" aria-labelledby="label-'+k+' value-'+k+'" type="button"><span id="value-'+k+'">'+displayWord(k,p[k])+'</span>'+chevron+'</button></div>'
 }
 function pickWords(k,label,values){
- const raw=values.includes(p[k])?'':p[k]
+ const raw=values.includes(p[k])||k==='palette'&&selectedLook()?'':p[k]
  const hint=k==='language'?'Search or type languages':'Search or type your own'
  showSheet(label,'<div class="typed-value"><input type="text" id="choose-word" placeholder="'+hint+'" maxlength="'+texts[k]+'" aria-label="Search or enter a custom '+label.toLowerCase()+'" value="'+esc(raw)+'">'+microphone('choose-word',label)+'</div>'+(k==='language'?'<p class="mini">For more than one, type both names, such as English and Persian.</p>':'')+'<div class="fl-list words"></div><button class="flat" id="word-reset">Choose for me</button>')
  const input=$('#choose-word'),menu=sheet.querySelector('.words')
@@ -672,6 +837,105 @@ function pickExtras(){
   p.deliver=result;edited();sheet.close();render();$('#extras').focus({preventScroll:true})
  }
 }
+// Keep the existing text schema. The same percentages travel in drafts, prompts and defaults.
+function distribute(total,weights){
+ const sum=weights.reduce((a,b)=>a+b,0)
+ const raw=weights.map(w=>total*(sum?w/sum:1/weights.length))
+ const result=raw.map(Math.floor)
+ const order=raw.map((n,i)=>[i,n-result[i]]).sort((a,b)=>b[1]-a[1])
+ const rest=total-result.reduce((a,b)=>a+b,0)
+ for(let i=0;i<rest;i++)result[order[i][0]]++
+ return result
+}
+function evenShares(n){return distribute(100,Array(n).fill(1))}
+function mixText(colors,shares,name='Custom'){
+ return name+' — '+colors.map((c,i)=>c.toUpperCase()+' '+shares[i]+'%').join(', ')
+}
+function readMix(text){
+ const m=/^([\w ]{1,24}) — (#[a-f0-9]{6} \d{1,3}%(?:, #[a-f0-9]{6} \d{1,3}%){0,7})$/i.exec(text)
+ if(!m)return null
+ const pairs=m[2].split(', ').map(x=>x.split(' '))
+ const shares=pairs.map(([c,n])=>parseInt(n,10))
+ if(shares.some(n=>n<1)||shares.reduce((n,x)=>n+x,0)!==100)return null
+ return {name:m[1],tones:pairs.map(x=>x[0]),shares,palette:text}
+}
+// Each reference has one vote regardless of file size. Discard transparent pixels.
+// Quantize in a bounded histogram before clustering to keep large photos inexpensive.
+function referenceProfile(frames){
+ const bins=new Map(),light=[],chroma=[]
+ let edge=0,side=0,vertical=0
+ const luma=([r,g,b])=>.2126*r+.7152*g+.0722*b
+ for(const {data,width,height} of frames){
+  const points=[]
+  let total=0
+  for(let i=0;i<data.length;i+=4){
+   const a=data[i+3]/255
+   if(a<.25)continue
+   const rgb=[data[i],data[i+1],data[i+2]]
+   const y=luma(rgb),j=i/4,x=j%width,row=Math.floor(j/width)
+   const detail=x&&data[i-1]>64?Math.abs(y-luma(data.subarray(i-4,i-1))):0
+   points.push({rgb,a,y,x,row,detail})
+   total+=a
+  }
+  if(!total)throw Error('This image has no visible pixels. Choose another image.')
+  for(const {rgb,a,y,x,row,detail} of points){
+   const w=a/total/frames.length,key=rgb.reduce((v,c)=>v*16+(c>>4),0)
+   if(!bins.has(key))bins.set(key,{rgb:[0,0,0],w:0})
+   const bin=bins.get(key)
+   bin.w+=w
+   rgb.forEach((c,i)=>bin.rgb[i]+=c*w)
+   light.push([y,w])
+   chroma.push((Math.max(...rgb)-Math.min(...rgb))*w)
+   edge+=detail*w
+   side+=y*w*(x<width/2?-1:1)
+   vertical+=y*w*(row<height/2?-1:1)
+  }
+ }
+ const entries=[...bins.values()].sort((a,b)=>b.w-a.w)
+ for(const e of entries)e.rgb=e.rgb.map(c=>c/e.w)
+ const distance=(a,b)=>a.reduce((s,c,i)=>s+(c-b[i])**2,0)
+ let centers=[entries[0].rgb]
+ while(centers.length<5){
+  let best=0,next
+  for(const e of entries){
+   const d=Math.min(...centers.map(c=>distance(c,e.rgb)))
+   const score=d*Math.sqrt(e.w)
+   if(d>36*36&&e.w>.001&&score>best){best=score;next=e.rgb}
+  }
+  if(!next)break
+  centers.push(next)
+ }
+ let groups
+ for(let n=0;n<8;n++){
+  groups=centers.map(()=>({rgb:[0,0,0],w:0}))
+  for(const {rgb,w} of entries){
+   const distances=centers.map(c=>distance(c,rgb))
+   const g=groups[distances.indexOf(Math.min(...distances))]
+   g.w+=w;rgb.forEach((x,i)=>g.rgb[i]+=w*x)
+  }
+  groups=groups.filter(g=>g.w>0)
+  centers=groups.map(g=>g.rgb.map(v=>v/g.w))
+ }
+ const ordered=groups.map(({w},i)=>({w,color:'#'+centers[i].map(c=>Math.round(c).toString(16).padStart(2,'0')).join('').toUpperCase()})).sort((a,b)=>b.w-a.w)
+ const chosen=ordered.filter(({w})=>w>=.01)
+ const shares=distribute(100,chosen.map(x=>x.w))
+ const colors=chosen.map(x=>x.color)
+ light.sort((a,b)=>a[0]-b[0])
+ function quantile(q){let sum=0;for(const [v,w] of light){sum+=w;if(sum>=q)return v}return 255}
+ const mid=quantile(.5),range=quantile(.95)-quantile(.05),sat=chroma.reduce((a,b)=>a+b,0)
+ const notes=[mid<70?'Low-key lighting':mid>190?'Bright lighting':'Midtone lighting',
+  range>165?'strong tonal contrast':range<70?'soft tonal contrast':'moderate contrast',
+  sat<13?'near monochrome':sat<48?'muted colors':sat>115?'saturated colors':'',
+  edge>32?'fine texture':edge<6?'broad, smooth areas':'',
+  Math.abs(side)>19?(side>0?'brighter on the right':'brighter on the left'):'',
+  Math.abs(vertical)>19?(vertical>0?'brighter below':'brighter above'):''].filter(Boolean).join(', ')+'.'
+ const ratios=frames.map(({ratio})=>['16:9','9:16','1:1','4:5','2.39:1'].find(r=>{
+  const [w,h]=r.split(':').map(Number);return Math.abs(ratio*h/w-1)<.025
+ }))
+ return {colors,shares,notes,ratio:ratios.every(r=>r===ratios[0])?ratios[0]:null,
+  style:colors.length<=3&&edge<6&&bins.size<24?'minimal':'custom'}
+}
+
 // Use existing text preferences so custom choices survive a trip through older clients.
 // Each palette is ordered background, shadow, midtone, text and accent.
 const looks=[
@@ -680,10 +944,23 @@ const looks=[
  ['Paper','F4EDDB D1C4AD 948571 272524 A1462F','Book serif','Illustrated essays'],
  ['Grove','092D26 19554A 75B893 F7F4DF FFD875','Humanist sans','Nature documentaries'],
  ['Clay','FFEBDC E9B292 BD6A55 411B22 983526','Bold display','Personal stories'],
- ['Slate','151416 39383C 7D838B F8F8F8 D2D1D8','Modern sans','Minimal titles']
+ ['Slate','151416 39383C 7D838B F8F8F8 D2D1D8','Modern sans','Minimal titles'],
+ ['Glacier','0B2633 134760 7CDCD5 E1FAFF FFE092','Modern sans','Field research'],
+ ['Saffron','421707 923515 E5992B FFF2C5 E7E473','Bold display','Food and travel'],
+ ['Lilac','F6EEFF CDB4F0 926CC5 312042 895482','Rounded sans','Creative tutorials'],
+ ['Signal','111316 293240 61758A FFFFFF C2FF52','Technical mono','Software demos'],
+ ['Dune','F5E7CB D7A86E C58250 412720 125B67','Book serif','History and culture'],
+ ['Ember','30151A 6A2034 ED5854 FFF0DF F9B154','Bold display','Trailers'],
+ ['Harbor','E7F4F3 9CD4D4 5CA9B5 143348 B53C32','Humanist sans','Public education'],
+ ['Midnight','171433 392257 9077CF FBF4FF 5FEDD9','Modern sans','Music and nightlife'],
+ ['Newsprint','F5F3EF D6D3CC 94999D 252423 B01B2B','Classic serif','Current affairs'],
+ ['Fern','F2F4E2 BCCDAB 86A977 253825 AC5A2E','Book serif','Botanical studies'],
+ ['Cobalt','0B1749 153C9B 4E79EF FDFDFF FFE46A','Bold display','Data stories'],
+ ['Rosewood','351829 5B3147 B77179 FFEAF0 FBB382','Editorial serif','Intimate portraits']
 ].map(([name,colors,type,use])=>{
  const tones=colors.split(' ').map(c=>'#'+c)
- return {name,tones,type,use,palette:name+' — '+tones.join(' ')}
+ const shares=evenShares(tones.length)
+ return {name,tones,type,use,shares,legacy:name+' — '+tones.join(' '),palette:mixText(tones,shares,name)}
 })
 const fonts={
  'Editorial serif':'Georgia,serif','Technical mono':'ui-monospace,monospace','Book serif':'Palatino,serif',
@@ -691,7 +968,9 @@ const fonts={
  'Rounded sans':'ui-rounded,system-ui','Classic serif':'Times New Roman,serif'
 }
 const soundsList=['No background audio','Ambient sounds only','Location recordings','Subtle sound effects','Minimal instrumental score','Cinematic orchestral score','Soft electronic pulse','Acoustic underscore']
-const selectedLook=()=>looks.find(l=>l.palette===p.palette)
+const findLook=v=>looks.find(l=>l.palette===v||l.legacy===v)||readMix(v)
+const selectedLook=()=>findLook(p.palette)
+let allLooks=false
 function swatches(look){
  return '<span class="tones" aria-hidden="true">'+look.tones.map(c=>'<i style="background:'+c+'"></i>').join('')+'</span>'
 }
@@ -700,12 +979,13 @@ function typeSample(type){
  return '<span class="type-sample" aria-hidden="true" style="font-family:'+font+';font-weight:'+(type==='Bold display'?800:450)+'">Aa</span>'
 }
 function displayWord(k,v){
- const look=k==='palette'&&looks.find(l=>l.palette===v)
+ const look=k==='palette'&&findLook(v)
  return look?swatches(look)+esc(look.name):(k==='typography'&&v?typeSample(v):'')+esc(v||'Choose for me')
 }
 // A fixed specimen lets people compare art direction without rendering their project.
 function specimen(look,large=false){
- const [bg,shadow,mid,ink,accent]=look.tones,id=look.name+(large?'Hero':'Tile')
+ const [bg,shadow=bg,mid=shadow,text,accent=mid]=look.tones,id=large?'selectedHero':look.name+'Tile'
+ const ink=look.type?text:parseInt(bg.slice(1,3),16)*.3+parseInt(bg.slice(3,5),16)*.59+parseInt(bg.slice(5),16)*.11>145?'#101010':'#FAFAFA'
  const type=large?p.typography||look.type:look.type
  const font=Object.hasOwn(fonts,type)?fonts[type]:'system-ui'
  const grid=look.name==='Blueprint',paper=look.name==='Paper'
@@ -719,14 +999,155 @@ function specimen(look,large=false){
   '<circle cx="405" cy="66" r="19" fill="'+accent+'" opacity=".12"/><circle cx="405" cy="66" r="6" fill="'+accent+'"/>'+
   (large?'<g fill="'+ink+'"><text x="472" y="38" font-size="15">O₂</text><text x="26" y="76" font-family="'+font+'" font-size="44" font-weight="'+(type==='Bold display'?800:500)+'">The last<tspan x="26" dy="43">collision</tspan></text></g>':'')+'</svg>'
 }
+function stripOfColors(colors,shares){
+ return '<div class="color-band" aria-label="Color balance">'+colors.map((c,i)=>'<span title="'+c+' · '+shares[i]+'%" style="background:'+c+';flex:'+shares[i]+'"></span>').join('')+'</div>'
+}
+function mixLegend({tones,shares}){
+ return '<div class="color-legend">'+tones.map((c,i)=>'<span><i style="background:'+c+'"></i>'+c+' · '+shares[i]+'%</span>').join('')+'</div>'
+}
+function designPalette(){
+ const current=selectedLook()||looks[0]
+ const colors=[...current.tones]
+ let shares=[...current.shares],fixed=new Set()
+ showSheet('Palette designer','<div id="designer"></div>')
+ function draw(){
+  const maximum=colors.length===8
+  $('#designer').innerHTML='<div class="fl-line"><span id="total">100% total</span><button class="flat" id="equal">Equal shares</button></div>'+
+   '<div id="mix-preview"></div><div id="mix-rows">'+colors.map((c,i)=>
+    '<div class="mix-row"><input type="color" aria-label="Choose color '+(i+1)+'" value="'+c+'">'+
+    '<input class="hex" aria-label="Hex color '+(i+1)+'" maxlength="7" value="'+c+'" spellcheck="false">'+
+    '<input type="range" aria-label="Share for color '+(i+1)+'" min="1" max="'+(101-colors.length)+'" value="'+shares[i]+'">'+
+    '<label><input type="number" min="1" max="'+(101-colors.length)+'" aria-label="Percentage for color '+(i+1)+'" value="'+shares[i]+'"><span>%</span></label>'+
+    '<button class="quiet" aria-label="Remove color '+(i+1)+'" '+(colors.length===1?'disabled':'')+'>'+glyph('close')+'</button></div>').join('')+'</div>'+
+    '<p class="mini" id="mix-error" role="status"></p><div class="fl-line"><button id="add-color" '+(maximum?'disabled':'')+'>'+glyph('plus')+' Add color</button><button class="primary" id="apply-mix">Use palette</button></div>'
+  const rows=$$('.mix-row')
+  function update(){
+   const invalid=rows.some(r=>r.querySelector('.hex').getAttribute('aria-invalid')==='true')
+   $('#mix-preview').innerHTML=stripOfColors(colors,shares)
+   $('#mix-error').textContent=invalid?'Enter a six-digit hex color, such as #FF853C.':'Changing one share balances the other colors to keep the total at 100%.'
+   $('#apply-mix').disabled=invalid
+   $('#add-color').disabled=maximum||invalid
+   rows.forEach((row,i)=>{
+    row.querySelector('[type=range]').value=shares[i]
+    row.querySelector('[type=number]').value=shares[i]
+   })
+  }
+  function adjust(i,value){
+   if(colors.length===1){update();return}
+   const n=Math.max(1,Math.min(Math.round(value),101-colors.length))
+   // Hold previously edited shares while possible. Rebalance all peers if they no longer fit.
+   fixed.delete(i)
+   const indices=colors.map((_,j)=>j).filter(j=>j!==i)
+   const held=[...fixed].reduce((s,j)=>s+shares[j],0)
+   if(fixed.size===indices.length||n+held+indices.length-fixed.size>100)fixed.clear()
+   const free=indices.filter(j=>!fixed.has(j))
+   const remaining=100-n-[...fixed].reduce((s,j)=>s+shares[j],0)
+   const split=distribute(remaining-free.length,free.map(j=>shares[j]-1))
+   free.forEach((j,k)=>shares[j]=split[k]+1)
+   shares[i]=n;fixed.add(i);update()
+  }
+  function reset(){fixed.clear();shares=evenShares(colors.length);draw()}
+  $('#equal').onclick=()=>{fixed.clear();shares=evenShares(colors.length);update()}
+  $('#add-color').onclick=()=>{
+   colors.push(['#F9984D','#1B2843','#F6EFD5','#2A9389','#A771BE','#D7DC72','#A2385D','#25262B'].find(c=>!colors.includes(c)))
+   reset();$('.mix-row:last-child .hex').focus()
+  }
+  rows.forEach((row,i)=>{
+   const swatch=row.querySelector('[type=color]'),hex=row.querySelector('.hex'),number=row.querySelector('[type=number]')
+   swatch.oninput=()=>{hex.value=colors[i]=swatch.value.toUpperCase();hex.removeAttribute('aria-invalid');update()}
+   hex.oninput=()=>{
+    const valid=/^#?[a-f0-9]{6}$/i.test(hex.value)
+    hex.setAttribute('aria-invalid',String(!valid))
+    if(valid)swatch.value=colors[i]='#'+hex.value.slice(-6).toUpperCase()
+    update()
+   }
+   hex.onblur=()=>{if(hex.getAttribute('aria-invalid')!=='true')hex.value=colors[i]}
+   row.querySelector('button').onclick=()=>{colors.splice(i,1);reset()}
+   row.querySelector('[type=range]').oninput=e=>adjust(i,+e.target.value)
+   number.onchange=()=>adjust(i,Number(number.value)||shares[i])
+   number.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();number.blur()}}
+  })
+  $('#apply-mix').onclick=()=>{
+   p.palette=mixText(colors,shares)
+   sheet.close();edited();render();focusControl($('#design-colors'))
+  }
+  update()
+ }
+ draw()
+}
+async function readReference(file){
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)
+  throw Error('Use a PNG, JPEG or WebP image up to 12 MB.')
+ const bitmap=await createImageBitmap(file).catch(()=>{throw Error('This image could not be read. Try another PNG, JPEG or WebP.')})
+ try{
+  const ratio=bitmap.width/bitmap.height
+  const scale=Math.min(1,128/Math.max(bitmap.width,bitmap.height))
+  const canvas=document.createElement('canvas')
+  const width=canvas.width=Math.max(1,Math.round(bitmap.width*scale))
+  const height=canvas.height=Math.max(1,Math.round(bitmap.height*scale))
+  const ctx=canvas.getContext('2d',{willReadFrequently:true})
+  ctx.drawImage(bitmap,0,0,width,height)
+  return {canvas,ratio,width,height,data:ctx.getImageData(0,0,width,height).data}
+ }finally{bitmap.close()}
+}
+async function analyzeReferences(files){
+ if(!files.length)return
+ if(files.length>5)return note('Choose up to five reference images at a time.')
+ stop()
+ showSheet('Match references','<div id="reference-preview" role="status">Reading images on this device…</div>')
+ const host=$('#reference-preview')
+ const valid=()=>host.isConnected&&sheet.open
+ try{
+  const frames=[]
+  for(const file of files){
+   frames.push(await readReference(file))
+   if(!valid())return
+  }
+  const {colors,shares,notes,ratio,style}=referenceProfile(frames)
+  host.innerHTML='<div class="references"></div>'+stripOfColors(colors,shares)+mixLegend({tones:colors,shares})+
+   '<h3>Detected direction</h3><p>'+esc(notes)+'</p>'+
+   (ratio?'<label class="ratio-opt"><input type="checkbox" id="use-ratio">Use '+ratio+' for the video frame</label>':'')+
+   '<p class="mini">This replaces the palette, visual style, notes and type. '+
+   (style==='minimal'?'Minimal style detected. Choose typography next.':'Choose the style and typography next.')+
+   ' Images stay on this device. Only the settings go into the brief.</p>'+
+   '<button class="primary" id="apply-reference">Use this direction</button>'
+  for(const frame of frames)host.querySelector('.references').append(frame.canvas)
+  $('#apply-reference').onclick=()=>{
+   p.palette=mixText(colors,shares,'Reference')
+   p.style=style;p.styleNote=notes;p.typography=''
+   if($('#use-ratio')?.checked)p.framing=ratio
+   sheet.close();host.replaceChildren();edited();render();focusControl($('#pick-style'))
+   note(style==='minimal'?'Choose typography to complete the look.':'Choose a visual style and typography, or leave them up to ChatGPT.')
+  }
+ }catch(e){if(valid())host.textContent=e.message}
+}
+function referencePicker(){
+ return '<div class="import-row"><button id="import-visual">'+glyph('upload')+' Match reference images</button>'+
+  '<input id="visual-files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>'+
+  '<small>Up to 5 images · Colors, lighting and contrast analyzed on your device</small></div>'
+}
+function bindColors(){
+ if(!$('#visual-files'))return
+ $('#import-visual').onclick=()=>$('#visual-files').click()
+ $('#visual-files').onchange=e=>{
+  const files=Array.from(e.target.files)
+  e.target.value=''
+  analyzeReferences(files)
+ }
+ $('#design-colors').onclick=designPalette
+}
+
 function visualView(){
  const current=selectedLook()
- return fld('style','Visual style')+
+ return referencePicker()+fld('style','Visual style')+
   '<div class="style-board"><div class="fl-line"><strong>Color &amp; type</strong><small>Sample frame</small></div>'+
   (current||!p.palette?specimen(current||looks[0],true):'<p>Custom palette · Preview available for presets</p>')+
-  '<div class="look-list">'+looks.map((l,i)=>'<button type="button" data-look="'+i+'" aria-pressed="'+(l===current&&p.typography===l.type)+'" aria-label="Use '+l.name+' palette and '+l.type+'">'+specimen(l)+'<strong>'+l.name+'</strong><small>'+l.use+'</small></button>').join('')+'</div>'+
+  '<div class="look-list">'+(allLooks?looks:looks.slice(0,6)).map((l,i)=>'<button type="button" data-look="'+i+'" aria-pressed="'+(l===current&&p.typography===l.type)+'" aria-label="Use '+l.name+' palette and '+l.type+'">'+specimen(l)+'<strong>'+l.name+'</strong><small>'+l.use+'</small></button>').join('')+'</div>'+
+  '<button class="quiet" id="more-looks" aria-expanded="'+allLooks+'">'+(allLooks?'Show fewer looks':'All '+looks.length+' looks')+chevron+'</button>'+
   '<p class="mini">Each look pairs a palette and typeface. Change either below.</p></div>'+
-  wordPicker('palette','Palette')+wordPicker('typography','Typography')+
+  wordPicker('palette','Palette')+
+  (current?stripOfColors(current.tones,current.shares)+mixLegend(current):'')+
+  '<button id="design-colors">'+glyph('palette')+' Design palette</button>'+wordPicker('typography','Typography')+
   manualField('styleNote',p.style==='bespoke'?'Custom visual direction':'Visual notes','Describe the lighting, camera movement or a reference…')
 }
 function partHint(key){
@@ -736,6 +1157,10 @@ function partHint(key){
  return '<span class="part-hint">'+(key==='visual'&&(!p.palette||look)?swatches(look||looks[0]):'')+'<span>'+esc(hint)+'</span></span>'
 }
 function bindLooks(){
+ bindColors()
+ if($('#more-looks'))$('#more-looks').onclick=()=>{
+  allLooks=!allLooks;render();focusControl(allLooks?$('[data-look="6"]'):$('#more-looks'))
+ }
  for(const [key,title,values] of [['palette','Palette',looks.map(l=>l.palette)],['typography','Typography',Object.keys(fonts)],['music','Sound direction',soundsList]]){
   const picker=$('#pick-'+key)
   if(picker)picker.onclick=()=>pickWords(key,title,values)
@@ -763,7 +1188,7 @@ function guideView(){
    answer('Describe another audience…',guideAudiences.includes(draft.audience)?'':draft.audience,texts.audience),
   ()=>['film','script','storyboard','concept'].map(x=>option(x,'scope',draft.scope===x)).join('')+
    answer('Describe another deliverable…',draft.scope==='custom'?draft.customScope:'',texts.customScope),
-  ()=>'<div class="look-list">'+looks.map((l,i)=>'<button data-answer="'+i+'" aria-pressed="'+(l.palette===draft.palette&&l.type===draft.typography)+'">'+specimen(l)+'<strong>'+l.name+'</strong><small>'+l.use+'</small></button>').join('')+'</div><p class="mini">Pick a color and type pairing, or fine-tune it later in Visual direction.</p>'
+  ()=>'<div class="look-list">'+looks.slice(0,6).map((l,i)=>'<button data-answer="'+i+'" aria-pressed="'+(l.palette===draft.palette&&l.type===draft.typography)+'">'+specimen(l)+'<strong>'+l.name+'</strong><small>'+l.use+'</small></button>').join('')+'</div><p class="mini">Pick a color and type pairing, or fine-tune it later in Visual direction.</p>'
  ]
  return '<div class="guide"><div class="fl-line">'+progress+'<button id="leave-guide" class="quiet" aria-label="Cancel interview">'+glyph('close')+'</button></div>'+
   (step&&idea?'<p class="guide-idea">'+esc(idea)+'</p>':'')+'<h2 tabindex="-1">'+questions[step]+'</h2>'+options[step]()+
@@ -819,11 +1244,66 @@ const parts={
  voice:['Voice','mic',voiceView],video:['Video','video',videoView],audio:['Sound','audio',audioView],
  agents:['Creative team','team',agentsView],schedule:['Production schedule','calendar',scheduleView]
 }
-const sendButton=()=>'<button class="primary" id="send">'+(web?glyph('copy')+'Copy for ChatGPT':glyph('send')+'Create in ChatGPT')+'</button>'
+const sendButton=()=>'<button class="primary" id="send" '+((web&&!canContinue)||sent?'disabled':'')+'>'+
+ (sent?glyph('yes')+'Sent':!chatView?glyph('next')+'Continue in ChatGPT':glyph('send')+actionName())+'</button>'
+// Curated starters are local. Research always takes a separate, visible chat action.
+const topicSets=[
+ [
+  ['A raindrop’s last mile','Follow one drop from a rooftop to a river. Where does it pick up speed?'],
+  ['The invisible brake','Why do satellites slow down in the thin air above Earth? Follow one collision.'],
+  ['The city before sunrise','Trace a loaf of bread backwards from the first customer to the night shift.']
+ ],[
+  ['A crack in the ice','Watch a frozen lake split and explain why the sound arrives like a laser.'],
+  ['Inside a climbing lift','Track the same cabin with and without its counterweight. Where does the energy go?'],
+  ['A night in one window','Tell the story of a street by filming only its reflections after dark.']
+ ],[
+  ['The color that disappeared','Follow a red object underwater and reveal where its color goes.'],
+  ['The second life of a battery','Trace one cell from an electric car into a neighborhood power store.'],
+  ['How a crowd learns a rhythm','Follow a scattered round of applause until hundreds of people clap together.']
+ ]
+]
+const angleSets=[
+ [
+  ['One hidden detail','Start with an extreme close-up. Follow one overlooked detail until it explains the whole picture.'],
+  ['A controlled experiment','Compare two versions side by side with just one variable changed. Ask the viewer to predict the result.'],
+  ['Work backwards','Open on the most surprising result. Rewind through the three choices that made it possible.']
+ ],[
+  ['A change of scale','Zoom from the smallest moving part to the full system. Show what each view leaves out.'],
+  ['A common mistake','Demonstrate a plausible wrong prediction. Reveal the missing factor in one clear shot.'],
+  ['The human angle','Follow someone whose daily decision depends on this. Reveal the stakes before explaining the mechanics.']
+ ]
+]
+function bindTopics(){
+ const toggle=$('#surprise'),box=$('#topic-ideas')
+ if(!toggle)return
+ let batch=0
+ function hide(){box.hidden=true;toggle.setAttribute('aria-expanded','false');box.replaceChildren()}
+ function show(){
+  const hasText=!!topic.trim(),sets=hasText?angleSets:topicSets,ideas=sets[batch%sets.length]
+  box.hidden=false;toggle.setAttribute('aria-expanded','true')
+  box.innerHTML='<div class="fl-line"><strong>'+(hasText?'Angles for your idea':'Starter ideas')+'</strong><button class="flat" id="other-ideas">Another three</button></div>'+
+   ideas.map(([title,line],i)=>'<button data-idea="'+i+'"><strong>'+title+'</strong><span>'+line+'</span></button>').join('')+
+   '<button id="research">'+glyph('research')+' Research with ChatGPT</button>'+
+   '<small>Starters are built in. Review a separate request to get ideas with sources.</small>'
+  $('#other-ideas').onclick=()=>{batch++;show();$('#other-ideas').focus({preventScroll:true})}
+  for(const b of box.querySelectorAll('[data-idea]'))b.onclick=()=>{
+   const [title,line]=ideas[+b.dataset.idea]
+   const next=topic.trim()?topic.trimEnd()+'\n\n'+line:title+' — '+line
+   if(next.length>4000)return note('Shorten your idea to leave room for this angle.')
+   const field=$('#idea')
+   field.value=next;field.dispatchEvent(new Event('input',{bubbles:true}))
+   hide();focusControl(field)
+  }
+  $('#research').onclick=()=>reviewFor('research')
+ }
+ toggle.onclick=()=>box.hidden?show():hide()
+ $('#idea').addEventListener('input',()=>{if(!box.hidden)hide()})
+}
+
 function composer(){
  return '<div class="brief-head"><label for="idea">What do you want to make?</label>'+(editSession?'':'<button class="quiet" id="guide">'+glyph('guide')+'Guide me</button>')+'</div>'+
  '<div id="composer"><textarea id="idea" rows="2" data-key="topic" maxlength="4000" aria-keyshortcuts="Enter" placeholder="Describe your idea, add a reference, or tell me what to try…">'+esc(topic)+'</textarea>'+
- '<div class="fl-tools">'+(editSession?'':'<button id="surprise" type="button" class="quiet" aria-label="Find a topic for me" title="Find a topic for me">'+glyph('lamp')+'<span>Find a topic</span></button>')+microphone('topic','prompt')+'</div></div>'
+ '<div class="fl-tools">'+(editSession?'':'<button id="surprise" aria-expanded="false" aria-controls="topic-ideas" type="button" class="quiet" aria-label="Find a topic for me" title="Find a topic for me">'+glyph('lamp')+'<span>Find a topic</span></button>')+microphone('topic','prompt')+'</div></div><div id="topic-ideas" hidden></div>'
 }
 function outputView(group='all'){
  const custom=(k,value,field,title,hint)=>p[k]===value?manualField(field,title,hint):''
@@ -853,17 +1333,20 @@ function briefView(){
   '<div class="brief-options">'+outputView('main')+part('visual')+part('voice')+
   '<button id="tune" class="quiet" aria-controls="customize" aria-expanded="'+expanded+'">'+glyph('edit')+'<span>More settings</span>'+chevron+'</button>'+
   '<div id="customize" '+(expanded?'':'hidden')+'>'+outputView('details')+part('video')+part('audio')+part('agents')+part('schedule')+'</div></div>'+
-  '<div class="fl-line brief-bar"><button id="preview" aria-label="Preview brief" title="Preview brief">'+glyph('eye')+'<span>Preview</span></button>'+sendButton()+'</div>'
+  '<div class="fl-line brief-bar"><button class="primary" id="preview">'+glyph('eye')+'<span>Review package</span></button></div>'
 }
 function reviewView(){
  const icons={idea:'lamp',output:'output',video:'video',voice:'mic',audio:'audio',agents:'team',visual:'palette'}
  const palette=selectedLook()
- const rows=briefSections(targets(),topic).map(({key,label,value,detail})=>
+ const sections=intent==='research'?researchSections():briefSections(targets(),topic)
+ const rows=sections.map(({key,label,value,detail})=>
   '<div class="brief-row">'+glyph(icons[key])+'<div><h3>'+label+'</h3><div class="review-value">'+
-  (key==='visual'&&palette?swatches(palette)+esc(value.replace(palette.palette,palette.name)):esc(value))+'</div>'+
+  (key==='visual'&&palette?esc(value.replace(p.palette,palette.name))+mixLegend(palette):esc(value))+'</div>'+
   (detail?'<p>'+esc(detail)+'</p>':'')+'</div><button class="quiet" data-edit="'+key+'" aria-label="Edit '+label.toLowerCase()+'" title="Edit '+label.toLowerCase()+'">'+glyph('pencil')+'</button></div>').join('')
- return '<div class="section-heading"><h2 tabindex="-1" id="review-title">Brief preview</h2><button id="as-text" class="flat">Edit as text</button></div>'+
-  '<div id="brief-review">'+rows+'</div><div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
+ const title=intent==='build'?'Review package':intent==='research'?'Research request':intent==='refine'?'Refine your idea':intent==='schedule'?'Review schedule':'Review assignment'
+ const signIn=web&&canContinue&&!$('#login').hidden?'<p class="mini"><a class="link" href="/signin-with-chatgpt" target="_blank" rel="noopener">Sign in with ChatGPT</a> in another tab, then return here to continue.</p>':''
+ return '<div class="section-heading"><h2 tabindex="-1" id="review-title">'+title+'</h2>'+(!chatView||sent?'':'<button id="as-text" class="flat">Edit as text</button>')+'</div>'+
+  '<div id="brief-review">'+rows+'</div><p class="mini" role="status" id="action-note">'+esc(actionNote())+'</p>'+signIn+'<div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
 }
 function autoSize(el){el.style.height='auto';el.style.height=Math.min(320,el.scrollHeight+2)+'px'}
 function reviewSettings(){
@@ -886,7 +1369,7 @@ function reviewSettings(){
  })
 }
 function validateBrief(check=true){
- const incomplete=[['format','custom','customFormat'],['scope','custom','customScope'],['length','custom','duration'],['style','bespoke','styleNote']].find(([k,v,key])=>p[k]===v&&!p[key].trim())
+ const incomplete=[['format','custom','customFormat'],['scope','custom','customScope'],['length','custom','duration'],['style','bespoke','styleNote'],['voice','custom','customVoice']].find(([k,v,key])=>p[k]===v&&!p[key].trim())
  if(!incomplete&&(!check||!briefConflicts(p,topic).length))return true
  sheet.close()
  if(tab!=='brief'){tab='brief';stop();render()}
@@ -904,7 +1387,7 @@ function validateBrief(check=true){
 }
 function bindBrief(){
  bindLooks()
- if($('#tuning'))$('#tuning').ontoggle=e=>{if(e.target.isConnected)tuning=e.target.open}
+ bindVoice()
  if($('#pick-audience')){
  $('#pick-audience').onclick=()=>pickWords('audience','Audience',audiences)
  $('#pick-language').onclick=()=>pickWords('language','Language',languages)
@@ -918,7 +1401,7 @@ function bindBrief(){
   const el=area.querySelector('[data-key="'+b.dataset.dictate+'"]')
   b.onclick=()=>dictate(el)
  }
- if($('#surprise'))$('#surprise').onclick=guard(()=>send('Suggest one original video topic with a strong visual payoff. Use any notes below as context. Pitch only and wait for my choice. Do not produce a video.\n'+makeBrief({...targets(),scope:'concept'},topic,{discuss:true})))
+ bindTopics()
  reviewSettings()
 }
 // Browser speech stays provisional until the checkmark. No second microphone stream.
@@ -1041,23 +1524,45 @@ window.addEventListener('pagehide',stopDictation)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopDictation()})
 
 // RMS envelope in 72 equal windows of the shipped voice samples, in display pixels.
-const envelopes={"reed": [2, 5, 20, 17, 3, 13, 6, 2, 22, 25, 3, 2, 14, 15, 10, 2, 7, 20, 17, 4, 4, 3, 2, 2, 2, 8, 16, 2, 3, 8, 15, 11, 7, 12, 8, 2, 2, 2, 7, 9, 9, 2, 10, 12, 7, 2, 2, 2, 13, 16, 12, 5, 2, 10, 4, 2, 2, 3, 3, 2, 4, 9, 17, 14, 14, 14, 4, 2, 2, 2, 2, 2], "mira": [2, 6, 21, 24, 2, 3, 17, 2, 20, 25, 3, 2, 17, 18, 11, 4, 10, 21, 8, 2, 2, 2, 2, 2, 2, 2, 14, 17, 2, 3, 12, 10, 4, 4, 2, 2, 2, 2, 3, 19, 11, 7, 2, 11, 14, 7, 5, 2, 9, 9, 4, 2, 9, 8, 5, 2, 2, 8, 7, 2, 8, 17, 11, 11, 8, 3, 3, 2, 2, 2, 2, 2], "ellis": [2, 7, 16, 7, 10, 10, 17, 15, 5, 14, 19, 15, 3, 19, 12, 3, 9, 4, 2, 2, 2, 2, 2, 2, 2, 2, 19, 4, 8, 15, 20, 20, 11, 11, 4, 2, 2, 11, 20, 21, 11, 17, 25, 18, 13, 10, 20, 20, 5, 9, 8, 8, 9, 2, 2, 2, 2, 4, 14, 15, 2, 10, 22, 21, 19, 12, 7, 4, 2, 2, 2, 2]}
-let tuning=false
+const envelopes={"reed":[2,5,20,17,3,13,6,2,22,25,3,2,14,15,10,2,7,20,17,4,4,3,2,2,2,8,16,2,3,8,15,11,7,12,8,2,2,2,7,9,9,2,10,12,7,2,2,2,13,16,12,5,2,10,4,2,2,3,3,2,4,9,17,14,14,14,4,2,2,2,2,2],"mira":[2,6,21,24,2,3,17,2,20,25,3,2,17,18,11,4,10,21,8,2,2,2,2,2,2,2,14,17,2,3,12,10,4,4,2,2,2,2,3,19,11,7,2,11,14,7,5,2,9,9,4,2,9,8,5,2,2,8,7,2,8,17,11,11,8,3,3,2,2,2,2,2],"ellis":[2,7,16,7,10,10,17,15,5,14,19,15,3,19,12,3,9,4,2,2,2,2,2,2,2,2,19,4,8,15,20,20,11,11,4,2,2,11,20,21,11,17,25,18,13,10,20,20,5,9,8,8,9,2,2,2,2,4,14,15,2,10,22,21,19,12,7,4,2,2,2,2],"iris":[2,13,20,4,7,10,14,21,18,4,5,12,19,16,13,6,18,15,3,12,8,2,2,2,2,11,14,6,15,25,17,11,8,3,2,2,4,18,17,4,10,17,13,8,6,16,18,17,2,16,15,15,10,2,2,7,11,2,12,18,21,20,15,6,9,9,3,2,2,2,2,2],"miles":[2,2,2,2,2,3,6,5,11,13,14,14,4,3,2,2,11,21,11,2,2,2,4,23,25,21,13,3,3,3,2,2,3,19,20,17,16,16,16,16,17,10,2,6,11,6,3,9,17,19,19,15,8,3,4,5,3,6,5,4,5,3,2,3,2,2,3,2,2,2,2,2],"nika":[2,7,25,17,2,11,7,3,15,10,2,9,10,7,2,2,8,11,7,5,7,2,2,2,2,2,7,16,4,3,12,12,10,9,6,2,2,11,12,10,17,2,16,14,8,8,2,12,13,10,2,11,12,7,6,2,2,2,13,15,3,17,19,14,9,7,5,2,2,2,2,2],"theo":[2,9,25,17,4,16,4,19,17,3,2,19,18,17,6,3,20,20,8,9,7,4,2,2,2,5,18,2,6,20,22,12,14,5,2,2,15,17,18,3,13,19,13,11,2,15,16,11,2,14,16,13,12,3,2,14,15,2,11,17,19,17,17,14,6,7,6,3,2,2,2,2],"luna":[3,18,11,7,20,17,25,4,5,18,20,19,12,6,19,10,3,13,6,3,2,2,2,2,3,2,2,2,2,2,2,2,2,2,14,8,5,5,23,22,15,15,5,13,14,9,7,16,18,13,5,12,17,14,2,13,10,7,12,12,3,12,13,13,7,7,9,9,2,2,2,2],"kai":[3,2,2,7,21,21,15,2,2,2,2,2,13,8,2,2,2,10,21,25,17,6,4,3,2,2,13,16,16,14,12,8,2,5,3,13,21,24,18,8,3,2,2,8,9,5,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]}
+let tuning=true,showAllVoices=false
+const accents=['General American','Canadian English','Southern British English','Scottish English','Irish English','Australian English','New Zealand English','Indian English','Nigerian English','South African English','Tehran Persian','Mexican Spanish','Castilian Spanish','Québec French','Parisian French']
+const tones=['Conversational','Warm and reassuring','Calm and measured','Curious','Documentary','Authoritative','Academic','Playful','Energetic','Dramatic','Reflective','Deadpan']
 function voiceView(){
- const tags=['Understated','Clear','Energetic']
- return '<div class="voices">'+Object.keys(namedVoices).map((k,i)=>
+ const list=Object.keys(namedVoices)
+ const more=showAllVoices
+ const modes=[['natural','Auto','Choose for me'],['match','Previous','Match previous narrator'],['custom','Custom','Describe a voice'],['silent','Off','No narration']]
+ const choices=modes.map(([k,text,title])=>'<button type="button" title="'+title+'" aria-label="'+title+'" aria-pressed="'+(p.voice===k)+'" data-voice="'+k+'">'+text+'</button>').join('')
+ const header='<div role="group" aria-label="Narration options" class="narration-options">'+choices+'</div>'
+ const names=more?list:list.indexOf(p.voice)>=3?[p.voice,...list.slice(0,2)]:list.slice(0,3)
+ const samples='<div class="voices">'+names.map(k=>
   '<div><button class="play" data-play="'+k+'" aria-label="Play '+labels[k]+'" aria-pressed="false">'+glyph('play')+'</button>'+
-  '<button data-voice="'+k+'" aria-pressed="'+(p.voice===k)+'"><span><strong>'+labels[k]+'</strong><small>'+tags[i]+'</small></span>'+
+  '<button data-voice="'+k+'" aria-label="Select '+labels[k]+'" aria-pressed="'+(p.voice===k)+'"><span><strong>'+labels[k]+'</strong><small>'+namedVoices[k].tag+'</small></span>'+
   '<span class="envelope" aria-hidden="true">'+envelopes[k].map((h,n)=>'<i style="height:'+h+'px;animation-delay:-'+(n*97%790)+'ms"></i>').join('')+'</span>'+
-  (p.voice===k?glyph('yes'):'')+'</button></div>').join('')+'</div>'+
- '<div class="setting-row">'+glyph('mic')+fld('voice','Narration')+'</div>'+
- (p.voice==='custom'?fld('customVoice','Voice description or authorized reference'):'')+
- '<details id="tuning" '+(tuning?'open':'')+'><summary>Fine-tune voice'+chevron+'</summary><div class="stack">'+
-
- grid(fld('rate','Speed'),fld('pitch','Pitch'),fld('gain','Voice gain'),fld('pause','Pause'),fld('emotion','Expression'))+
- fld('voiceNote','Direct the performance','Start quietly and build to the reveal.','area')+
- grid(fld('accent','Accent'),fld('tone','Tone'))+
- fld('pronounce','Pronunciations','Spell unfamiliar terms phonetically.','area')+'</div></details>'
+  (p.voice===k?glyph('yes'):'')+'</button></div>').join('')+'</div>'
+ const moreButton='<button class="quiet" id="more-voices" aria-expanded="'+more+'">'+
+  (more?'Show fewer voices':'All '+list.length+' voices')+chevron+'</button>'
+ const modeNote={match:'Use the previous narrator if available.',silent:'No narration. Select a voice to turn it back on.',natural:'ChatGPT will choose a narrator unless you select one.'}
+ return header+(p.voice==='custom'?manualField('customVoice','Describe a voice','A warm, low voice with a slow, thoughtful delivery…'):
+   modeNote[p.voice]?'<p class="mini">'+modeNote[p.voice]+'</p>':'')+samples+moreButton+
+  (p.voice==='silent'?'':'<details id="tuning" '+(tuning?'open':'')+'><summary>Fine-tune voice'+chevron+'</summary><div class="stack">'+
+  grid(wordPicker('accent','Accent'),wordPicker('tone','Tone'))+
+  '<p class="mini">Accent and tone guide production. Play a sample to hear speed, pitch and gain.</p>'+
+  grid(fld('rate','Speed'),fld('pitch','Pitch'),fld('gain','Voice gain'),fld('pause','Pause'),fld('emotion','Expression'))+
+  manualField('voiceNote','Direct the performance','Start quietly and build to the reveal.')+
+  manualField('pronounce','Pronunciations','Spell unfamiliar terms phonetically.')+'</div></details>')
+}
+function bindVoice(){
+ if(!$('#more-voices'))return
+ $('#more-voices').onclick=()=>{
+  stop()
+  showAllVoices=$('#more-voices').getAttribute('aria-expanded')!=='true'
+  render()
+  focusControl(showAllVoices?$('.voices>div:nth-child(4) .play'):$('#more-voices'))
+ }
+ if($('#tuning'))$('#tuning').ontoggle=e=>{if(e.target.isConnected)tuning=e.target.open}
+ if($('#pick-accent'))$('#pick-accent').onclick=()=>pickWords('accent','Accent',accents)
+ if($('#pick-tone'))$('#pick-tone').onclick=()=>pickWords('tone','Tone',tones)
 }
 function audioView(){return wordPicker('music','Sound direction')+grid(fld('sampleRate','Sample rate'),fld('mix','Channels'),fld('loudness','Mix target'),fld('audioRate','Audio bitrate'))}
 function videoView(){return grid(fld('framing','Aspect ratio'),fld('resolution','Resolution'),fld('fps','Frame rate'),fld('quality','Quality'),fld('codec','Codec'),fld('colors','Color space'))+
@@ -1066,18 +1571,18 @@ function videoView(){return grid(fld('framing','Aspect ratio'),fld('resolution',
  '<p>These are production targets. ChatGPT checks the actual export and flags any limits.</p>'}
 function agentsView(){
  return fld('mode','Team setup')+'<p>One creative lead makes decisions by default. Roles give ChatGPT specific responsibilities. Separate agents depend on the tools available in your chat.</p>'+
- (p.mode==='Creative lead'?'':roles.map((r,i)=>'<div class="box"><div class="row"><input data-role="active" data-i="'+i+'" type="checkbox" aria-label="Enable role '+(i+1)+'" '+(r.active?'checked':'')+'><input data-role="name" aria-label="Role name" maxlength="60" class="fill" data-i="'+i+'" value="'+esc(r.name)+'"><button class="flat" data-remove="'+i+'">Remove</button></div><textarea aria-label="Assignment" data-i="'+i+'" data-role="task" maxlength="350">'+esc(r.task)+'</textarea><button data-run="'+i+'">'+(web?'Copy assignment':'Run in chat')+'</button></div>').join('')+'<button id="add">+ Add role</button>')+
+ (p.mode==='Creative lead'?'':roles.map((r,i)=>'<div class="box"><div class="row"><input data-role="active" data-i="'+i+'" type="checkbox" aria-label="Enable role '+(i+1)+'" '+(r.active?'checked':'')+'><input data-role="name" aria-label="Role name" maxlength="60" class="fill" data-i="'+i+'" value="'+esc(r.name)+'"><button class="flat" data-remove="'+i+'">Remove</button></div><textarea aria-label="Assignment" data-i="'+i+'" data-role="task" maxlength="350">'+esc(r.task)+'</textarea><button data-run="'+i+'">'+('Review assignment')+'</button></div>').join('')+'<button id="add">+ Add role</button>')+
  fld('teamNote','How should they work?','Suggest alternatives, challenge weak ideas, or work as a single creative team.','area')+
  grid(fld('passes','Review passes'),fld('retries','Production retries'))
 }
 function scheduleView(){
  return '<p>Plan when ChatGPT should create a video. Choose a YouTube release time separately in Publish.</p>'+
- fld('cadence','Create video')+(p.cadence!=='Manual'?grid(fld('when','Date or timing','Friday at 9 AM'),fld('zone','Time zone'))+'<button id="schedule">'+(web?'Copy schedule request':'Request schedule in ChatGPT')+'</button><p>Runs only after ChatGPT confirms a task. Publishing requires a separate review.</p>':'')
+ fld('cadence','Create video')+(p.cadence!=='Manual'?grid(fld('when','Date or timing','Friday at 9 AM'),fld('zone','Time zone'))+'<button id="schedule">'+('Review schedule')+'</button><p>Runs only after ChatGPT confirms a task. Publishing requires a separate review.</p>':'')
 }
 function jobsView(){
  if(checkingSession)return '<p role="status">Loading drafts…</p>'
  const locked=current&&!['paused','draft','ready'].includes(current.state);
- const cards=jobs.map((j,i)=>'<div class="job"><button class="'+(j.id===current?.id?'selected':'')+'" data-job="'+i+'">'+esc(j.preferences.title||j.topic)+'<small>'+esc(j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button><button class="flat" data-del="'+i+'">Remove</button></div>').join('');
+ const cards=jobs.map((j,i)=>'<div class="job"><button class="'+(j.id===current?.id?'selected':'')+'" data-job="'+i+'">'+esc(j.preferences.title||j.topic||'Untitled brief')+'<small>'+esc(j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button><button class="flat" data-del="'+i+'">Remove</button></div>').join('');
  let local=p.releaseAt?new Date(p.releaseAt):null;local=local&&!isNaN(local)?new Date(local.getTime()-local.getTimezoneOffset()*60000).toISOString().slice(0,16):'';
  if(web&&!$('#login').hidden)return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('upload')+'Release drafts</h2><p>Sign in to save release drafts. Mark a draft ready to choose a file and upload it to YouTube.</p></div><a class="btn primary" target="_top" href="/signin-with-chatgpt?return_to=%2F%3Fview%3Djobs">Sign in with ChatGPT</a></div>'
  return '<div class="row"><h3 class="queue-title">'+glyph('upload')+'Release drafts</h3><button id="refresh" class="flat">Refresh</button><button id="new">New draft</button></div>'+
@@ -1109,7 +1614,7 @@ function bindJobs(){
  current=null;for(const k of [...jobFields,'kids','disclose','notify','visibility'])p[k]=defaults[k];dirty=false;render()
  });
  for(const b of $$('[data-job]'))b.onclick=guard(async()=>{if(dirty&&!await ask('Replace the current brief with this saved job?'))return;loadJob(jobs[b.dataset.job]);render()});
- for(const b of $$('[data-del]'))b.onclick=guard(async()=>{const j=jobs[b.dataset.del];if(!await ask('Remove “'+(j.preferences.title||j.topic)+'” from FrameLab? YouTube is unaffected.'))return;
+ for(const b of $$('[data-del]'))b.onclick=guard(async()=>{const j=jobs[b.dataset.del];if(!await ask('Remove “'+(j.preferences.title||j.topic||'Untitled brief')+'” from FrameLab? YouTube is unaffected.'))return;
  await call('remove_job',{id:j.id,updated:j.updated});if(j.id===current?.id)current=null;await refreshJobs();note('Record removed. YouTube is unchanged.')});
  if($('#release'))$('#release').oninput=e=>{const d=new Date(e.target.value);p.releaseAt=isNaN(d)?'':d.toISOString();edited()};
  if($('#jobSave'))$('#jobSave').onclick=guard(()=>saveJob());
@@ -1151,9 +1656,10 @@ function openReview(key){
  focusControl(key&&$('[data-edit="'+key+'"]')||$('#review-title'))
 }
 function closeReview(){
- reviewing=false;render();focusControl($('#preview'))
+ intent='build';sent=false;reviewing=false;render();focusControl($('#preview'))
 }
 function startEdit(key){
+ sent=false
  const row=briefSections(targets(),topic).find(r=>r.key===key)
  editSession={key,label:row.label,original:{...p},priorRoles:roles.map(r=>({...r})),topic,dirty}
  reviewing=false;render()
@@ -1166,25 +1672,25 @@ function cancelEdit(){
 }
 function editText(){
  showSheet('Edit as text','<p>Changes apply to this message only. Your settings stay the same.</p>'+
-  '<textarea id="raw-brief" rows="12" aria-label="One-time message"></textarea><div class="row"><button id="raw-cancel">Cancel</button><button id="raw-use" class="primary">'+(web?'Copy for ChatGPT':'Create in ChatGPT')+'</button></div>')
+  '<textarea id="raw-brief" rows="12" aria-label="One-time message"></textarea><div class="row"><button id="raw-cancel">Cancel</button><button id="raw-use" class="primary">'+actionName()+'</button></div><p id="raw-status" role="status"></p>')
  const raw=$('#raw-brief')
- raw.value=promptText()
+ raw.value=outgoing()
  $('#raw-cancel').onclick=()=>sheet.close()
  $('#raw-use').onclick=guard(()=>{
   if(!raw.value.trim()){raw.focus();return}
-  sheet.close();return send(raw.value)
+  return send(raw.value)
  })
  raw.focus()
 }
 function bindBriefActions(){
  if(guide)return bindGuide()
  if($('#send'))$('#send').onclick=guard(()=>{
-  if(!validateBrief())return
-  return send(promptText())
+  if(intent!=='research'&&!validateBrief())return
+  return send(outgoing())
  })
  if(reviewing){
   $('#back').onclick=closeReview
-  $('#as-text').onclick=editText
+  if($('#as-text'))$('#as-text').onclick=editText
   for(const button of area.querySelectorAll('[data-edit]'))button.onclick=()=>startEdit(button.dataset.edit)
   return
  }
@@ -1193,7 +1699,7 @@ function bindBriefActions(){
   $('#done').onclick=guard(()=>{if(validateBrief())openReview(editSession.key)})
  }else{
   $('#guide').onclick=()=>{stop();guide={idea:topic,step:0,draft:{...p}};render();focusControl($('.guide h2'))}
-  $('#preview').onclick=guard(()=>{if(validateBrief())openReview()})
+  $('#preview').onclick=()=>reviewFor('build')
   $('#tune').onclick=()=>toggleCustomize(!expanded)
   for(const part of area.querySelectorAll('[data-part]'))part.ontoggle=()=>{
    if(!part.isConnected)return
@@ -1209,7 +1715,7 @@ function bindBriefActions(){
  bindBrief()
 }
 document.addEventListener('keydown',e=>{
- if(dictating||guide||tab!=='brief'||e.defaultPrevented||e.isComposing||e.keyCode===229||owner||document.querySelector('dialog[open]'))return
+ if(sending||loadingDraft||dictating||guide||tab!=='brief'||e.defaultPrevented||e.isComposing||e.keyCode===229||owner||document.querySelector('dialog[open]'))return
  if(e.key==='Escape'&&(reviewing||editSession)){
   e.preventDefault();if(!e.repeat)editSession?cancelEdit():closeReview()
   return
@@ -1226,7 +1732,7 @@ document.addEventListener('keydown',e=>{
  e.preventDefault()
  if(e.repeat)return
  if(!topic.trim()&&!reviewing){focusControl($('#idea'));return}
- $('#send')?.click()
+ if(!reviewing)$('#preview')?.click()
 })
 
 function openWebLink(url){
@@ -1239,7 +1745,7 @@ function channelView(){
 }
 let publishView='jobs'
 async function switchView(key){
- if(dictating||guide||editSession)return
+ if(sending||loadingDraft||dictating||guide||editSession)return
  interacted=true;stop();reviewing=false;tab=key
  render()
  if(tab==='jobs'&&!checkingSession&&!read&&(!web||$('#login').hidden))await refreshJobs()
@@ -1299,13 +1805,16 @@ function render(){
  
  if(['format','scope','style','length','mode','cadence','visibility','voice'].includes(k))render()
  }}
- for(const b of $$('[data-voice]'))b.onclick=()=>{p.voice=b.dataset.voice;edited();render();$('[data-voice="'+p.voice+'"]').focus({preventScroll:true})};
+ for(const b of $$('[data-voice]'))b.onclick=()=>{stop();p.voice=b.dataset.voice;edited();render();$('[data-voice="'+p.voice+'"]').focus({preventScroll:true})};
  for(const b of $$('[data-play]'))b.onclick=()=>listen(b.dataset.play);playUI();
  for(const el of $$('[data-role]'))el.oninput=()=>{roles[Number(el.dataset.i)][el.dataset.role]=el.type==='checkbox'?el.checked:el.value;edited()};
  for(const b of $$('[data-remove]'))b.onclick=()=>{roles.splice(Number(b.dataset.remove),1);edited();render()};
- for(const b of $$('[data-run]'))b.onclick=guard(()=>{if(!validateBrief())return;let r=roles[Number(b.dataset.run)];return send('Work only on this assignment as '+r.name+' — '+r.task+'\nUse the following production brief for context only.\n'+makeBrief({...targets(),mode:'Creative lead'},topic))});
+ for(const b of $$('[data-run]'))b.onclick=()=>reviewFor('role-'+b.dataset.run)
  if($('#add'))$('#add').onclick=()=>{if(roles.length===12)return note('Up to 12 roles per project.');roles.push({name:'New role',task:'',active:true});edited();render()};
- if($('#schedule'))$('#schedule').onclick=guard(()=>{if(!validateBrief())return;if(!p.when.trim()||!p.zone.trim())throw Error('Add a time and time zone.');return send('Set up a ChatGPT task for this production. '+p.cadence+' · '+p.when+' · '+p.zone+'. Confirm scheduling only after it succeeds. No uploads.\n'+makeBrief(targets(),topic))});
+ if($('#schedule'))$('#schedule').onclick=guard(()=>{
+  if(!p.when.trim()||!p.zone.trim())throw Error('Add a time and time zone.')
+  reviewFor('schedule')
+ })
  if(tab==='jobs')bindJobs()
 }
 /*UPLOAD*/
@@ -1327,12 +1836,12 @@ if(web){
  }).catch(()=>{
   checkingSession=false
   $('#login').hidden=false
-  if(!interacted||tab==='jobs')render()
+  if(!interacted||tab==='jobs'||reviewing)render()
  })
 }else{
  window.addEventListener('message',onHost);
  new ResizeObserver(()=>post('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
  rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.3.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
- .then(r=>{bridge=r.hostCapabilities||{};ctx(r.hostContext);ready=true;post('ui/notifications/initialized',{})}).catch(()=>setup(window.openai?.toolOutput))
+ .then(r=>{bridge=r.hostCapabilities||{};ctx(r.hostContext);ready=true;post('ui/notifications/initialized',{});navigateDraft(r.hostContext?.['openai/deepLink']?.url)}).catch(()=>setup(window.openai?.toolOutput))
 }
 </script></body></html>
