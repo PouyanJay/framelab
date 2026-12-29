@@ -37,3 +37,7 @@ Report the exact production commit, all live URLs, installed versions, backend r
 ## Branding checks
 
 Include each installed skill’s agents/openai.yaml when present. The checks compare the listing and composer logos, starter prompts, theme colors, skill icons and live PNG bytes. Report any listingDifferences separately from runtime verification. App presentation changes belong in the owning App editor. Preserve managed fields in private overlays. Never report an icon as visible in ChatGPT based solely on package contents or HTTP checks. Confirm the actual client display.
+
+## Public directory gate
+
+Every deployment includes preparing and reconciling the public FrameLab listing. Follow tools/release/README.md. Compare the current directory version and upload the tested candidate to the existing production draft when authorized. Keep the two installed apps private. Never submit Preview. Obtain any required review sign-off for the current version and use only the secure portal for reviewer credentials. Report draft, review, approval, publication and independent public access separately. The verified-release branch attests to runtime only. A pending directory gate leaves end-to-end delivery incomplete. Never roll back a healthy runtime for review delays.
