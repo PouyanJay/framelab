@@ -63,7 +63,7 @@ await build({
           const contents = input
             .replaceAll('https://studio.framelab.pouyan.ai', ORIGIN)
             .replaceAll('https://framelab-pj.jahangiri-pouyan.chatgpt.site', ORIGIN)
-            .replace("version:'2.3.0'", "version:'" + VERSION + "'")
+            .replace("version:'2.4.0'", "version:'" + VERSION + "'")
           if (
             !contents.includes(ORIGIN + '/icon/') ||
             !contents.includes("studioOrigin='" + ORIGIN + "'")
@@ -73,6 +73,7 @@ await build({
         })
         b.onLoad({ filter: /studio\/worker\/panel\.html$/ }, ({ path }) => ({
           contents: readFileSync(path, 'utf8')
+            .replaceAll('2.4.0', VERSION)
             .replaceAll('Sign in with ChatGPT', 'Sign in to FrameLab')
             .replaceAll('/signin-with-chatgpt', '/login')
             .replace(
@@ -108,7 +109,7 @@ if (vercel) {
     const source = (name) => readFileSync('../studio/worker/' + name, 'utf8')
     const sourcePreview = readFileSync('preview-publish.mjs', 'utf8')
     if (/fetch\(|initTokenClient|XMLHttpRequest/.test(sourcePreview)) throw Error('Preview must remain offline')
-    const preview = source('panel.html')
+    const preview = source('panel.html').replaceAll('2.4.0', VERSION)
       .replace('<title>', `<meta name="robots" content="noindex">
         <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
         <title>Preview · `)
@@ -121,7 +122,9 @@ if (vercel) {
       .replace(/async function continueInChat\([\s\S]*?const uuid=/, `async function send(){
         if(!chatView){chatView=true;render();focusControl($('#review-title'));return}
         if(sheet.open)sheet.close()
-        showSheet('End of preview','<p>In a connected chat, this step sends the reviewed request to ChatGPT. This demo keeps everything in this tab.</p>')
+        const example=intent.startsWith('youtube-')||intent==='build'&&wantsCopy(p)
+        showSheet('End of preview','<p>Nothing was sent. This demo stays in your tab.</p>'+(example?'<button class="primary" id="try-writing">Review sample wording</button>':''))
+        if(example)$('#try-writing').onclick=guard(previewWriting)
       }
       const uuid=`)
       .replace(/async function call\([\s\S]*?function setup\(/, 'const call=previewCall;\nfunction setup(')

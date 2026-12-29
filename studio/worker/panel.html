@@ -685,8 +685,41 @@ nav .nav-action:hover,.web nav .nav-action:hover{background:none;color:var(--acc
 .mix-row label input::-webkit-inner-spin-button{appearance:none}
 .mix-row label span{pointer-events:none;position:absolute;right:4px}
 #fl-sheet #designer .mix-row button{width:100%;min-width:0;padding:0}
+.release-version{position:absolute;bottom:7px;right:14px;color:#d8d8d8;font-size:.75rem;letter-spacing:0;text-shadow:0 1px 3px #000}
+
+#writing .setting-row svg,.approved svg,.copy-tools svg,#plan-build svg{width:19px;height:19px;flex:none;color:var(--muted)}
+#writing .setting-row:first-child{border:0}
+#writing .setting-row .picker span{white-space:normal;line-height:1.3}
+#writing .setting-row .picker svg,#title-options svg{width:16px;height:16px}
+#writing .fl-free{margin:0 0 12px}
+#writing .fl-free textarea{width:100%;resize:vertical;padding:12px 48px 12px 12px;line-height:1.55}
+#writing .copy-editor .fl-free{margin:0}
+#writing #copy-description{min-height:156px}
+#writing .copy-editor>small{display:block;text-align:right;font-size:.77rem;margin:3px 0 0}
+#writing .over,#writing .approved{color:var(--accent)}
+.copy-tools,.copy-status,.approved,#title-options,#plan-build{display:flex;align-items:center;gap:8px}
+.copy-status{flex-wrap:wrap}
+.copy-status span,.copy-tools label{margin-right:auto}
+.copy-tools label{color:var(--muted);font-size:.9rem}
+.copy-tools button{padding:0;min-width:42px;min-height:44px}
+#title-options{font-size:.84rem}
+.copy-list button{height:auto;text-align:left;line-height:1.5;overflow-wrap:anywhere}
+.copy-list small{display:block;color:var(--accent)}
+#copy-decision:empty{display:none}
+#copy-decision{margin-top:10px}
+#copy-decision button{width:100%;justify-content:center;min-height:44px}
+#copy-decision .approved{font-size:.9rem}
+#writing-styles summary{min-height:46px}
+#writing-styles summary svg:last-child{margin-left:auto}
+#upload-actions[hidden]{display:none}
+@media(max-width:420px){
+ #writing .setting-row{gap:6px}
+ #writing .setting-row .field label{font-size:.86rem}
+ #writing .picker{font-size:.89rem}
+ .copy-tools{gap:2px;flex-wrap:wrap}
+}
 </style></head>
-<body><main><header><div><h1>FrameLab</h1><p>From an idea to a video.</p></div></header>
+<body><main><header><div><h1>FrameLab</h1><small class="release-version">v2.4.0</small><p>From an idea to a video.</p></div></header>
 <nav aria-label="Studio"></nav><nav id="publish-nav" aria-label="YouTube" hidden></nav><section id="screen"></section>
 <!-- Shared upload code reads login.hidden to check the session. Keep sign-in actions contextual. -->
 <template id="login" hidden></template><output role="status" id="msg"></output></main>
@@ -723,7 +756,7 @@ async function call(name,args={}){
  if(!result?.structuredContent||result.isError)throw Error(result?.content?.[0]?.text||'Could not confirm. Refresh before retrying.');
  return result.structuredContent
 }
-function setup(data){if(!data?.preferences||interacted)return;p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;adoptTopic(data.topic||'');tab=requestedTab||(channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief');hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
+function setup(data){if(!data?.preferences||interacted)return;if(data.job&&data.tab==='jobs'){loadJob(data.job);tab='jobs';render();guard(refreshJobs)();return}p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;adoptTopic(data.topic||'');tab=requestedTab||(channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief');hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
 function hydrate(){roles=p.roles?JSON.parse(p.roles):roleSamples.map(([name,task])=>({name,task,active:false}))}
 function ctx(c){if(!c)return;if(['light','dark'].includes(c.theme))document.documentElement.style.colorScheme=c.theme;
  if(c.safeAreaInsets)for(const s of ['top','right','bottom','left'])document.body.style.setProperty('padding-'+s,(Number(c.safeAreaInsets[s])||0)+'px')}
@@ -733,7 +766,7 @@ function onHost(e){
  if(d.method==='ui/notifications/tool-result')setup(d.params?.structuredContent);
  if(d.method==='ui/notifications/host-context-changed'){ctx(d.params);navigateDraft(d.params?.['openai/deepLink']?.url)}
  if(d.method==='openai/notifications/navigate')navigateDraft(d.params?.url)
- if(d.method==='ui/resource-teardown'){stopDictation();stop();parent.postMessage({jsonrpc:'2.0',id:d.id,result:{}},'*')}
+ if(d.method==='ui/resource-teardown'){clearTimeout(copyTimer);stopDictation();stop();parent.postMessage({jsonrpc:'2.0',id:d.id,result:{}},'*')}
 }
 function targets(){if(p.mode!=='Creative lead'||p.roles)p.roles=JSON.stringify(roles);return choices(p)}
 function promptText(discuss=false){return (discuss?'Help me refine this idea in conversation. Ask one useful question at a time and wait to produce anything until I say go. Treat the following as draft notes.\n\n':'')+makeBrief(targets(),topic,{discuss})}
@@ -741,10 +774,68 @@ function promptText(discuss=false){return (discuss?'Help me refine this idea in 
 const pluginId=/*PLUGIN*/""
 const canContinue=/^plugin_[a-zA-Z0-9_-]{1,120}$/.test(pluginId)
 let chatView=!web
+const saveOnly=()=>web&&!canContinue&&intent==='build'
 const connectNote='This studio can review the package. To send it, open the connected FrameLab studio in ChatGPT.'
 let intent='build',sent=false,sending=false,loadingDraft=false,activePath='',loadNumber=0
-const actionName=()=>({build:'Build in this chat',research:'Research in this chat',refine:'Refine in this chat',schedule:'Request schedule'}[intent]||'Run assignment')
+function copyRequest(){
+ if(intent.startsWith('youtube-'))return intent.slice(8)
+ if(intent!=='build'||!wantsCopy(p))return ''
+ // Retain already reviewed or manually edited text when rebuilding the video.
+ const target=copyTarget(p)
+ const title=target!=='description'&&!!target&&!p.title.trim()
+ const description=target!=='title'&&!!target&&!p.description.trim()
+ return title?(description?'both':'title'):(description?'description':'')
+}
+function requestMessage(job){
+ const request=job.copy.request
+ const fields=[
+  request!=='description'?'titles (three distinct strings, strongest first, each at most 100 characters)':'',
+  request!=='title'?'description (one string, at most 5000 UTF-8 bytes)':''
+ ].filter(Boolean).join(' and ')
+ return [
+  intent==='build'?'After the video is finished, base the YouTube wording on the actual final cut. If the video cannot be made, explain why and leave the request pending.':'Rewrite only the requested YouTube wording using the final video or verified context. Ask for missing source material when needed.',
+  'Respect the chosen language and writing styles. No invented links, credits or timings. No angle brackets. Do not publish, schedule or approve.',
+  'Save this proposal in FrameLab with update_job, using only id '+job.id+', updated '+job.updated+' and suggestions containing '+fields+'.',
+  'If the revision is stale, stop. Never overwrite later edits. After success open show_studio with tab jobs and draftId '+job.id+' so I can edit and approve. If saving fails, show the text in chat and say it was not saved.'
+ ].join('\n')
+}
+async function prepareCopy(request,link=false){
+ if(!request&&intent!=='build')return
+ if(current?.copy?.request&&!dirty&&current.copy.request===request&&!link)return current
+ if(current&&!['draft','ready'].includes(current.state))throw Error('Resume the draft or start a new one in Publish.')
+ const prefs=targets()
+ // A creative request must not carry a channel, release time or visibility.
+ // For an existing job preserve its saved settings unless explicitly edited here.
+ if(!current)for(const k of [...jobFields,'category'])if(k!=='when'&&!copyFields.includes(k))prefs[k]=defaults[k]
+ const args={...prefs,topic,requestCopy:link?'plan':request||'plan'}
+ if(current)Object.assign(args,{id:current.id,updated:current.updated,state:'draft'})
+ if(link)args.intent=intent
+ const {job}=await call(current?'update_job':'create_job',args)
+ if(!job?.id||!job.updated||!link&&request&&job.copy?.request!==request)throw Error('Could not confirm the writing request. Check your drafts.')
+ current=job;dirty=false;read=false
+ return job
+}
+async function deliverPackage(v){
+ const request=copyRequest()
+ if(!request&&intent==='build'&&wantsCopy(p)&&(!current||dirty))await prepareCopy('')
+ if(request){
+  const job=await prepareCopy(request)
+  return v+'\n\n'+requestMessage(job)
+ }
+ return v
+}
+function copyReview(){
+ const which=copyRequest()
+ return [
+  {key:'idea',label:'Video',value:topic||p.title||'Use the final video in this chat.'},
+  {key:'youtube',label:which==='both'?'YouTube wording':which==='title'?'YouTube title':'Description',
+   value:[which!=='description'?'Title · '+copyDirection(p,'title'):'',which!=='title'?'Description · '+copyDirection(p,'description'):''].filter(Boolean).join('\n'),
+   detail:[p.title&&'Current title · '+p.title,p.description&&'Current description · '+p.description].filter(Boolean).join('\n')}
+ ]
+}
+const actionName=()=>intent.startsWith('youtube-')?'Request wording':({build:'Build in this chat',research:'Research in this chat',refine:'Refine in this chat',schedule:'Request schedule'}[intent]||'Run assignment')
 function outgoing(){
+ if(intent.startsWith('youtube-'))return 'Only draft the requested YouTube wording in '+p.language+'. Do not rebuild the video.\n'+copyReview().map(r=>[r.label,r.value,r.detail].filter(Boolean).join('\n')).join('\n\n')
  if(intent==='research')return 'Research topic ideas for this project.\n\n'+researchSections().map(r=>[r.label,r.value,r.detail].filter(Boolean).join('\n')).join('\n\n')
  if(intent==='refine')return promptText(true)
  if(intent==='schedule')return 'Set up a ChatGPT task for this production. '+p.cadence+' · '+p.when+' · '+p.zone+'. Confirm scheduling only after it succeeds. No uploads.\n'+promptText()
@@ -762,8 +853,12 @@ function researchSections(){
  ].filter(Boolean).join('\n')}]
 }
 function actionNote(){
+ if(saveOnly())return sent?'Saved privately. In the matching FrameLab app in ChatGPT, open Publish → Drafts, select this draft and review the package.':'Direct opening is unavailable. Save privately, then open this draft in the matching FrameLab app in ChatGPT.'
  if(web&&!canContinue)return connectNote
  if(web)return 'Saves a private draft and opens it in ChatGPT. You choose when to send it.'
+ if(sent&&current?.copy?.request)return 'Sent. Open Publish to review the result when ChatGPT finishes.'
+ if(intent.startsWith('youtube-'))return 'Saves a private draft. Your current wording stays available for review.'
+ if(copyRequest())return 'Saves this brief privately. Review the suggested title and description in Publish before upload.'
  if(sent)return 'Sent to this chat. Follow the response here.'
  if(intent==='research')return 'Ask ChatGPT for three sourced ideas. Production waits for your choice.'
  if(intent==='refine')return 'Ask ChatGPT to refine the idea with you before production.'
@@ -772,23 +867,31 @@ function actionNote(){
  return 'ChatGPT will work on this package with the tools available in this chat. Nothing publishes to YouTube.'
 }
 async function continueInChat(){
- if(!canContinue)throw Error(connectNote)
+ if(!canContinue&&!saveOnly())throw Error(connectNote)
  if(checkingSession)throw Error('Checking your studio. Try again in a moment.')
  // Never attach channel or release information to a production request.
  const prefs=targets()
  for(const k of [...jobFields,'category'])if(k!=='when')prefs[k]=defaults[k]
- const {job}=await call('create_job',{...prefs,topic,intent})
+ const job=copyRequest()||intent==='build'&&(wantsCopy(p)||saveOnly())
+  ?await prepareCopy(copyRequest(),true)
+  :(await call('create_job',{...prefs,topic,intent})).job
  if(!job?.id||!uuid.test(job.id))throw Error('Could not confirm this draft. Check your saved drafts.')
+ if(saveOnly()){
+  sent=true;$('#login').hidden=true;render();focusControl($('#action-note'));return
+ }
  const url=new URL('https://chatgpt.com/plugins/'+pluginId+'/app/show_studio')
  url.searchParams.set('path','/brief/'+job.id)
  location.assign(url.href)
 }
-async function send(v){
+async function send(v,oneTime=false){
  if(sent||sending)return
  sending=true
  area.inert=true
  try{
   if(web)return await continueInChat()
+  if(!oneTime){
+   try{v=await deliverPackage(v)}catch(e){note(e.message);if($('#action-note'))$('#action-note').textContent=e.message;return}
+  }
   if(ready&&bridge?.message?.text){
    const result=await rpc('ui/message',{role:'user',content:[{type:'text',text:v}]})
    if(result?.isError)throw Error()
@@ -824,7 +927,7 @@ async function navigateDraft(path){
   if(ticket!==loadNumber)return
   const j=jobs?.[0]
   if(jobs?.length!==1||j?.id!==id||j.state!=='draft'||!j.intent)throw Error()
-  current=null;p=choices(j.preferences);adoptTopic(j.topic);hydrate()
+  loadJob(j)
   dirty=false;tab='brief';sent=false;intent=j.intent
   note('');openReview()
  }catch{
@@ -836,6 +939,7 @@ async function navigateDraft(path){
  }
 }
 function reviewFor(kind){
+ if(kind==='build'&&!checkWriting())return
  if(kind!=='research'&&!validateBrief())return
  chatView=!web;intent=kind;sent=false;openReview()
 }
@@ -1606,8 +1710,8 @@ const parts={
  voice:['Voice','mic',voiceView],video:['Video','video',videoView],audio:['Sound','audio',audioView],
  agents:['Creative team','team',agentsView],schedule:['Production schedule','calendar',scheduleView]
 }
-const sendButton=()=>'<button class="primary" id="send" '+((web&&!canContinue)||sent?'disabled':'')+'>'+
- (sent?glyph('yes')+'Sent':!chatView?glyph('next')+'Continue in ChatGPT':glyph('send')+actionName())+'</button>'
+const sendButton=()=>'<button class="primary" id="send" '+((web&&!canContinue&&!saveOnly())||sent?'disabled':'')+'>'+
+ (saveOnly()?(sent?glyph('yes')+'Saved':glyph('save')+'Save for ChatGPT'):sent?glyph('yes')+'Sent':!chatView?glyph('next')+'Continue in ChatGPT':glyph('send')+actionName())+'</button>'
 // Curated starters are local. Research always takes a separate, visible chat action.
 const topicSets=[
  [
@@ -1698,9 +1802,9 @@ function briefView(){
   '<div class="fl-line brief-bar"><button class="quiet" id="discuss" aria-label="Refine in chat">'+glyph('chat')+'<span>Refine<span class="long"> in chat</span></span></button><button class="primary" id="preview">'+glyph('eye')+'<span>Review package</span></button></div>'
 }
 function reviewView(){
- const icons={idea:'lamp',output:'output',video:'video',voice:'mic',audio:'audio',agents:'team',visual:'palette',assignment:'person'}
+ const icons={youtube:'video',idea:'lamp',output:'output',video:'video',voice:'mic',audio:'audio',agents:'team',visual:'palette',assignment:'person'}
  const palette=selectedLook()
- const sections=intent==='research'?researchSections():briefSections(targets(),topic)
+ const sections=intent.startsWith('youtube-')?copyReview():intent==='research'?researchSections():briefSections(targets(),topic)
  const timing=intent==='schedule'?'<div class="brief-row">'+glyph('calendar')+
   '<div><h3>Production schedule</h3><div class="review-value">'+esc([p.cadence,p.when,p.zone].join(' · '))+'</div></div>'+
   '<button id="edit-timing" class="quiet" aria-label="Edit production schedule">'+glyph('pencil')+'</button></div>':''
@@ -1711,11 +1815,11 @@ function reviewView(){
  const rows=sections.filter(r=>!intent.startsWith('role-')||r.key!=='agents').map(({key,label,value,detail})=>
   '<div class="brief-row">'+glyph(icons[key])+'<div><h3>'+label+'</h3><div class="review-value">'+
   (key==='visual'&&palette?esc(value.replace(p.palette,palette.name))+mixLegend(palette):esc(value))+'</div>'+
-  (detail?'<p>'+esc(detail)+'</p>':'')+'</div>'+(key==='assignment'?'':'<button class="quiet" data-edit="'+key+'" aria-label="Edit '+label.toLowerCase()+'" title="Edit '+label.toLowerCase()+'">'+glyph('pencil')+'</button>')+'</div>').join('')
- const title=intent==='build'?'Review package':intent==='research'?'Research request':intent==='refine'?'Refine your idea':intent==='schedule'?'Review schedule':'Review assignment'
- const signIn=web&&canContinue&&!$('#login').hidden?'<p class="mini"><a class="link" href="/signin-with-chatgpt" target="_blank" rel="noopener">Sign in with ChatGPT</a> in another tab, then return here to continue.</p>':''
+  (detail?'<p>'+esc(detail)+'</p>':'')+'</div>'+(key==='assignment'||intent.startsWith('youtube-')?'':'<button class="quiet" data-edit="'+key+'" aria-label="Edit '+label.toLowerCase()+'" title="Edit '+label.toLowerCase()+'">'+glyph('pencil')+'</button>')+'</div>').join('')
+ const title=intent.startsWith('youtube-')?'Review writing request':intent==='build'?'Review package':intent==='research'?'Research request':intent==='refine'?'Refine your idea':intent==='schedule'?'Review schedule':'Review assignment'
+ const signIn=web&&(canContinue||saveOnly())&&!$('#login').hidden?'<p class="mini"><a class="link" href="/signin-with-chatgpt" target="_blank" rel="noopener">Sign in with ChatGPT</a> in another tab, then return here to continue.</p>':''
  return '<div class="section-heading"><h2 tabindex="-1" id="review-title">'+title+'</h2>'+(!chatView||sent?'':'<button id="as-text" class="flat">Edit as text</button>')+'</div>'+
-  '<div id="brief-review">'+timing+rows+'</div><p class="mini" role="status" id="action-note">'+esc(actionNote())+'</p>'+signIn+'<div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
+  '<div id="brief-review">'+timing+rows+'</div><p class="mini" role="status" id="action-note" tabindex="-1">'+esc(actionNote())+'</p>'+signIn+'<div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
 }
 function autoSize(el){el.style.height='auto';el.style.height=Math.min(320,el.scrollHeight+2)+'px'}
 function reviewSettings(){
@@ -2127,6 +2231,159 @@ function bindSchedule(){
   reviewFor('schedule')
  }
 }
+function checkWriting(){
+ const key=copyIssue(p)
+ if(!key)return true
+ tab='jobs';reviewing=false;render();focusControl($('[data-key="'+key+'"]'))
+ note(key.endsWith('Guide')?'Describe your custom style.':'Enter your wording or choose a writing style.')
+ return false
+}
+function copyApproved(){
+ return current?.copy?.status==='approved'&&copyFields.every(k=>current.preferences[k]===p[k])
+}
+function copyEditor(k,label){
+ const alternatives=current?.copy?.titles||[]
+ const previous=current?.copy?.previous?.[k]
+ const button=(name,symbol,attr)=>'<button class="quiet" '+attr+' aria-label="'+name+'" title="'+name+'">'+glyph(symbol)+'</button>'
+ const manual=p[k+'Style']==='Write my own'
+ const count=k==='title'?p[k].length:new TextEncoder().encode(p[k]).length
+ return '<div class="copy-editor"><div class="copy-tools"><label for="copy-'+k+'">'+label+'</label>'+
+  (k==='title'&&alternatives.length?'<button id="title-options" class="flat" aria-haspopup="dialog">Titles · '+alternatives.length+chevron+'</button>':'')+
+  (previous&&previous!==p[k]?button('View previous '+k,'back','data-previous="'+k+'"'):'')+
+  button('Edit '+k,'pencil','data-focus-copy="'+k+'"')+
+  (manual||web&&!canContinue||current?.state==='paused'?'':button('Regenerate '+k,'reset','data-rewrite="'+k+'"'))+
+  '</div><div class="fl-free"><textarea id="copy-'+k+'" data-key="'+k+'" maxlength="'+texts[k]+'" rows="'+(k==='title'?2:5)+'" aria-describedby="count-'+k+'">'+esc(p[k])+'</textarea>'+
+  microphone(k,label)+'</div><small id="count-'+k+'">'+count+' / '+texts[k]+(k==='title'?'':' bytes')+'</small></div>'
+}
+function copyView(){
+ const c=current?.copy
+ const review=c?.status==='approved'||c?.status==='review'||(!c&&!!(p.title||p.description)&&!!current)
+ const styles=(k,label,mark,control)=>{
+  const style=p[k+'Style']
+  const custom=style==='Custom'?manualField(k+'Guide','Custom '+k+' style',k==='title'?'A short question. No hype.':'Start with the takeaway, then list verified resources.'):''
+  return '<div class="setting-row">'+glyph(mark)+control+'</div>'+custom+
+   (!review&&style==='Write my own'?copyEditor(k,label):'')
+ }
+ if(c?.request)return '<div class="copy-status" role="status"><span>Waiting for ChatGPT</span>'+
+  '<button id="check-writing" class="flat">Refresh</button><button id="cancel-writing" class="flat">Cancel request</button></div>'+
+  [p.title,p.description].filter(Boolean).map(v=>'<div class="review-value">'+esc(v)+'</div>').join('')
+ const controls=styles('title','YouTube title','pencil',fld('titleStyle','YouTube title'))+
+  styles('description','Description','edit',fld('descriptionStyle','Description'))
+ return '<div id="writing">'+(review?
+  '<details id="writing-styles"><summary>'+glyph('edit')+'Writing styles'+chevron+'</summary>'+controls+'</details>'+
+  copyEditor('title','YouTube title')+copyEditor('description','Description'):controls)+
+  '<div id="copy-decision"></div></div>'
+}
+function updateDecision(){
+ const box=$('#copy-decision')
+ if(!box)return
+ const ok=copyApproved()
+ const complete=p.title.trim()&&p.description.trim()
+ const managed=!!current?.copy||!current
+ box.innerHTML=ok?'<span class="approved">'+glyph('yes')+'Wording approved</span>':
+  complete?'<button id="approve-copy" class="primary">Approve title &amp; description</button>':
+  (copyTarget(p)?'<button id="plan-build" class="flat">'+glyph('eye')+'Review package</button>':'')
+ const ready=$('[data-state="ready"]')
+ if(ready)ready.hidden=(managed||copyFields.some(k=>current.preferences[k]!==p[k]))&&!ok
+ const save=$('#jobSave')
+ if(save)save.classList.toggle('primary',!complete||ok&&current?.state!=='ready')
+ if($('#approve-copy'))$('#approve-copy').onclick=guard(approveWording)
+ if($('#plan-build'))$('#plan-build').onclick=()=>{
+  if(!checkWriting())return
+  if(!topic.trim()){tab='brief';reviewing=false;render();focusControl($('#idea'));note('Add a video idea first.');return}
+  tab='brief';reviewing=false;render();reviewFor('build')
+ }
+}
+function copyChanged(k){
+ const count=$('#count-'+k)
+ if(count){
+  const n=k==='title'?p[k].length:new TextEncoder().encode(p[k]).length
+  count.textContent=n+' / '+texts[k]+(k==='title'?'':' bytes')
+  count.classList.toggle('over',n>texts[k])
+ }
+ updateDecision()
+ if(current&&!copyApproved()){
+  for(const b of $$('#upload-actions,#openupload'))b.hidden=true
+  const hint=$('.publish-hint')
+  if(hint)hint.textContent='Review your changes before upload.'
+ }
+}
+async function approveWording(){
+ if(!checkWriting())return
+ for(const k of ['title','description'])if(!copyValid(k,p[k])){
+  focusControl($('#copy-'+k))
+  throw Error('Check the '+k+' length and remove any angle brackets or title line breaks.')
+ }
+ area.inert=true
+ try{
+  if(!current){
+   const {job}=await call('create_job',{...targets(),topic,requestCopy:'plan'})
+   loadJob(job)
+  }
+  const {job}=await call('approve_copy',{...targets(),topic,id:current.id,updated:current.updated})
+  if(job?.copy?.status!=='approved')throw Error('Approval unconfirmed. Refresh the draft.')
+  loadJob(job);render();await refreshJobs();note('Wording approved. Nothing was uploaded.')
+ }finally{area.inert=false}
+}
+function useWording(k,value){
+ sheet.close()
+ if(p[k]===value)return
+ p[k]=value;edited();render();focusControl($('#copy-'+k))
+}
+function bindWriting(){
+ if($('#check-writing')){
+  $('#check-writing').onclick=guard(()=>pollWriting(true))
+  $('#cancel-writing').onclick=guard(async()=>{
+   const {job}=await call('update_job',{id:current.id,updated:current.updated,requestCopy:'cancel'})
+   loadJob(job);render();await refreshJobs()
+  })
+  watchWriting()
+  return
+ }
+ for(const b of area.querySelectorAll('[data-dictate]'))b.onclick=()=>dictate($('[data-key="'+b.dataset.dictate+'"]'))
+ for(const b of $$('[data-focus-copy]'))b.onclick=()=>focusControl($('#copy-'+b.dataset.focusCopy))
+ for(const b of $$('[data-rewrite]'))b.onclick=()=>{
+  if(!checkWriting())return
+  tab='brief';reviewing=false;render();reviewFor('youtube-'+b.dataset.rewrite)
+ }
+ for(const b of $$('[data-previous]'))b.onclick=()=>{
+  const k=b.dataset.previous,value=current.copy.previous[k]
+  showSheet('Previous '+k,'<div class="review-value">'+esc(value)+'</div><button id="restore-copy">Use previous '+k+'</button>')
+  $('#restore-copy').onclick=()=>useWording(k,value)
+ }
+ if($('#title-options'))$('#title-options').onclick=()=>{
+  const titles=current.copy.titles
+  showSheet('Choose a title','<div class="fl-list copy-list">'+titles.map((v,i)=>
+   '<button data-title-index="'+i+'" aria-pressed="'+(p.title===v)+'"><span>'+(i===0?'<small>Recommended</small>':'')+esc(v)+'</span>'+(p.title===v?tick:'')+'</button>').join('')+'</div>')
+  for(const b of $$('[data-title-index]'))b.onclick=()=>useWording('title',titles[+b.dataset.titleIndex])
+ }
+ updateDecision()
+}
+let copyTimer,checkingCopy=false,copyAttempts=0
+function watchWriting(){
+ clearTimeout(copyTimer)
+ if(current?.copy?.request&&tab==='jobs'&&copyAttempts<30&&!document.hidden)
+  copyTimer=setTimeout(()=>pollWriting(false),web?6000:12000)
+}
+async function pollWriting(manual){
+ const before=current
+ if(!before?.copy?.request||checkingCopy||tab!=='jobs'||sheet.open)return
+ if(dirty){if(manual)note('Save or discard other edits before refreshing.');return}
+ checkingCopy=true
+ try{
+  const response=await call('list_jobs',{id:before.id})
+  const job=response.jobs?.find(j=>j.id===before.id)
+  if(before!==current||dirty||tab!=='jobs')return
+  if(!job)throw Error('Draft unavailable. Check your signed-in account.')
+  if(job.updated!==before.updated){
+   loadJob(job);jobs=jobs.map(j=>j.id===job.id?job:j);render()
+   if(job.copy?.status==='review')note('Ready to review.')
+  }else if(manual)note('Still waiting for suggestions.')
+ }catch(e){if(manual)note(e.message);else copyAttempts=30}
+ finally{checkingCopy=false;copyAttempts++;watchWriting()}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)watchWriting()})
+
 function disclosureSummary(){
  const count=[p.kids,p.disclose].filter(x=>!x.startsWith('Choose')).length
  return count===2?'Complete':count+' of 2'
@@ -2155,21 +2412,20 @@ function jobsView(){
  const legacy=p.channel.trim()?'<div class="release-status"><span>Draft channel · '+esc(p.channel)+'</span><button class="flat" id="clear-channel">Clear</button></div>':''
  const edit=current?'<button class="flat" data-state="'+(paused?'draft':'paused')+'">'+(paused?'Resume':'Pause')+'</button>'+
   (paused?'':'<button data-state="'+(ready?'draft':'ready')+'">'+(ready?'Reopen':'Mark ready')+'</button>'):''
- return '<div class="release">'+bar+fld('title','YouTube title','Add a video title')+
-  fld('description','Description','Chapters, links and credits','area')+legacy+
-  '<div class="release-options"><div class="setting-row">'+glyph('eye')+fld('visibility','Visibility')+'</div>'+
+ return '<div class="release">'+bar+copyView()+legacy+
+  (current?.copy?.request?'':'<div class="release-options"><div class="setting-row">'+glyph('eye')+fld('visibility','Visibility')+'</div>'+
   (p.visibility==='scheduled'?'<label id="release-date">Public release · '+esc(tz)+'<input type="datetime-local" id="release" value="'+releaseTime+'"></label>':'')+
   releaseSection('disclosures','Audience & disclosures','person',disclosureSummary(),grid(fld('kids','Made for kids?'),fld('disclose','Altered or synthetic?')))+
   releaseSection('video-details','Video details','edit',p.category.replace(/^\d+ /,''),grid(fld('category','Category'),fld('notify','Notify subscribers'))+fld('tags','Tags','Separate tags with commas'))+
   releaseSection('finishing','Finishing notes','pencil',p.playlist||p.releaseNote?'Added':'Optional',fld('playlist','Playlist for YouTube Studio')+fld('releaseNote','Checklist','Thumbnail, subtitles or end screen','area'))+'</div>'+
   '<div class="publish-actions">'+edit+'<button id="jobSave" class="'+(ready&&web?'':'primary')+'">'+(current?'Save edits':'Save draft')+'</button></div>'+
-  '<small class="publish-hint">'+(previewOnly?'Preview only · Drafts disappear on reload.':paused?'Draft paused.':ready?'Ready for upload.':current?'Mark ready to choose a video file.':'Saving a draft keeps it private.')+'</small>'+
-  (web?uploadView():ready?'<button id="openupload">Upload a new video in FrameLab ↗</button>':'')+
+  '<small class="publish-hint">'+(previewOnly?'Preview only · Drafts disappear on reload.':paused?'Draft paused.':ready?'Ready for upload.':current?.copy&&!copyApproved()?'':current?'Mark ready to choose a video file.':'Saving a draft keeps it private.')+'</small>')+
+  (current?.copy&&!copyApproved()?'':web?uploadView():ready?'<button id="openupload">Upload a new video in FrameLab ↗</button>':'')+
   (hasYouTube()&&!previewOnly?channelDesk.links():'')+'</div>'
 }
 function showDrafts(){
  const items=jobs.map((j,i)=>'<div><button data-job="'+i+'" aria-current="'+(j.id===current?.id)+'">'+
-  esc(j.preferences.title||j.topic||'Untitled draft')+'<small>'+esc(j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button>'+
+  esc(j.preferences.title||j.topic||'Untitled draft')+'<small>'+esc(j.copy?.status==='pending'?'Waiting for ChatGPT':j.copy?.status==='review'?'Review wording':j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button>'+
   '<button class="quiet" data-del="'+i+'" aria-label="Remove '+esc(j.preferences.title||j.topic||'draft')+'">'+glyph('close')+'</button></div>').join('')
  showSheet('Drafts','<div class="saved-list">'+(items||'<p>'+ (read?'No saved drafts.':'Refresh to load your drafts.')+'</p>')+'</div>'+
   '<div class="fl-line" id="draft-tools"><button id="refresh" class="flat">'+glyph('reset')+'Refresh</button><button id="new">'+glyph('plus')+'New draft</button></div>')
@@ -2178,7 +2434,7 @@ function showDrafts(){
   if(dirty&&!await ask('Leave unsaved changes and start another draft?'))return
   sheet.close()
   current=null;for(const k of [...jobFields,'category'])p[k]=defaults[k]
-  dirty=false;render();focusControl($('[data-key="title"]'))
+  dirty=false;render();focusControl($('#pick-titleStyle'))
  })
  for(const b of $$('[data-job]'))b.onclick=guard(async()=>{
   if(dirty&&!await ask('Replace the current brief with this saved draft?'))return
@@ -2202,8 +2458,9 @@ async function refreshJobs(){
   if(sheet.open&&$('#draft-tools'))showDrafts()
  }
 }
-function loadJob(j){current=j;p=choices(j.preferences);adoptTopic(j.topic);hydrate();dirty=false}
+function loadJob(j){copyAttempts=0;current=j;p=choices(j.preferences);adoptTopic(j.topic);hydrate();dirty=false}
 async function saveJob(state){
+ if(state==='ready'&&current?.copy&&!copyApproved())throw Error('Approve the title and description first.')
  if(state==='ready'&&!validateBrief())return
  if(state==='ready'&&[p.kids,p.disclose].some(x=>x.startsWith('Choose'))){
   $('#disclosures').open=true
@@ -2211,12 +2468,13 @@ async function saveJob(state){
   throw Error('Choose the audience and synthetic content disclosures.')
  }
  if(state==='ready'&&(!p.title.trim()||p.kids.startsWith('Choose')||p.disclose.startsWith('Choose')||p.visibility==='scheduled'&&!(Date.parse(p.releaseAt)>Date.now())))throw Error('Set a title, audience, synthetic disclosure and any scheduled time before marking ready.');
- const result=await call(current?'update_job':'create_job',{...targets(),topic,...current?{id:current.id,updated:current.updated,state:state||current.state}:{}});
+ const result=await call(current?'update_job':'create_job',{...targets(),topic,...current?{id:current.id,updated:current.updated,state:state||(current.state==='ready'&&!copyApproved()&&current.copy?'draft':current.state)}:{requestCopy:'plan'}});
  loadJob(result.job);note('Draft saved · '+current.state);await refreshJobs()
 }
 function bindJobs(){
  if(checkingSession||(web&&!$('#login').hidden))return
  $('#drafts').onclick=showDrafts
+ bindWriting()
  if($('#clear-channel'))$('#clear-channel').onclick=guard(async()=>{
   if(await ask('Clear this draft’s saved channel? You’ll review the destination before upload.')){
    p.channel='';edited();render()
@@ -2292,9 +2550,11 @@ function openReview(key){
  focusControl(key&&$('[data-edit="'+key+'"]')||$('#review-title'))
 }
 function closeReview(){
+ if(intent.startsWith('youtube-')){intent='build';sent=false;reviewing=false;tab='jobs';render();return}
  intent='build';sent=false;reviewing=false;render();focusControl($('#preview'))
 }
 function startEdit(key){
+ if(key==='youtube'){reviewing=false;tab='jobs';intent='build';render();focusControl($('#pick-titleStyle')||$('#copy-title'));return}
  sent=false
  const row=briefSections(targets(),topic).find(r=>r.key===key)
  editSession={key,label:row.label,original:{...p},priorRoles:roles.map(r=>({...r})),topic,dirty}
@@ -2307,20 +2567,21 @@ function cancelEdit(){
  openReview(key)
 }
 function editText(){
- showSheet('Edit as text','<p>Changes apply to this message only. Your settings stay the same.</p>'+
+ showSheet('Edit as text','<p>One-time message. Suggestions will stay in chat.</p>'+
   '<textarea id="raw-brief" rows="12" aria-label="One-time message"></textarea><div class="row"><button id="raw-cancel">Cancel</button><button id="raw-use" class="primary">'+actionName()+'</button></div><p id="raw-status" role="status"></p>')
  const raw=$('#raw-brief')
  raw.value=outgoing()
  $('#raw-cancel').onclick=()=>sheet.close()
  $('#raw-use').onclick=guard(()=>{
   if(!raw.value.trim()){raw.focus();return}
-  return send(raw.value)
+  return send(raw.value,true)
  })
  raw.focus()
 }
 function bindBriefActions(){
  if(guide)return bindGuide()
  if($('#send'))$('#send').onclick=guard(()=>{
+  if((intent==='build'||intent.startsWith('youtube-'))&&!checkWriting())return
   if(intent!=='research'&&!validateBrief())return
   return send(outgoing())
  })
@@ -2483,7 +2744,7 @@ async function switchView(key){
  if(sending||loadingDraft||dictating||guide||editSession||changingChannel)return
  interacted=true;stop();reviewing=false;tab=key
  render()
- if(tab==='jobs'&&!checkingSession&&!read&&(!web||$('#login').hidden))await refreshJobs()
+ if(tab==='jobs'&&!checkingSession&&(!web||$('#login').hidden)&&(!read||current?.copy?.request))await refreshJobs()
 }
 function navigation(){
  const publishing=tab==='jobs'||tab==='channel'
@@ -2499,6 +2760,7 @@ function navigation(){
 }
 
 function render(){
+ clearTimeout(copyTimer)
  dismiss();stopDictation()
  const landing=Object.hasOwn(parts,tab)?tab:''
  if(landing){openPart=landing;tab='brief';if(!['voice','visual'].includes(landing))expanded=true}
@@ -2523,12 +2785,22 @@ function render(){
  }
  el.oninput=()=>{
  if(k==='topic'){topic=el.value;autoSize(el)}else p[k]=ranges[k]?Number(el.value):el.value;
+ if(tab==='jobs'&&copyFields.includes(k))copyChanged(k)
  if(ranges[k])$('#n-'+k).textContent=num(k);
  if(player&&k==='rate')player.playbackRate=p.rate/Number(player.dataset.factor);
  if(player&&k==='gain'&&level)level.gain.value=10**(p.gain/20);
  edited();
  };
  el.onchange=()=>{
+ if(k==='titleStyle'||k==='descriptionStyle'){
+  if(p[k]!=='Custom')p[k.replace('Style','Guide')]=''
+  const reopened=$('#writing-styles')?.open
+  render()
+  if(reopened&&$('#writing-styles'))$('#writing-styles').open=true
+  const editor=k.replace('Style',p[k]==='Custom'?'Guide':'')
+  if(['Custom','Write my own'].includes(p[k]))focusControl($('[data-key="'+editor+'"]'))
+  return
+ }
  if(k==='pitch'&&active){
   if(paused)retuneOnResume=true
   else listen(active,true)
@@ -2568,7 +2840,7 @@ if(web){
 }else{
  window.addEventListener('message',onHost);
  new ResizeObserver(()=>post('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
- rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.3.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
+ rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.4.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
  .then(r=>{bridge=r.hostCapabilities||{};ctx(r.hostContext);ready=true;post('ui/notifications/initialized',{});navigateDraft(r.hostContext?.['openai/deepLink']?.url)}).catch(()=>setup(window.openai?.toolOutput))
 }
 </script></body></html>

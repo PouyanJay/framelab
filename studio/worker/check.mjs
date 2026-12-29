@@ -18,7 +18,8 @@ const ok=async(...args)=>{const r=await call(...args);assert(!r.isError,r.conten
 const bad=async(...args)=>assert((await call(...args)).isError);
 assert((await rpc('server/discover')).capabilities.tools);
 const tools=(await rpc('tools/list')).tools;
-assert.deepEqual(tools.map(t=>t.name),['show_studio','production_context','save_preferences','reset_preferences','create_job','list_jobs','update_job','remove_job']);
+assert.deepEqual(tools.map(t=>t.name),['show_studio','production_context','save_preferences','reset_preferences','create_job','list_jobs','update_job','remove_job','approve_copy']);
+assert.deepEqual(tools.at(-1)._meta.ui.visibility,['app']);
 for(const t of tools)for(const k of ['readOnlyHint','openWorldHint','destructiveHint'])assert.equal(typeof t.annotations[k],'boolean');
 const doc=(await rpc('resources/read',{uri:tools[0]._meta.ui.resourceUri})).contents[0];
 assert(!doc.text.includes('googleapis.com'));
@@ -27,7 +28,7 @@ assert.deepEqual(doc._meta.ui.csp,{connectDomains:[],resourceDomains:[]});
 assert.deepEqual(doc._meta['openai/widgetCSP'].redirect_domains,[doc._meta.ui.domain]);
 for(const t of tools){
   assert.equal(t.annotations.readOnlyHint,['show_studio','production_context','list_jobs'].includes(t.name),t.name);
-  assert.equal(t.annotations.destructiveHint,['save_preferences','reset_preferences','update_job','remove_job'].includes(t.name),t.name);
+  assert.equal(t.annotations.destructiveHint,['save_preferences','reset_preferences','update_job','remove_job','approve_copy'].includes(t.name),t.name);
   assert.equal(t.annotations.openWorldHint,false,t.name);
 }
 console.log('Verified widget domain, explicit external destination, and read, overwrite and delete annotations.');
@@ -110,12 +111,53 @@ let recorded=(await ok('finish',{...ref(transfer),video:'abcdefghijk'},'owner',t
 assert.equal(recorded.state,'transferred');await bad('update_job',{...ref(recorded),state:'ready'});
 await ok('remove_job',ref(recorded));assert.equal((await ok('list_jobs')).jobs.length,0);
 const meta=runInNewContext(assets.upload+';metadata',{TextEncoder,clientID:''});
+{
+
+const requested=(await ok('create_job',{topic:'Night rain',intent:'build',requestCopy:'plan',titleStyle:'Custom',titleGuide:'A question',descriptionStyle:'Educational'},'owner',true)).job
+assert.equal(requested.copy.status,'plan')
+const pendingCopy=(await ok('update_job',{...ref(requested),requestCopy:'both'})).job
+const titles=['Where does the light go?','Light in rain','A city reflected']
+const proposal={...ref(pendingCopy),suggestions:{titles,description:'A night walk.'}}
+await bad('update_job',proposal,'other')
+await bad('update_job',{...proposal,state:'ready'})
+await bad('update_job',{...proposal,suggestions:{...proposal.suggestions,titles:['A','A','B']}})
+await bad('update_job',{...proposal,suggestions:{...proposal.suggestions,description:'é'.repeat(2501)}})
+const delivered=(await ok('update_job',proposal)).job
+assert.equal(delivered.copy.status,'review')
+assert.equal(delivered.preferences.title,titles[0])
+assert.equal(delivered.preferences.titleGuide,'A question')
+assert(!delivered.intent)
+await bad('update_job',proposal)
+await bad('update_job',{...ref(delivered),state:'ready'})
+await bad('show_studio',{draftId:delivered.id},'other')
+assert.equal((await ok('show_studio',{draftId:delivered.id})).job.updated,delivered.updated)
+const approved=(await ok('approve_copy',{...ref(delivered),title:titles[1],description:'Edited.'})).job
+const marked=(await ok('update_job',{...ref(approved),state:'ready'})).job
+assert.equal(marked.copy.status,'approved')
+const revised=(await ok('update_job',{...ref(marked),description:'Changed after review'})).job
+assert.equal(revised.copy.status,'review')
+assert.equal(revised.state,'draft')
+await bad('begin',ref(revised),'owner',true)
+const rewrite=(await ok('update_job',{...ref(revised),requestCopy:'description'})).job
+await bad('update_job',{...ref(rewrite),suggestions:{titles}})
+const rewriteResult=(await ok('update_job',{...ref(rewrite),suggestions:{description:'New wording.'}})).job
+assert.equal(rewriteResult.preferences.title,titles[1])
+assert.equal(rewriteResult.copy.previous.description,'Changed after review')
+const own=(await ok('update_job',{...ref(rewriteResult),titleStyle:'Write my own'})).job
+await bad('update_job',{...ref(own),requestCopy:'both'})
+const waiting=(await ok('update_job',{...ref(own),requestCopy:'description'})).job
+const cancelled=(await ok('update_job',{...ref(waiting),requestCopy:'cancel'})).job
+await bad('update_job',{...ref(waiting),suggestions:{description:'Stale.'}})
+await ok('remove_job',ref(cancelled))
+console.log('Passed YouTube writing, revision isolation, manual text, approval and regeneration.')
+
+}
 const s={...defaults,title:'Film',disclose:'Yes',kids:'No',visibility:'scheduled',releaseAt:'2031-09-10T14:00:00.000Z'};
 assert.throws(()=>meta({...s,kids:'Choose before upload'}));assert.throws(()=>meta({...s,releaseAt:'2010-01-01T00:00:00Z'}));assert.equal(meta(s).status.publishAt,s.releaseAt);assert.equal(meta(s).status.privacyStatus,'private');assert.equal(meta({...s,visibility:'unlisted'}).status.publishAt,undefined);
 assert.equal((await serve(new Request('https://test/actions',{method:'POST'}),db)).status,403);
 let brief=makeBrief(choices({voice:'reed',roles:JSON.stringify([{active:true,name:'My role',task:'narrative'}]),mode:'Pick roles',direction:'original',resolution:'2160p'}),'Prototype');
 for(const t of ['My role','2160p','original',namedVoices.reed.id])assert(brief.includes(t));
-console.log('Verified resources, '+Object.keys(schema).length+' settings, 8 tools, user isolation, job locks, YouTube metadata and voice selection.');
+console.log('Verified resources, '+Object.keys(schema).length+' settings, 9 tools, user isolation, job locks, YouTube metadata and voice selection.');
 // Publisher config and viewer consent use separate flows. Never load a client ID from a visitor.
 const testChannel={id:'abc',title:'Example',handle:'@example'}
 const channelDesk={status:()=>({active:testChannel,connected:true})}
@@ -202,10 +244,10 @@ for(const term of ['English and Persian','Indigo and gold','Book serif','Ambient
  assert.equal(directed.split(term).length,2)
 }
 const grouped=briefSections(choices({voice:'mira',format:'short'}),'A drop of rain')
-assert.deepEqual(grouped.map(r=>r.key),['idea','output','video','voice','audio'])
+assert.deepEqual(grouped.map(r=>r.key),['idea','output','video','voice','audio','youtube'])
 assert.match(grouped[2].value,/9:16/)
 assert.match(grouped[3].value,/Mira/)
 assert.deepEqual(briefSections(choices({scope:'concept'}),'Sketch').map(r=>r.key),['idea','output'])
 assert.match(brief,/## Idea\nPrototype\noriginal\n\n## Output/)
 assert.match(brief,/Do not upload or publish\./)
-for(const path of ['v2-1','v2-2'])assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-'+path+'.html'})).contents[0].text,doc.text)
+for(const path of ['v2-1','v2-2','v2-3'])assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-'+path+'.html'})).contents[0].text,doc.text)

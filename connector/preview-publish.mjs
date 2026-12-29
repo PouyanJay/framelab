@@ -25,16 +25,36 @@ function uploadView() {
 }
 function bindUpload() {}
 const samples = new Map()
-async function previewCall(name, args) {
-  if (name === 'show_studio') return { preferences: {}, tab: 'brief' }
-  if (name === 'list_jobs') return { jobs: [...samples.values()].reverse() }
-  if (name === 'remove_job') return samples.delete(args.id)
-  if (name === 'create_job' || name === 'update_job') {
-    const { topic, id = crypto.randomUUID(), state = 'draft', updated, ...preferences } = args
-    if (!topic.trim() && !preferences.title.trim()) throw Error('Add a title or a topic first.')
-    const job = { topic, id, state, preferences, updated: Date.now() }
-    samples.set(id, job)
-    return { job }
-  }
-  throw Error('Unavailable in the design preview.')
+async function previewCall(name,args={}){
+ if(name==='show_studio')return {preferences:{},tab:'brief'}
+ if(name==='list_jobs')return {jobs:[...samples.values()].filter(j=>!args.id||args.id===j.id).reverse()}
+ if(name==='remove_job')return samples.delete(args.id)
+ if(['create_job','update_job','approve_copy'].includes(name)){
+  const {topic,id=crypto.randomUUID(),state,updated,requestCopy,suggestions,...patch}=args
+  const old=samples.get(id)
+  if(name!=='create_job'&&(!old||old.updated!==updated))throw Error('Refresh your draft.')
+  const preferences=choices(patch,old?.preferences||defaults)
+  const copy=reviseCopy(old,preferences,{requestCopy,suggestions,approve:name==='approve_copy'})
+  const job={topic:topic??old?.topic??'',id,state:state||old?.state||'draft',preferences,copy,updated:new Date(Math.max(Date.now(),(Date.parse(updated)||0)+1)).toISOString()}
+  if(job.state==='ready'&&copy?.status!=='approved')job.state='draft'
+  samples.set(id,job)
+  return {job}
+ }
+ throw Error('Unavailable in the design preview.')
+}
+async function previewWriting(){
+ const request=copyRequest()
+ const task=await prepareCopy(request)
+ if(request){
+  const sample={}
+  if(request!=='description')sample.titles=task.preferences.title?
+   ['Rain, Light and a Hidden City','An Evening in Reflection','Through the Glass']:
+   ['What a Raindrop Reveals','A City Inside a Raindrop','How Rain Changes the Light']
+  if(request!=='title')sample.description=task.preferences.description?
+   'An example rewrite. Follow the changing light across a rain-soaked street.':
+   'Watch the city change as a single drop catches the light. This example demonstrates review and editing.'
+  await previewCall('update_job',{id:task.id,updated:task.updated,suggestions:sample})
+ }
+ loadJob(samples.get(task.id));intent='build';tab='jobs';reviewing=false;sheet.close();render();await refreshJobs()
+ note('Example wording only. Nothing was sent.')
 }

@@ -5,7 +5,7 @@ import { ORIGIN, VERSION } from './config.mjs'
 
 export function buildWidget(staticDir) {
   const source = (name) => readFileSync('../studio/worker/' + name, 'utf8')
-  const panel = source('panel.html')
+  const panel = source('panel.html').replaceAll('2.4.0', VERSION)
     .replaceAll('Sign in with ChatGPT', 'Sign in to FrameLab')
     .replaceAll('/signin-with-chatgpt', '/login')
   // Keep the embedded document small. Do not send every voice recording in
@@ -13,10 +13,6 @@ export function buildWidget(staticDir) {
   const sampleRoot = ORIGIN + '/samples/'
   const embeddedPanel = panel
     .replace('data:image/webp;base64,__ART__', sampleRoot + 'studio.webp')
-    .replace(
-      "appInfo:{name:'FrameLab',version:'2.3.0'}",
-      `appInfo:{name:'FrameLab',version:'${VERSION}'}`,
-    )
     .replace(/\/\/ Preview speed and pitch[\s\S]*?function playUI/, 'function playUI')
     .replace(
       /function stop\(\)[\s\S]*?function edited\(\)/,
