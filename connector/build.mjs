@@ -77,7 +77,7 @@ await build({
             .replaceAll('/signin-with-chatgpt', '/login')
             .replace(
               "/*ACCOUNT*/''",
-              `'<a class="link" id="account-link" href="/account">Manage account</a>'`,
+              `'<a class="nav-action" id="account-link" aria-label="Manage account" href="/account">'+glyph('person')+'Account</a>'`,
             ),
           loader: 'text',
         }))
@@ -106,11 +106,13 @@ if (vercel) {
   // with public samples and a read-only fixture, without provisioning a database.
   if (process.env.VERCEL_ENV === 'preview') {
     const source = (name) => readFileSync('../studio/worker/' + name, 'utf8')
+    const sourcePreview = readFileSync('preview-publish.mjs', 'utf8')
+    if (/fetch\(|initTokenClient|XMLHttpRequest/.test(sourcePreview)) throw Error('Preview must remain offline')
     const preview = source('panel.html')
       .replace('<title>', `<meta name="robots" content="noindex">
         <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
         <title>Preview · `)
-      .replace('From an idea to a video.', 'Design preview · Simulated ChatGPT handoff')
+      .replace('From an idea to a video.', 'Preview · Sample data')
       .replace(/const canContinue=.*/, 'const canContinue=true')
       .replace(/function actionNote\(\)\{[\s\S]*?async function continueInChat\(/, `function actionNote(){
         return chatView?'ChatGPT preview. The next click is a simulation. Nothing is sent.':'Preview the next step here. Nothing is saved or sent to ChatGPT.'
@@ -122,23 +124,15 @@ if (vercel) {
         showSheet('End of preview','<p>In a connected chat, this step sends the reviewed request to ChatGPT. This demo keeps everything in this tab.</p>')
       }
       const uuid=`)
-      .replace(/async function call\([\s\S]*?function setup\(/, `async function call(name){
-        if(name==='show_studio')return {preferences:{},tab:'brief'}
-        if(name==='list_jobs')return {jobs:[]}
-        throw Error('Saving is unavailable in this preview.')
-      }
-      function setup(`)
-      .replace("if(web&&(checkingSession||!$('#login').hidden))", 'if(web)')
-      .replace('id="open-channel"', 'id="open-channel" disabled')
-      .replace('Manage existing videos in Studio', 'Channel access is off in preview')
+      .replace(/async function call\([\s\S]*?function setup\(/, 'const call=previewCall;\nfunction setup(')
+      .replace('const previewOnly=false', 'const previewOnly=true')
     if (preview.includes('fetch(') || preview.includes('location.assign(url.href)') ||
-        !preview.includes('End of preview') || !preview.includes('async function call(name){'))
+        !preview.includes('End of preview') || !preview.includes('const call=previewCall;'))
       throw Error('Check the offline Studio preview before building')
     writeFileSync(staticDir + '/studio-preview.html', html(preview, source('creative.mjs'), true, {
       art: source('banner.txt'),
       sounds: source('voices.txt'),
-      upload: `function uploadView(){return ''}
-        function bindUpload(){if($('#jobSave'))$('#jobSave').disabled=true}`,
+      upload: sourcePreview,
     }))
   }
   // Publish only the approved walkthrough and its English captions.

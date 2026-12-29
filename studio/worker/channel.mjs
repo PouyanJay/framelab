@@ -211,13 +211,28 @@ const channelDesk = (() => {
     }
     return result
   }
+  async function identities(auth) {
+    const found = new Map()
+    let pageToken
+    do {
+      const q = new URLSearchParams({ part: 'snippet,contentDetails', mine: 'true', maxResults: '50' })
+      if (pageToken) q.set('pageToken', pageToken)
+      const r = await request(auth, 'youtube/v3/channels?' + q)
+      for (const v of r.items || []) {
+        const playlist = v.contentDetails?.relatedPlaylists?.uploads
+        if (!v.id || !playlist || !v.snippet?.title) continue
+        found.set(v.id, { id: v.id, title: v.snippet.title, handle: v.snippet.customUrl || v.id, playlist })
+      }
+      pageToken = r.nextPageToken
+    } while (pageToken)
+    if (!found.size) throw Error('No YouTube channel found. Choose another Google account.')
+    return [...found.values()]
+  }
   async function identify(auth) {
-    const r = await request(auth, 'youtube/v3/channels?part=snippet,contentDetails&mine=true')
-    const v = r.items?.[0],
-      playlist = v?.contentDetails?.relatedPlaylists?.uploads
-    if (r.items?.length !== 1 || !v.id || !playlist || !v.snippet?.title)
-      throw Error('Choose a Google account with one YouTube channel.')
-    return { id: v.id, title: v.snippet.title, handle: v.snippet.customUrl || v.id, playlist }
+    const found = await identities(auth)
+    if (found.length !== 1)
+      throw Error('Select a single channel in Google to confirm this change.')
+    return found[0]
   }
   function authorize(edit = false) {
     if (!window.google?.accounts?.oauth2)
@@ -253,6 +268,7 @@ const channelDesk = (() => {
     )
   }
   async function pageOfVideos(more = false) {
+    const g = generation
     const qs = new URLSearchParams({
       part: 'contentDetails',
       playlistId: account.playlist,
@@ -260,59 +276,67 @@ const channelDesk = (() => {
     })
     if (more && next) qs.set('pageToken', next)
     const list = await request(session, 'youtube/v3/playlistItems?' + qs)
-    const ids = list.items.map((i) => i.contentDetails?.videoId).filter(validId)
+    if (g !== generation) return
+    const ids = (list.items || []).map((i) => i.contentDetails?.videoId).filter(validId)
     const batch = await getVideos(session, account.id, ids)
+    if (g !== generation) return
+    loaded = true
     if (!more) videos.clear()
     for (const v of batch) videos.set(v.id, v)
     next = list.nextPageToken
   }
-  function clear() {
-    generation++
-    account = session = editor = next = null
+  let channels = [], loaded = false
+  function clearVideos() {
+    editor = next = null
     selected.clear()
     videos.clear()
+    loaded = false
     report = []
     search = ''
     phase = 'browse'
     notice = ''
     for (const url of urls) URL.revokeObjectURL(url)
     urls = []
-  }
-  async function connect() {
-    const g = generation
-    const reuse = !account && channel && token && expiry > Date.now() + 60000
-    const auth = reuse ? { token, until: expiry } : await authorize()
-    const who = await identify(auth).catch((e) => {
-      if (reuse) expiry = 0
-      throw e
-    })
-    if (g !== generation) return
-    if (reuse && who.id !== channel.id) throw Error('Channel mismatch. Please reconnect YouTube.')
-    if (account && account.id !== who.id && selected.size)
-      throw Error('That is a different channel. Disconnect first to discard the current edits.')
-    if (!account || account.id !== who.id) clear()
-    account = who
-    session = auth
-    try {
-      await pageOfVideos()
-    } catch (e) {
-      if (!videos.size && !selected.size) clear()
-      throw e
-    }
-  }
-  function disconnect() {
-    const old = hasAuth(editor) ? editor.token : session?.token || editor?.token
-    clear()
+    // A different read identity must never inherit an upload permission.
     token = ''
     expiry = 0
     channel = null
+  }
+  function clear() {
+    generation++
+    clearVideos()
+    account = session = null
+    channels = []
+  }
+  function status() {
+    return { active: account, choices: channels, connected: !!hasAuth(session),
+      pending: selected.size > 0, busy: working }
+  }
+  function choose(index) {
+    if (!channels[index] || !hasAuth(session)) throw Error('Reconnect YouTube to continue.')
+    if (selected.size) throw Error('Clear your video selection before changing channels.')
+    clearVideos()
+    account = channels[index]
+  }
+  async function connect() {
+    const g = generation
+    const auth = await authorize()
+    const found = await identities(auth)
+    if (g !== generation) return
+    const same = found.find(c => c.id === account?.id)
+    if (selected.size && !same)
+      throw Error('Choose the same channel to keep your video edits.')
+    if (!same) clear()
+    session = auth
+    channels = found
+    account = same || (found.length === 1 ? found[0] : null)
+  }
+  function disconnect() {
+    const old = hasAuth(editor) ? editor.token : session?.token || editor?.token || token
+    clear()
     if (old)
       google.accounts.oauth2.revoke(old, (r) =>
-        say(
-          r.successful
-            ? 'YouTube disconnected.'
-            : 'Signed out locally. Check Google Account permissions to finish revoking access.',
-        ),
+        note(r.successful ? 'YouTube disconnected.' : 'Signed out locally. Check Google Account permissions to finish revoking access.'),
       )
   }
   function hasAuth(a) {
@@ -611,30 +635,12 @@ const channelDesk = (() => {
   function view() {
     for (const url of urls) URL.revokeObjectURL(url)
     urls = []
-    const accountRow =
-      '<div class="yt-actions"><div><h3>' +
-      esc(account?.title) +
-      '</h3><small>' +
-      esc(account?.handle) +
-      '</small></div>' +
-      btn('disconnect', 'Disconnect') +
-      '</div>'
     const intro =
-      '<div class="yt-intro"><h2>' + glyph('video') + 'Existing YouTube videos</h2><p>Edit titles, descriptions and thumbnails for videos already on your channel.</p></div>' +
-      (!publicClient
-        ? '<p>Google sign-in is unavailable. Open the official FrameLab Studio.</p>'
-        : btn(
-            'connect',
-            channel && token && expiry > Date.now() + 60000
-              ? 'Continue with ' + esc(channel.title)
-              : 'Connect YouTube',
-            true,
-          )) +
-      '<p>FrameLab starts with read access. Google asks for editing permission when you apply changes.</p>'
-    let content = !account
-      ? intro
-      : accountRow +
-        (!hasAuth(session) && phase !== 'done' ? btn('connect', 'Reconnect YouTube') : '') +
+      '<div class="yt-intro"><h2>' + glyph('video') + 'Existing YouTube videos</h2><p>' +
+      (channels.length ? 'Choose a channel above to load its videos.' :
+        'Select Connect YouTube above to view your videos. Editing access is requested when you apply changes.') + '</p></div>'
+    const content = !account ? intro :
+        (!hasAuth(session) && phase !== 'done' ? '<p>Reconnect your channel above to continue.</p>' : '') +
         (phase === 'browse'
           ? browse()
           : phase === 'edit'
@@ -662,13 +668,18 @@ const channelDesk = (() => {
       content +
       '<div class="yt-foot"><a class="external-studio" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube Studio in a new tab">YouTube Studio' +
       glyph('linkOut') +
-      '</a><p class="yt-links">YouTube API Services · ' +
+      '</a>' + links() + '</div></div>'
+    )
+  }
+  function links() {
+    return (
+      '<p class="yt-links">YouTube API Services · ' +
       ext('https://www.youtube.com/t/terms', 'YouTube Terms') +
       ' · ' +
       ext(infoURL + '/privacy/', 'Privacy') +
       ' · ' +
       ext('https://myaccount.google.com/permissions', 'Google access') +
-      '</p></div></div>'
+      '</p>'
     )
   }
   function say(msg) {
@@ -718,37 +729,38 @@ const channelDesk = (() => {
       }
     }
   }
-  function choose() {
+  function updateSelection() {
     const count = $('#yt-count')
     if (count) count.textContent = selected.size + ' of ' + cap + ' selected'
     if ($('#yt-edit')) $('#yt-edit').disabled = !selected.size
     for (const el of $$('[data-pick]')) el.disabled = !el.checked && selected.size >= cap
   }
-  function bind() {
-    const connectButton = $('#yt-connect')
-    if (connectButton && !window.google?.accounts?.oauth2) {
-      connectButton.disabled = true
-      if (!preload) {
-        preload = new Promise((done, reject) => {
-          const s = document.createElement('script')
-          s.src = 'https://accounts.google.com/gsi/client'
-          s.onload = done
-          s.onerror = reject
-          document.head.append(s)
-        })
-      }
-      preload
-        .then(() => (connectButton.disabled = false))
-        .catch(() => {
-          preload = null
-          connectButton.disabled = false
-          say('Unable to load Google sign-in. Reload the page.')
-        })
+  function prepare(button) {
+    if (window.google?.accounts?.oauth2) return
+    button.disabled = true
+    if (!preload) {
+      preload = new Promise((done, reject) => {
+        const script = document.createElement('script')
+        script.src = 'https://accounts.google.com/gsi/client'
+        script.onload = done
+        script.onerror = reject
+        document.head.append(script)
+      })
     }
-    on('connect', connect)
-    on('disconnect', async () => {
-      if (await ask('Revoke FrameLab’s YouTube access and discard any unsaved edits?')) disconnect()
+    preload.then(() => { button.disabled = false }).catch(() => {
+      preload = null
+      if (button.isConnected) {
+        button.disabled = false
+        const retry = button.onclick
+        button.onclick = () => {
+          button.onclick = retry
+          prepare(button)
+        }
+        note('Google sign-in did not load. Select Connect YouTube to retry.')
+      }
     })
+  }
+  function bind() {
     on('more', () => pageOfVideos(true))
     on('refresh', async () => {
       if (
@@ -759,11 +771,14 @@ const channelDesk = (() => {
       await pageOfVideos()
       selected.clear()
     })
+    if (account && hasAuth(session) && !working && !loaded && $('#yt-refresh')) {
+      $('#yt-refresh').click()
+    }
     if ($('#yt-search'))
       $('#yt-search').oninput = (e) => {
         search = e.target.value
         $('#yt-rows').innerHTML = rows()
-        choose()
+        updateSelection()
       }
     if ($('#yt-rows'))
       $('#yt-rows').onchange = async (e) => {
@@ -782,9 +797,9 @@ const channelDesk = (() => {
             el.checked = true
           else selected.delete(id)
         }
-        choose()
+        updateSelection()
       }
-    choose()
+    updateSelection()
     on('edit', () => {
       if (selected.size) phase = 'edit'
     })
@@ -882,10 +897,14 @@ const channelDesk = (() => {
     token = ''
     channel = null
     expiry = 0
-    if (tab === 'channel') area.replaceChildren()
+    if (tab === 'channel' || tab === 'jobs') {
+      if (sheet.open) sheet.close()
+      area.replaceChildren()
+      $('nav').replaceChildren()
+    }
   })
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted && tab === 'channel') redraw()
+    if (e.persisted && (tab === 'channel' || tab === 'jobs')) render()
   })
-  return { view, bind, clear }
+  return { view, links, bind, clear, prepare, status, connect, choose, disconnect, enabled: publicClient }
 })()

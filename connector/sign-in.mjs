@@ -77,12 +77,10 @@ async function attempt(action) {
     }
     stage = 'redirect'
     if (inChatGPT) location.reload()
-    else
-      location.replace(
-        new URLSearchParams(location.search).get('return_to') === '/?view=jobs'
-          ? '/?view=jobs'
-          : '/',
-      )
+    else {
+      const next = new URLSearchParams(location.search).get('return_to')
+      location.replace(['/?view=jobs', '/?view=channel'].includes(next) ? next : '/')
+    }
   } catch (error) {
     if (error.cause === 429) explain('Too many attempts. Wait a minute and try again.')
     else if (action === 'demo') explain('Could not open the sample studio. Check your review code.')

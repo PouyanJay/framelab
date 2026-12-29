@@ -11,7 +11,7 @@
     "directory": "node directory.mjs --build",
     "build:vercel": "node build.mjs --vercel",
     "test:vercel": "npm run build:vercel && DEPLOY_TARGET=vercel node --test test/*.test.mjs",
-    "browser:vercel": "DEPLOY_TARGET=vercel node test/browser.mjs && node test/widget-audio.mjs"
+    "browser:vercel": "DEPLOY_TARGET=vercel node test/browser.mjs && node test/widget-audio.mjs && node test/publish.mjs"
   },
   "dependencies": {
     "@cloudflare/workers-oauth-provider": "1.5.0",

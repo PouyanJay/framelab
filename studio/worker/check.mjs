@@ -117,8 +117,10 @@ let brief=makeBrief(choices({voice:'reed',roles:JSON.stringify([{active:true,nam
 for(const t of ['My role','2160p','original',namedVoices.reed.id])assert(brief.includes(t));
 console.log('Verified resources, '+Object.keys(schema).length+' settings, 8 tools, user isolation, job locks, YouTube metadata and voice selection.');
 // Publisher config and viewer consent use separate flows. Never load a client ID from a visitor.
+const testChannel={id:'abc',title:'Example',handle:'@example'}
+const channelDesk={status:()=>({active:testChannel,connected:true})}
 const uploadHtml=(clientID,signedIn,extra={})=>runInNewContext(assets.upload+';uploadView()',{
- clientID,current:null,esc:v=>v,$:s=>s==='#login'?{hidden:signedIn}:null,...extra
+ window:{},channelDesk,clientID,current:null,esc:v=>v,$:s=>s==='#login'?{hidden:signedIn}:null,...extra
 });
 const fake='0123456789-example.apps.googleusercontent.com';
 const readyDraft={current:{state:'ready'}}
@@ -127,18 +129,27 @@ assert.equal(uploadHtml(fake,true),'')
 for(const state of ['draft','paused','transferred','uncertain','uploading'])assert.equal(uploadHtml(fake,true,{current:{state}}),'')
 assert.match(uploadHtml('',true,readyDraft),/upload manually/)
 assert.doesNotMatch(uploadHtml('',true,readyDraft),/testID|client ID|id="connect"/)
-assert.match(uploadHtml(fake,true,readyDraft),/Choose upload channel/)
+assert.match(uploadHtml(fake,true,readyDraft),/Allow uploads to @example/)
 assert.doesNotMatch(uploadHtml(fake,true,readyDraft),/Connect YouTube|studio\.youtube\.com/)
 let requested,details,connectedMessage;
 const google={accounts:{oauth2:{initTokenClient:options=>{details=options;return {requestAccessToken:r=>{requested=r}}},hasGrantedAllScopes:()=>true}}};
-const isolated={clientID:fake,window:{google},google,$:()=>({hidden:true}),esc:s=>s,current:null,render:()=>{},note:m=>connectedMessage=m,
- fetch:async(url,opts)=>{assert(url.endsWith('channels?part=snippet&mine=true'));assert.equal(opts.headers.Authorization,'Bearer test-only');return {ok:true,json:async()=>({items:[{id:'abc',snippet:{title:'Example',customUrl:'@example'}}]})}}};
+let identities=[testChannel]
+const isolated={channelDesk,clientID:fake,window:{google},google,$:()=>({hidden:true}),esc:s=>s,current:null,render:()=>{},note:m=>connectedMessage=m,
+ fetch:async(url,opts)=>{assert(url.endsWith('channels?part=snippet&mine=true'));assert.equal(opts.headers.Authorization,'Bearer test-only');return {ok:true,json:async()=>({items:identities})}}};
 const sampleApi=runInNewContext(assets.upload+';({googleLogin,uploadView})',isolated);
 sampleApi.googleLogin();assert.equal(requested.prompt,'select_account');assert.equal(details.client_id,fake);
 assert.equal(details.scope.split(' ').length,2);
 assert(details.scope.endsWith('/youtube.readonly')&&details.scope.includes('/youtube.upload '));
-await details.callback({error:'access_denied'});assert.match(connectedMessage,/not connected/);
-await details.callback({access_token:'test-only',expires_in:3600});assert.match(sampleApi.uploadView(),/@example/);
+await details.callback({error:'access_denied'});assert.match(connectedMessage,/not granted/);
+for(identities of [[{id:'different'}],[testChannel,{id:'second'}],[]]){
+ await details.callback({access_token:'test-only',expires_in:3600})
+ assert.match(connectedMessage,/Select only Example/)
+ isolated.current={state:'ready'}
+ assert.doesNotMatch(sampleApi.uploadView(),/Review upload/)
+}
+identities=[testChannel]
+isolated.current=null
+await details.callback({access_token:'test-only',expires_in:3600});assert.match(connectedMessage,/granted for Example/);
 assert.doesNotMatch(sampleApi.uploadView(),/Review upload/);isolated.current={state:'ready'};assert.match(sampleApi.uploadView(),/Review upload/);
 assert.match(doc.text,/Upload a new video in FrameLab/);assert.doesNotMatch(doc.text,/initTokenClient/);
 console.log('Passed simulated Google selection, declined access, channel identity, and ready-job checks. No live uploads.');

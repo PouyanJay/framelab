@@ -10,6 +10,7 @@ import sounds from '../studio/worker/voices.txt'
 import tabIcon from '../studio/worker/tab-icon.txt'
 import logic from '../studio/worker/creative.mjs?raw'
 import upload from '../studio/worker/upload.mjs?raw'
+import channelDesk from '../studio/worker/channel.mjs?raw'
 import { ORIGIN, RESOURCE, SCOPE, REDIRECT } from './config.mjs'
 import { demoOwner, authenticate, accountChange, current, limit } from './identity.mjs'
 import { account, page, login, consent, privacy } from './screens.mjs'
@@ -318,7 +319,13 @@ async function app(req, env) {
       /^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(env.YOUTUBE_CLIENT_ID || '')
         ? env.YOUTUBE_CLIENT_ID
         : ''
-    return new Response(html(panel, logic, true, { ...assets, clientId, pluginId: env.FRAMELAB_PLUGIN_ID }), {
+    return new Response(html(panel, logic, true, {
+      ...assets,
+      clientId,
+      pluginId: env.FRAMELAB_PLUGIN_ID,
+      // Keep Google authorization in enabled, signed-in web sessions only.
+      upload: clientId ? assets.upload + '\n;' + channelDesk : assets.upload,
+    }), {
       headers: { 'Content-Type': 'text/html; charset=utf-8' },
     })
   }

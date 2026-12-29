@@ -5,8 +5,8 @@ import { runInNewContext } from 'node:vm'
 import assert from 'node:assert/strict'
 const source = readFileSync(new URL('./channel.mjs', import.meta.url), 'utf8')
 const instrumented = source.replace(
-  /return \{\s*view,\s*bind,\s*clear\s*\}/,
-  'return {view,bind,clear,connect,disconnect,selected,videos,draft,changes,parseUpdates,apply,dirtyItems,pageOfVideos,report:()=>report,phase:s=>{phase=s}}',
+  'return { view, links, bind, clear, prepare, status, connect, choose, disconnect, enabled: publicClient }',
+  'return {view,bind,clear,status,choose,connect,disconnect,selected,videos,draft,changes,parseUpdates,apply,dirtyItems,pageOfVideos,report:()=>report,phase:s=>{phase=s}}',
 )
 assert.notEqual(instrumented, source)
 const owner = 'UCsample'
@@ -130,6 +130,7 @@ const desk = runInNewContext(instrumented + '\n;channelDesk', {
   fetch,
   clientID: 'fixture',
   publicClient: true,
+  note: () => {},
   glyph: () => '',
   infoURL: 'https://framelab.pouyan.ai',
   channel: null,
@@ -148,9 +149,10 @@ assert.equal(desk.view().match(/Connect YouTube/g)?.length, 1)
 assert.match(desk.view(), /Open YouTube Studio in a new tab/)
 assert.doesNotMatch(desk.view(), /Choose upload channel|Review upload/)
 await desk.connect()
+await desk.pageOfVideos()
 await desk.pageOfVideos(true)
 assert.equal(desk.videos.size, 3)
-assert.match(desk.view(), /Sample &lt;channel/)
+assert.equal(desk.status().active.title, 'Sample <channel>')
 assert(!desk.videos.has(data[3].id))
 const [a, b, c] = data.map((v) => v.id)
 const pick = (id) => desk.selected.set(id, desk.draft(desk.videos.get(id)))

@@ -135,7 +135,6 @@ body.web main:has(#channel-desk){overflow:clip}
 .quiet{border:0;background:transparent;justify-content:center;min-width:44px;min-height:44px;padding:6px;color:var(--muted)}
 .quiet:hover,.quiet:focus-visible{color:var(--fg);background:var(--well)}
 
-#brief-more svg{width:22px;height:22px}
 #screen[data-panel=brief]{gap:14px}
 #composer{border:1px solid var(--line);border-radius:18px;padding:14px 14px 9px;transition:border-color .15s}
 .web #composer{background:#09090a}
@@ -265,11 +264,92 @@ body.web main:has(#channel-desk){overflow:clip}
 nav,.web nav{display:grid;grid-template-columns:auto auto 1fr;gap:20px;padding:0 4%;border-bottom:1px solid var(--line)}
 nav button,.web nav button{min-height:48px;padding:0 5px;border-radius:0}
 nav button[aria-pressed=true],.web nav button[aria-pressed=true]{background:none;color:var(--fg);box-shadow:inset 0 -2px var(--hot)}
-#brief-more{justify-self:end;align-self:stretch;border-radius:50%;width:46px;margin-right:-7px}
-#publish-nav{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:9px;gap:6px;border:0}
+/* Publish shares one channel control across both views. */
+#publish-nav{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:16px 4% 0;padding:4px;border:0;border-radius:14px;background:var(--well)}
 #publish-nav[hidden]{display:none}
-#publish-nav button{font-size:.88rem;border-radius:10px;min-height:44px}
-#publish-nav button[aria-pressed=true]{background:var(--well);box-shadow:none;color:var(--fg)}
+#publish-nav button{border:1px solid transparent;font-size:.89rem;font-weight:570;border-radius:11px;min-height:44px;color:var(--muted)}
+#publish-nav button[aria-pressed=true]{background:var(--bg);box-shadow:none;border-color:var(--line);color:var(--fg)}
+nav .nav-action,.web nav .nav-action{display:flex;align-items:center;justify-self:end;gap:7px;max-width:100%;min-height:44px;padding:0;color:var(--fg);font-size:.88rem;font-weight:600;text-decoration:none}
+nav .nav-action:hover,.web nav .nav-action:hover{background:none;color:var(--accent)}
+.nav-action span,.draft-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yt-symbol{width:22px;height:20px;flex:none;color:var(--accent)}
+#youtube-connect svg:last-child:not(:first-child),#drafts svg:last-child{width:16px;height:16px;flex:none;color:var(--muted)}
+#youtube-connect[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#youtube-connect[aria-expanded=true]{box-shadow:none}
+#fl-sheet:has(#channel-options){position:fixed;inset:auto;margin:0;width:min(340px,94vw);padding:16px;gap:9px;max-height:80dvh}
+#channel-options{display:grid;gap:3px}
+#channel-options button{display:flex;align-items:center;padding:7px;gap:10px;min-height:46px;border:0;background:none;text-align:left;font-size:.92rem;overflow-wrap:anywhere}
+#channel-options button:hover{background:var(--well)}
+#channel-options button[aria-pressed=true]{color:var(--accent)}
+#channel-options svg{flex:none;width:18px;height:18px}
+#channel-options button span{flex:1}
+#channel-options small,.saved-list small{display:block;font-weight:450;font-size:.82rem}
+#channel-options .divider{height:1px;background:var(--line);margin-block:6px}
+#screen:is([data-panel=jobs],[data-panel=channel]){padding-top:10px}
+.draft-bar,.draft-bar h2,#drafts,.saved-list>div,.publish-actions,.release summary,.release-status,.publish-hint{display:flex;align-items:center;gap:9px}
+.draft-bar{justify-content:space-between;min-height:46px}
+.draft-bar h2{font-size:1rem;letter-spacing:-.01em}
+.draft-bar h2 svg{color:var(--muted)}
+#drafts{flex:none;min-height:44px;font-weight:540;font-size:.9rem;padding:0 2px 0 8px;border:0;background:none;color:var(--muted)}
+#drafts:hover{color:var(--fg)}
+.release{display:grid;gap:13px}
+.release>label,.release .stack>label,.release .grid>label,.web .release label{color:var(--muted);font-size:.875rem;font-weight:500}
+.release :is(textarea,input){color:var(--fg)}
+.release [data-key=description]{height:86px;min-height:76px}
+.release-options{display:grid}
+.release-options .setting-row{border:0}
+.release details{border:0;border-top:1px solid var(--line);border-radius:0;padding:0}
+.release details[open]>summary{margin:0}
+.release summary{min-height:53px;font-size:.93rem;font-weight:550;list-style:none}
+.release summary::-webkit-details-marker{display:none}
+.release summary>svg:first-child,.release .setting-row>svg{color:var(--muted)}
+.release summary>svg:last-child{width:16px;height:16px;flex:none;color:var(--muted);transform:rotate(-90deg)}
+.release details[open]>summary>svg:last-child{transform:none}
+.release details[open]>summary{color:var(--accent)}
+.release summary small{margin-left:auto;font-size:.85rem;font-weight:470;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.release details>.stack{padding:2px 0 16px}
+.release .setting-row label{font-size:.93rem}
+.publish-actions{flex-wrap:wrap}
+.publish-actions .primary{flex:1;min-height:46px}
+.publish-actions button{min-height:44px}
+.publish-actions .flat{padding-inline:10px}
+.release-status{font-size:.865rem;justify-content:space-between;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.release-status button{flex:none}
+.saved-list{display:grid;max-height:54dvh;overflow:auto}
+.saved-list>div{border-bottom:1px solid var(--line)}
+.saved-list button:first-child{flex:1;text-align:left;padding:10px 3px;border:0;overflow-wrap:anywhere}
+.saved-list button[aria-current=true]{color:var(--accent)}
+.saved-list button:first-child:hover{background:var(--well)}
+#draft-tools button{display:flex;gap:8px;align-items:center;min-height:44px}
+#draft-tools #new{flex:1;justify-content:center}
+#draft-tools #refresh{margin-left:5px}
+#release-date{padding-bottom:14px}
+.publish-hint{justify-content:center;flex-wrap:wrap;line-height:1.5;margin:8px 0 4px}
+.release .yt-links{text-align:center;color:var(--muted);margin:0}
+.release .yt-links a{color:inherit;text-underline-offset:3px}
+#upload-actions{display:grid;gap:12px;border-top:1px solid var(--line);padding:15px 0 0}
+#upload-actions #file{padding:7px;font-size:.9rem}
+#upload-actions #file::file-selector-button{border:0;border-radius:8px;background:var(--well);padding:8px 11px;margin-right:9px;color:var(--fg);cursor:pointer}
+#upload-actions .primary{min-height:46px}
+#defaults{margin-top:0}
+#defaults .fl-list button{background:transparent}
+#defaults .fl-list button:hover{background:var(--well)}
+#discuss{font-size:.9rem;font-weight:570;padding-inline:9px}
+#preview{flex:1}
+@media(max-width:465px){
+ nav[aria-label=Studio],.web nav[aria-label=Studio]{gap:10px}
+ nav .nav-action,.web nav .nav-action{gap:5px;font-size:.8rem}
+ #publish-nav{margin-top:12px}
+ #publish-nav button{font-size:.85rem}
+ .release summary small{max-width:42%;font-size:.79rem}
+}
+@media(max-width:360px){
+ #discuss .long{display:none}
+ .release summary{font-size:.86rem;gap:6px}
+ #youtube-connect .yt-symbol{width:18px}
+ .draft-bar h2{font-size:.93rem}
+ .publish-actions button{font-size:.82rem;padding-inline:8px}
+}
 #guide{font-size:.84rem;white-space:nowrap;flex:none}
 #guide svg{color:var(--accent)}
 #guide:hover{color:var(--fg)}
@@ -634,7 +714,7 @@ async function call(name,args={}){
  const req=await fetch('/actions',{method:'POST',headers:{'content-type':'application/json','X-Frame-Request':'1'},body:JSON.stringify({method:'tools/call',jsonrpc:'2.0',id:++seq,params})});
  if(req.status===401){
   $('#login').hidden=false
-  if(reviewing)render()
+  if(reviewing||tab==='jobs')render()
   throw Error('Sign in to the FrameLab workspace first.')
  }
  if(!req.ok)throw Error('FrameLab could not complete this request. Try again.')
@@ -918,7 +998,7 @@ function adoptTopic(value){
  p.direction=''
  if(/^multilingual$/i.test(p.language.trim()))p.language=''
 }
-const settingsButton='<button id="brief-more" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" class="quiet">'+glyph('settings')+'</button>'
+const previewOnly=false
 const sheet=document.createElement('dialog')
 sheet.id='fl-sheet'
 sheet.setAttribute('aria-labelledby','sheet-label')
@@ -943,26 +1023,24 @@ function showSheet(title,content,{symbol='',back}={}){
  else (back?$('#sheet-back'):$('#sheet-close')).focus({preventScroll:true})
  sheet.scrollTop=0
 }
-function showActions(){
- showSheet('Settings','<div class="fl-list">'+[
-  ['discuss','chat','Refine in chat'],
-  ['save','save','Save as my defaults'],['clear','reset','Reset saved defaults']
- ].map(([id,ic,title])=>'<button id="'+id+'">'+glyph(ic)+title+'</button>').join('')+'</div>'+(web&&$('#login').hidden?/*ACCOUNT*/'':'')+
- (web&&!$('#login').hidden?'<p><a class="link" href="/signin-with-chatgpt?return_to='+encodeURIComponent(tab==='jobs'?'/?view=jobs':'/')+'" target="_top">Sign in with ChatGPT to save your work ↗</a></p>':'')+'<p class="mini">Your prompt stays with this project.</p>')
- $('#discuss').onclick=guard(()=>{sheet.close();reviewFor('refine')})
+function defaultsView(){
+ if(web&&(previewOnly||checkingSession||!$('#login').hidden))return ''
+ return '<details id="defaults" class="part"><summary>'+glyph('save')+'Brief defaults<span class="part-hint"></span>'+chevron+'</summary>'+
+  '<div class="fl-list"><button id="save">'+glyph('save')+'Save current settings</button><button id="clear">'+glyph('reset')+'Reset saved defaults</button></div></details>'
+}
+function bindDefaults(){
+ if(!$('#save'))return
  $('#save').onclick=guard(async()=>{
-   if(!validateBrief(false))return
-   const save=targets()
-   for(const k of [...jobFields,'direction'])delete save[k]
-   await call('save_preferences',save)
-   sheet.close();note('Saved your defaults. Your prompt is unchanged.')
+  if(!validateBrief(false))return
+  const save=targets()
+  for(const k of [...jobFields,'direction'])delete save[k]
+  await call('save_preferences',save)
+  note('Saved your defaults. Your prompt is unchanged.')
  })
  $('#clear').onclick=guard(async()=>{
-  sheet.close()
-  if(!await ask('Reset saved defaults for future projects? Your current brief and saved drafts will stay as they are.'))return
+  if(!await ask('Reset saved defaults for future projects? Your current brief and drafts will stay as they are.'))return
   await call('reset_preferences');note('Saved defaults reset.')
  })
- if(web&&(checkingSession||!$('#login').hidden)){$('#save').disabled=true;$('#clear').disabled=true}
 }
 const microphone=(k,title)=>'<button type="button" class="quiet mic" data-dictate="'+k+'" aria-label="Dictate '+esc(title)+'" title="Dictate '+esc(title)+' · Your browser may use its speech service">'+glyph('mic')+'</button>'
 function manualField(k,label,hint){
@@ -1616,8 +1694,8 @@ function briefView(){
  return composer()+issues+
   '<div class="brief-options">'+outputView('main')+part('visual')+part('voice')+
   '<button id="tune" class="quiet" aria-controls="customize" aria-expanded="'+expanded+'">'+glyph('edit')+'<span>More settings</span>'+chevron+'</button>'+
-  '<div id="customize" '+(expanded?'':'hidden')+'>'+outputView('details')+part('video')+part('audio')+part('agents')+part('schedule')+'</div></div>'+
-  '<div class="fl-line brief-bar"><button class="primary" id="preview">'+glyph('eye')+'<span>Review package</span></button></div>'
+  '<div id="customize" '+(expanded?'':'hidden')+'>'+outputView('details')+part('video')+part('audio')+part('agents')+part('schedule')+defaultsView()+'</div></div>'+
+  '<div class="fl-line brief-bar"><button class="quiet" id="discuss" aria-label="Refine in chat">'+glyph('chat')+'<span>Refine<span class="long"> in chat</span></span></button><button class="primary" id="preview">'+glyph('eye')+'<span>Review package</span></button></div>'
 }
 function reviewView(){
  const icons={idea:'lamp',output:'output',video:'video',voice:'mic',audio:'audio',agents:'team',visual:'palette',assignment:'person'}
@@ -2049,47 +2127,112 @@ function bindSchedule(){
   reviewFor('schedule')
  }
 }
+function disclosureSummary(){
+ const count=[p.kids,p.disclose].filter(x=>!x.startsWith('Choose')).length
+ return count===2?'Complete':count+' of 2'
+}
+function releaseSection(id,title,mark,summary,body){
+ return '<details id="'+id+'"><summary>'+glyph(mark)+title+'<small>'+esc(summary)+'</small>'+chevron+'</summary><div class="stack">'+body+'</div></details>'
+}
+function publisherSignIn(existing=false){
+ const title=existing?'Existing YouTube videos':'Release drafts'
+ const hint=existing?'Sign in to see your YouTube connection options.':'Sign in to save drafts and see YouTube connection options.'
+ const next=existing?'channel':'jobs'
+ return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph(existing?'video':'upload')+title+'</h2><p>'+hint+'</p></div>'+
+  '<a class="btn primary" target="_top" href="/signin-with-chatgpt?return_to=%2F%3Fview%3D'+next+'">Sign in with ChatGPT</a></div>'
+}
 function jobsView(){
  if(checkingSession)return '<p role="status">Loading drafts…</p>'
- const locked=current&&!['paused','draft','ready'].includes(current.state);
- const cards=jobs.map((j,i)=>'<div class="job"><button class="'+(j.id===current?.id?'selected':'')+'" data-job="'+i+'">'+esc(j.preferences.title||j.topic||'Untitled brief')+'<small>'+esc(j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button><button class="flat" data-del="'+i+'">Remove</button></div>').join('');
- let local=p.releaseAt?new Date(p.releaseAt):null;local=local&&!isNaN(local)?new Date(local.getTime()-local.getTimezoneOffset()*60000).toISOString().slice(0,16):'';
- if(web&&!$('#login').hidden)return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('upload')+'Release drafts</h2><p>Sign in to save release drafts. Mark a draft ready to choose a file and upload it to YouTube.</p></div><a class="btn primary" target="_top" href="/signin-with-chatgpt?return_to=%2F%3Fview%3Djobs">Sign in with ChatGPT</a></div>'
- return '<div class="row"><h3 class="queue-title">'+glyph('upload')+'Release drafts</h3><button id="refresh" class="flat">Refresh</button><button id="new">New draft</button></div>'+
- (cards?'<div class="stack">'+cards+'</div>':'<p>'+ (read?'Save a draft to keep the brief and release settings together.':'Refresh to load saved drafts.')+'</p>')+
- (locked?'<p>'+esc(current.state==='transferred'?'Video transferred. Manage it in YouTube Studio.':'Check this upload in YouTube Studio before trying again.')+'</p>':
- '<div class="box"><h3>'+(current?'Edit job · '+esc(current.state):'New release')+'</h3>'+fld('title','YouTube title','Add a title or save a topic as a draft')+fld('description','Description','Chapters, links and credits','area')+grid(fld('channel','Channel','Optional channel name, handle or ID'),fld('visibility','Visibility'))+
- (p.visibility==='scheduled'?'<label>Public release · '+esc(tz)+'<input type="datetime-local" id="release" value="'+local+'"></label>':'')+
- grid(fld('category','Category'),fld('notify','Notify subscribers'),fld('kids','Made for kids?'),fld('disclose','Altered or synthetic?'))+fld('tags','Tags','Separate tags with commas')+
- more('Manual finishing steps',fld('playlist','Playlist for YouTube Studio'),fld('releaseNote','Release checklist','Add a thumbnail, subtitles or an end screen.','area'))+
- '<div class="row"><button id="jobSave" class="primary fill">'+(current?'Save edits':'Save draft')+'</button>'+(current?'<button data-state="'+(current.state==='ready'?'draft':'ready')+'">'+(current.state==='ready'?'Reopen':'Mark ready')+'</button><button data-state="'+(current.state==='paused'?'draft':'paused')+'">'+(current.state==='paused'?'Resume':'Pause')+'</button>':'')+'</div><p>Mark a saved draft ready to choose a file. Uploading or scheduling requires your approval.</p></div>')+
- (web?uploadView():current?.state==='ready'?'<button class="fill" id="openupload">Upload a new video in FrameLab ↗</button><p>Choose this ready draft in the web studio to review the file and destination.</p>':'')
+ if(web&&!$('#login').hidden)return publisherSignIn()
+ const locked=current&&!['paused','draft','ready'].includes(current.state)
+ const title=current?current.preferences.title||current.topic||'Untitled draft':'New draft'
+ const bar='<div class="draft-bar"><h2>'+glyph('upload')+'<span class="draft-label">'+esc(title)+'</span></h2>'+
+  '<button id="drafts" aria-haspopup="dialog">Drafts'+(jobs.length?' · '+jobs.length:'')+chevron+'</button></div>'
+ if(locked)return bar+'<p>'+esc(current.state==='transferred'?'Video transferred. Manage it in YouTube Studio.':'Check this upload in YouTube Studio before trying again.')+'</p>'
+ const local=new Date(p.releaseAt)
+ const releaseTime=isNaN(local)?'':new Date(local.getTime()-local.getTimezoneOffset()*60000).toISOString().slice(0,16)
+ const ready=current?.state==='ready',paused=current?.state==='paused'
+ const legacy=p.channel.trim()?'<div class="release-status"><span>Draft channel · '+esc(p.channel)+'</span><button class="flat" id="clear-channel">Clear</button></div>':''
+ const edit=current?'<button class="flat" data-state="'+(paused?'draft':'paused')+'">'+(paused?'Resume':'Pause')+'</button>'+
+  (paused?'':'<button data-state="'+(ready?'draft':'ready')+'">'+(ready?'Reopen':'Mark ready')+'</button>'):''
+ return '<div class="release">'+bar+fld('title','YouTube title','Add a video title')+
+  fld('description','Description','Chapters, links and credits','area')+legacy+
+  '<div class="release-options"><div class="setting-row">'+glyph('eye')+fld('visibility','Visibility')+'</div>'+
+  (p.visibility==='scheduled'?'<label id="release-date">Public release · '+esc(tz)+'<input type="datetime-local" id="release" value="'+releaseTime+'"></label>':'')+
+  releaseSection('disclosures','Audience & disclosures','person',disclosureSummary(),grid(fld('kids','Made for kids?'),fld('disclose','Altered or synthetic?')))+
+  releaseSection('video-details','Video details','edit',p.category.replace(/^\d+ /,''),grid(fld('category','Category'),fld('notify','Notify subscribers'))+fld('tags','Tags','Separate tags with commas'))+
+  releaseSection('finishing','Finishing notes','pencil',p.playlist||p.releaseNote?'Added':'Optional',fld('playlist','Playlist for YouTube Studio')+fld('releaseNote','Checklist','Thumbnail, subtitles or end screen','area'))+'</div>'+
+  '<div class="publish-actions">'+edit+'<button id="jobSave" class="'+(ready&&web?'':'primary')+'">'+(current?'Save edits':'Save draft')+'</button></div>'+
+  '<small class="publish-hint">'+(previewOnly?'Preview only · Drafts disappear on reload.':paused?'Draft paused.':ready?'Ready for upload.':current?'Mark ready to choose a video file.':'Saving a draft keeps it private.')+'</small>'+
+  (web?uploadView():ready?'<button id="openupload">Upload a new video in FrameLab ↗</button>':'')+
+  (hasYouTube()&&!previewOnly?channelDesk.links():'')+'</div>'
+}
+function showDrafts(){
+ const items=jobs.map((j,i)=>'<div><button data-job="'+i+'" aria-current="'+(j.id===current?.id)+'">'+
+  esc(j.preferences.title||j.topic||'Untitled draft')+'<small>'+esc(j.state)+(j.preferences.visibility==='scheduled'&&j.preferences.releaseAt?' · '+esc(new Date(j.preferences.releaseAt).toLocaleString()):'')+'</small></button>'+
+  '<button class="quiet" data-del="'+i+'" aria-label="Remove '+esc(j.preferences.title||j.topic||'draft')+'">'+glyph('close')+'</button></div>').join('')
+ showSheet('Drafts','<div class="saved-list">'+(items||'<p>'+ (read?'No saved drafts.':'Refresh to load your drafts.')+'</p>')+'</div>'+
+  '<div class="fl-line" id="draft-tools"><button id="refresh" class="flat">'+glyph('reset')+'Refresh</button><button id="new">'+glyph('plus')+'New draft</button></div>')
+ $('#refresh').onclick=guard(async()=>{sheet.close();await refreshJobs();if(tab==='jobs'&&!sheet.open)showDrafts()})
+ $('#new').onclick=guard(async()=>{
+  if(dirty&&!await ask('Leave unsaved changes and start another draft?'))return
+  sheet.close()
+  current=null;for(const k of [...jobFields,'category'])p[k]=defaults[k]
+  dirty=false;render();focusControl($('[data-key="title"]'))
+ })
+ for(const b of $$('[data-job]'))b.onclick=guard(async()=>{
+  if(dirty&&!await ask('Replace the current brief with this saved draft?'))return
+  sheet.close();loadJob(jobs[b.dataset.job]);render()
+ })
+ for(const b of $$('[data-del]'))b.onclick=guard(async()=>{
+  const j=jobs[b.dataset.del]
+  if(!await ask('Remove “'+(j.preferences.title||j.topic||'Untitled draft')+'” from FrameLab? YouTube is unaffected.'))return
+  sheet.close()
+  await call('remove_job',{id:j.id,updated:j.updated})
+  if(j.id===current?.id)current=null
+  await refreshJobs()
+  if(tab==='jobs'&&!sheet.open)showDrafts()
+ })
 }
 async function refreshJobs(){
  const r=await call('list_jobs');jobs=r.jobs;read=true;
  if(current&&!dirty){const fresh=jobs.find(x=>x.id===current.id);if(fresh)loadJob(fresh);else current=null}
- if(tab==='jobs')render()
+ if(tab==='jobs'){
+  render()
+  if(sheet.open&&$('#draft-tools'))showDrafts()
+ }
 }
 function loadJob(j){current=j;p=choices(j.preferences);adoptTopic(j.topic);hydrate();dirty=false}
 async function saveJob(state){
  if(state==='ready'&&!validateBrief())return
+ if(state==='ready'&&[p.kids,p.disclose].some(x=>x.startsWith('Choose'))){
+  $('#disclosures').open=true
+  focusControl($(p.kids.startsWith('Choose')?'#pick-kids':'#pick-disclose'))
+  throw Error('Choose the audience and synthetic content disclosures.')
+ }
  if(state==='ready'&&(!p.title.trim()||p.kids.startsWith('Choose')||p.disclose.startsWith('Choose')||p.visibility==='scheduled'&&!(Date.parse(p.releaseAt)>Date.now())))throw Error('Set a title, audience, synthetic disclosure and any scheduled time before marking ready.');
  const result=await call(current?'update_job':'create_job',{...targets(),topic,...current?{id:current.id,updated:current.updated,state:state||current.state}:{}});
- loadJob(result.job);note('Job saved · '+current.state);await refreshJobs()
+ loadJob(result.job);note('Draft saved · '+current.state);await refreshJobs()
 }
 function bindJobs(){
  if(checkingSession||(web&&!$('#login').hidden))return
- $('#refresh').onclick=guard(refreshJobs);$('#new').onclick=guard(async()=>{
- if(dirty&&!await ask('Leave unsaved changes and start another job?'))return;
- current=null;for(const k of [...jobFields,'kids','disclose','notify','visibility'])p[k]=defaults[k];dirty=false;render()
- });
- for(const b of $$('[data-job]'))b.onclick=guard(async()=>{if(dirty&&!await ask('Replace the current brief with this saved job?'))return;loadJob(jobs[b.dataset.job]);render()});
- for(const b of $$('[data-del]'))b.onclick=guard(async()=>{const j=jobs[b.dataset.del];if(!await ask('Remove “'+(j.preferences.title||j.topic||'Untitled brief')+'” from FrameLab? YouTube is unaffected.'))return;
- await call('remove_job',{id:j.id,updated:j.updated});if(j.id===current?.id)current=null;await refreshJobs();note('Record removed. YouTube is unchanged.')});
+ $('#drafts').onclick=showDrafts
+ if($('#clear-channel'))$('#clear-channel').onclick=guard(async()=>{
+  if(await ask('Clear this draft’s saved channel? You’ll review the destination before upload.')){
+   p.channel='';edited();render()
+  }
+ })
  if($('#release'))$('#release').oninput=e=>{const d=new Date(e.target.value);p.releaseAt=isNaN(d)?'':d.toISOString();edited()};
  if($('#jobSave'))$('#jobSave').onclick=guard(()=>saveJob());
  for(const b of $$('[data-state]'))b.onclick=guard(()=>saveJob(b.dataset.state));
- if(web)bindUpload();else if($('#openupload'))$('#openupload').onclick=guard(async()=>{const url=host+'/#jobs';if(ready&&bridge?.openLinks)await rpc('ui/open-link',{url});else if(window.openai?.openExternal)window.openai.openExternal({href:url});else openWebLink(url)})
+ if(web)bindUpload()
+ else if($('#openupload'))$('#openupload').onclick=guard(openPublisher)
+}
+async function openPublisher(view){
+ const url=host+(view==='channel'?'/#channel':'/#jobs')
+ if(ready&&bridge?.openLinks)await rpc('ui/open-link',{url})
+ else if(window.openai?.openExternal)window.openai.openExternal({href:url})
+ else openWebLink(url)
 }
 // Preview speed and pitch independently using a pitch-preserving media player and a resampled WAV.
 let ac,player,level,sourceAudio,active='',playSeq=0,blobURL;
@@ -2195,6 +2338,8 @@ function bindBriefActions(){
   $('#done').onclick=guard(()=>{if(validateBrief())openReview(editSession.key)})
  }else{
   $('#guide').onclick=()=>{stop();guide={idea:topic,step:0,draft:{...p}};render();focusControl($('.guide h2'))}
+  bindDefaults()
+  $('#discuss').onclick=()=>reviewFor('refine')
   $('#preview').onclick=()=>reviewFor('build')
   $('#tune').onclick=()=>toggleCustomize(!expanded)
   for(const part of area.querySelectorAll('[data-part]'))part.ontoggle=()=>{
@@ -2235,13 +2380,107 @@ function openWebLink(url){
  const link=document.createElement('a')
  link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.click()
 }
+const youtubeMark='<svg class="yt-symbol" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.5" y="2.5" width="21" height="15" rx="4"/><path d="M10 7L15 10L10 13Z" fill="currentColor" stroke-linejoin="round"/></svg>'
+function hasYouTube(){
+ return web&&window.top===window.self&&typeof channelDesk!=='undefined'&&channelDesk.enabled&&
+  !checkingSession&&(tab==='channel'||$('#login').hidden)
+}
 function channelView(){
- if(web&&typeof channelDesk!=='undefined'&&window.top===window.self)return channelDesk.view();
- return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('video')+'Existing YouTube videos</h2><p>Review edits to titles, descriptions and thumbnails before applying them.</p></div><button class="primary" id="open-channel">Manage existing videos in Studio '+glyph('linkOut')+'</button></div>'
+ if(checkingSession)return '<p role="status">Loading…</p>'
+ if(hasYouTube())return channelDesk.view()
+ if(web&&!$('#login').hidden)return publisherSignIn(true)
+ if(web&&window.top===window.self)return '<p>Direct connection is unavailable in this studio. Manage videos in YouTube Studio.</p>'
+ return '<div class="yt-stack"><div class="yt-intro"><h2>'+glyph('video')+'Existing YouTube videos</h2><p>Connect your channel in the web studio to review edits.</p></div><button class="primary" id="open-channel">Manage existing videos in Studio '+glyph('linkOut')+'</button></div>'
+}
+function navAction(publishing){
+ if(!publishing){
+  if(!web||checkingSession)return ''
+  return $('#login').hidden?/*ACCOUNT*/'':'<a class="nav-action" href="/signin-with-chatgpt" target="_top">'+glyph('person')+'Sign in</a>'
+ }
+ if(hasYouTube()){
+  const {active,choices,connected}=channelDesk.status()
+  const name=choices.length&&!connected?'Reconnect YouTube':active?active.title:choices.length?'Choose channel':'Connect YouTube'
+  return '<button class="nav-action" id="youtube-connect" '+(choices.length?'aria-haspopup="dialog" aria-expanded="false"':'')+' title="'+esc(name)+'">'+
+   youtubeMark+'<span>'+esc(name)+'</span>'+(choices.length?chevron:'')+'</button>'
+ }
+ if(checkingSession||web&&!$('#login').hidden)return ''
+ if(!web)return tab==='channel'||current?.state==='ready'?'':'<button class="nav-action" id="open-publisher">'+youtubeMark+'Open Studio'+glyph('linkOut')+'</button>'
+ return '<a class="nav-action" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">'+youtubeMark+'YouTube Studio'+glyph('linkOut')+'</a>'
+}
+function placement(){
+ const trigger=$('#youtube-connect')
+ if(!trigger||!$('#channel-options')||!sheet.open)return
+ const rect=trigger.getBoundingClientRect(),edge=10
+ const below=innerHeight-rect.bottom-edge
+ const up=below<220&&rect.top>below
+ sheet.style.maxHeight=Math.max(140,Math.min(innerHeight*.8,up?rect.top-16:below-6))+'px'
+ sheet.style.top=Math.max(edge,Math.min(innerHeight-sheet.offsetHeight-edge,up?rect.top-sheet.offsetHeight-6:rect.bottom+6))+'px'
+ sheet.style.left=Math.max(edge,Math.min(innerWidth-edge,rect.right)-sheet.offsetWidth)+'px'
+}
+window.addEventListener('resize',placement)
+function chooseChannel(){
+ const {active,choices,connected}=channelDesk.status()
+ const rows=choices.map((c,i)=>'<button data-channel="'+i+'" aria-pressed="'+(active?.id===c.id)+'">'+youtubeMark+
+  '<span>'+esc(c.title)+'<small>'+esc(c.handle||c.id)+'</small></span>'+(active?.id===c.id?tick:'')+'</button>').join('')
+ const actions=previewOnly?'':'<button id="other-channel">'+glyph('plus')+(connected?'Use another account':'Reconnect YouTube')+'</button>'
+ showSheet(previewOnly?'Sample channels':'YouTube channel','<div id="channel-options">'+rows+
+  '<div class="divider"></div>'+actions+'<button id="leave-channel">'+glyph('linkOut')+'Disconnect</button></div>')
+ $('#youtube-connect').setAttribute('aria-expanded','true')
+ placement()
+ const close=()=>{sheet.close();clean()}
+ function clean(){
+  sheet.style.removeProperty('left');sheet.style.removeProperty('top');sheet.style.removeProperty('max-height')
+  sheet.removeEventListener('click',outside)
+  $('#youtube-connect')?.setAttribute('aria-expanded','false')
+ }
+ function outside(e){
+  const rect=sheet.getBoundingClientRect()
+  if(e.target===sheet&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))close()
+ }
+ sheet.addEventListener('click',outside)
+ sheet.addEventListener('close',clean,{once:true})
+ for(const b of $$('[data-channel]'))b.onclick=()=>{
+  close()
+  if(connected&&active?.id===choices[+b.dataset.channel].id)return
+  channelAction(connected?'select':'connect',+b.dataset.channel)
+ }
+ if($('#other-channel'))$('#other-channel').onclick=()=>{close();channelAction('connect')}
+ $('#leave-channel').onclick=()=>{close();channelAction('disconnect')}
+}
+let changingChannel=false
+async function channelAction(kind,index){
+ if(changingChannel||!hasYouTube()||channelDesk.status().busy)return
+ if(kind!=='disconnect'&&channelDesk.status().pending&&(kind==='select'||channelDesk.status().connected)){
+  note('Finish or clear the selected videos before switching channels.');return
+ }
+ if(kind==='disconnect'&&!previewOnly&&!await ask('Disconnect YouTube, revoke access and discard unsaved video edits?'))return
+ changingChannel=true
+ const controls=$$('nav button')
+ for(const b of controls)b.disabled=true
+ area.inert=true
+ try{
+  if(kind==='disconnect')channelDesk.disconnect()
+  else if(kind==='connect')await channelDesk.connect()
+  else channelDesk.choose(index)
+  render()
+  if(kind!=='disconnect'&&!channelDesk.status().active&&channelDesk.status().choices.length)chooseChannel()
+ }catch(e){note(e.message||'Could not connect YouTube. Try again.')}
+ finally{
+  changingChannel=false;area.inert=false
+  for(const b of controls)if(b.isConnected)b.disabled=false
+ }
+}
+function bindChannelControl(){
+ const b=$('#youtube-connect')
+ if(b){
+  b.onclick=()=>channelDesk.status().choices.length?chooseChannel():channelAction('connect')
+  channelDesk.prepare(b)
+ }
+ if($('#open-publisher'))$('#open-publisher').onclick=guard(openPublisher)
 }
 let publishView='jobs'
 async function switchView(key){
- if(sending||loadingDraft||dictating||guide||editSession)return
+ if(sending||loadingDraft||dictating||guide||editSession||changingChannel)return
  interacted=true;stop();reviewing=false;tab=key
  render()
  if(tab==='jobs'&&!checkingSession&&!read&&(!web||$('#login').hidden))await refreshJobs()
@@ -2251,12 +2490,11 @@ function navigation(){
  if(publishing)publishView=tab
  const locked=guide||editSession?' disabled':''
  $('nav').innerHTML='<button data-tab="brief" aria-pressed="'+!publishing+'"'+locked+'>Brief</button>'+
-  '<button data-publish aria-pressed="'+publishing+'"'+locked+'>Publish</button>'+settingsButton
+  '<button data-publish aria-pressed="'+publishing+'"'+locked+'>Publish</button>'+navAction(publishing)
  const sub=$('#publish-nav')
  sub.hidden=!publishing
  sub.innerHTML=publishing?['jobs','channel'].map(k=>'<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+tabs[k]+'</button>').join(''):''
- $('#brief-more').disabled=!!locked
- $('#brief-more').onclick=showActions
+ bindChannelControl()
  for(const b of $$('nav [data-tab],nav [data-publish]'))b.onclick=guard(()=>switchView(b.dataset.tab||publishView))
 }
 
@@ -2269,14 +2507,8 @@ function render(){
  area.innerHTML=({brief:briefView,jobs:jobsView,channel:channelView})[tab]();
  if(tab==='channel'){
    $('#msg').textContent='';
-   if($('#open-channel'))$('#open-channel').onclick=guard(async()=>{
-    const url='https://studio.framelab.pouyan.ai/#channel';
-    if(web&&window.top===window.self){location.assign(url);return}
-    if(ready&&bridge?.openLinks)await rpc('ui/open-link',{url});
-    else if(window.openai?.openExternal)window.openai.openExternal({href:url});
-    else openWebLink(url)
-   });
-   else channelDesk.bind();
+   if($('#open-channel'))$('#open-channel').onclick=guard(()=>openPublisher('channel'));
+   else if(hasYouTube())channelDesk.bind();
    return
  }
  if(tab==='brief'){
@@ -2302,6 +2534,9 @@ function render(){
   else listen(active,true)
  }
  
+ if(k==='kids'||k==='disclose')$('#disclosures small').textContent=disclosureSummary()
+ if(k==='category')$('#video-details small').textContent=p.category.replace(/^\d+ /,'')
+ if(k==='releaseNote'||k==='playlist')$('#finishing small').textContent=p.playlist||p.releaseNote?'Added':'Optional'
  if(['format','scope','style','visibility'].includes(k))render()
  }}
  for(const b of $$('[data-voice]'))b.onclick=()=>{stop();p.voice=b.dataset.voice;edited();render();$('[data-voice="'+p.voice+'"]').focus({preventScroll:true})};
@@ -2324,11 +2559,11 @@ if(web){
  call('show_studio').then(data=>{
   checkingSession=false
   if(!interacted)return setup(data)
-  if(tab==='jobs'){render();guard(refreshJobs)()}
+  if(tab==='jobs'){render();guard(refreshJobs)()}else if(tab==='channel')render()
  }).catch(()=>{
   checkingSession=false
   $('#login').hidden=false
-  if(!interacted||tab==='jobs'||reviewing)render()
+  if(!interacted||tab==='jobs'||tab==='channel'||reviewing)render()
  })
 }else{
  window.addEventListener('message',onHost);

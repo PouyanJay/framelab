@@ -64,17 +64,19 @@ A release draft contains metadata. Saving one never starts a render, schedules a
 
 ### Brief preferences
 
-The settings gear lets you refine a request in conversation or manage defaults without saving the current prompt. More settings remembers its open or closed state on supported devices. Speech recognition is optional. A browser may process audio through its speech service. FrameLab receives the text you choose to insert and does not store recordings. If microphone access is unavailable, use keyboard dictation.
+Select **Refine in chat** next to **Review package** to discuss the brief. Use **More settings → Brief defaults** to save or reset preferences without saving the current prompt. More settings remembers its open or closed state on supported devices. Speech recognition is optional. A browser may process audio through its speech service. FrameLab receives the text you choose to insert and does not store recordings. If microphone access is unavailable, use keyboard dictation.
 
 ### YouTube and privacy
 
-[Publish → Existing videos](https://studio.framelab.pouyan.ai/#channel) opens the editor for existing videos. Connect your YouTube account, select up to ten uploads and compare your changes before applying them. You can edit titles, descriptions, tags, visibility, eligible release times and thumbnails. This keeps the existing video and URL. Access may be limited to Google test users.
+On the web, **Publish → Connect YouTube** starts with read access. Pick a channel if Google returns several. The channel name opens the same menu in both views. Use it to switch channels, try another Google account or disconnect. Selected channels stay in this browser tab. In ChatGPT, open the matching web studio for Google authorization.
+
+[Publish → Existing videos](https://studio.framelab.pouyan.ai/#channel) opens the editor for existing videos. Select up to ten uploads and compare your changes before applying them. You can edit titles, descriptions, tags, visibility, eligible release times and thumbnails. This keeps the existing video and URL. Access may be limited to Google test users.
 
 The editor starts with read access. It asks for editing permission when you apply a change. The browser checks the channel and video details again before writing. YouTube processes videos individually. Check the results if a batch stops partway through. Google tokens stay in the browser and go directly to Google. The ChatGPT connector cannot make channel changes.
 
 For writing suggestions, choose **Edit with ChatGPT** and **Copy for ChatGPT**. Review the selected details before pasting them into your chat. Paste the returned JSON back into the editor to preview it. Suggestions can only change titles, descriptions and tags.
 
-[Publish → New videos](https://studio.framelab.pouyan.ai/#jobs) opens your release drafts. Save a draft and select **Mark ready**. For enabled testers, **Choose upload channel** requests upload permission separately. Each creator selects their own channel. The uploader asks for a ready draft, a local video, and a final review of the destination and visibility. The browser sends the approved video directly to Google. The Google access token stays in page memory. Creators can also finish in [YouTube Studio](https://studio.youtube.com/).
+[Publish → New videos](https://studio.framelab.pouyan.ai/#jobs) opens your release drafts. Save a draft and select **Mark ready**. For enabled testers, **Allow uploads** requests upload permission separately. Google must confirm the selected channel before you can attach a file. The uploader asks for a ready draft, a local video, and a final review of the destination and visibility. The browser sends the approved video directly to Google. The Google access token stays in page memory. Creators can also finish in [YouTube Studio](https://studio.youtube.com/).
 
 [Privacy policy](https://framelab.pouyan.ai/privacy/) · [Terms](https://framelab.pouyan.ai/terms/) · [Support](https://framelab.pouyan.ai/support/)
 
