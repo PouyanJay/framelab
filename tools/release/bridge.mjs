@@ -27,6 +27,12 @@ export async function runRelease(tools,{cwd,projects,plugins,apply=false,progres
     const skill='skills/'+(key==='preview'?'framelab-preview':'framelab')+'/SKILL.md'
     const r=await invoke('plugin_creator_get_plugin_files',{plugin_id,read_paths:['plugin.json','.codex-plugin/plugin.json','.app.json',skill]})
     assert(r.plugin?.plugin_id===plugin_id&&r.plugin.scope==='USER'&&r.plugin.discoverability==='PRIVATE'&&!r.next_offset)
+    const yaml=skill.replace('SKILL.md','agents/openai.yaml')
+    if(r.files.some(f=>f.path===yaml)){
+      const metadata=await invoke('plugin_creator_get_plugin_files',{plugin_id,read_paths:[yaml]})
+      assert(metadata.plugin?.current_release_id===r.plugin.current_release_id && typeof metadata.contents[yaml]==='string')
+      r.contents[yaml]=metadata.contents[yaml]
+    }
     return {package:r}
   }
   const live=async key=>{

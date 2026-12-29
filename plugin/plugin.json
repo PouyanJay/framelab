@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "framelab",
-  "version": "3.7.0",
-  "description": "Explore a video idea, compare nine AI voices, and direct a script, preview or video in ChatGPT. Choose framing, narration and export targets. Save a private release draft, then open FrameLab Studio to review it. Eligible testers can connect their own YouTube channel and approve an upload. You can also use YouTube Studio. Available production tools depend on your ChatGPT account. FrameLab is free with no purchases.",
+  "version": "3.8.0",
+  "description": "Turn an idea into a finished video. Direct the visuals, choose the narrator, reuse your production templates and prepare for YouTube. Video production depends on the tools available in your ChatGPT account. Eligible testers can connect YouTube and approve an upload. FrameLab is free with no purchases.",
   "author": {
     "name": "Pouyan Jahangiri",
     "email": "contact@pouyan.ai",
@@ -20,13 +20,13 @@
       "interface": {
         "displayName": "FrameLab",
         "developerName": "Pouyan Jahangiri",
-        "shortDescription": "Direct a video in ChatGPT",
-        "longDescription": "Explore a video idea, compare nine AI voices, and direct a script, preview or video in ChatGPT. Choose framing, narration and export targets. Save a private release draft, then open FrameLab Studio to review it. Eligible testers can connect their own YouTube channel and approve an upload. You can also use YouTube Studio. Available production tools depend on your ChatGPT account. FrameLab is free with no purchases.",
+        "shortDescription": "Your AI video studio",
+        "longDescription": "Turn an idea into a finished video. Direct the visuals, choose the narrator, reuse your production templates and prepare for YouTube. Video production depends on the tools available in your ChatGPT account. Eligible testers can connect YouTube and approve an upload. FrameLab is free with no purchases.",
         "category": "Creativity",
         "defaultPrompt": [
-          "Open FrameLab and let me compare voices for a film about rain.",
-          "Give me an unexpected idea for a 45-second Short about light.",
-          "Make a silent opening shot of an empty train station, in 16:9 at 24 fps."
+          "Turn my idea into a cinematic YouTube Short.",
+          "Create an educational video with 3D animations.",
+          "Help me discover my next video topic."
         ],
         "websiteURL": "https://framelab.pouyan.ai/",
         "supportURL": "https://framelab.pouyan.ai/support/",
@@ -35,13 +35,15 @@
         "logo": "./assets/framelab.png",
         "composerIcon": "./assets/framelab.png",
         "logoDark": "./assets/framelab-dark.png",
-        "composerIconDark": "./assets/framelab-dark.png"
+        "composerIconDark": "./assets/framelab-dark.png",
+        "brandColor": "#E96507",
+        "brandColorDark": "#FF893E"
       },
       "review": {
         "prompts": [
-          "Open FrameLab and let me compare voices for a film about rain.",
-          "Give me an unexpected idea for a 45-second Short about light.",
-          "Make a silent opening shot of an empty train station, in 16:9 at 24 fps."
+          "Turn my idea into a cinematic YouTube Short.",
+          "Create an educational video with 3D animations.",
+          "Help me discover my next video topic."
         ],
         "commerce": false,
         "commerce_description": "Free to use. FrameLab offers no purchases.",

@@ -35,7 +35,7 @@ export function directoryInputs() {
   assert.ok(!listing.apps && !ext.apps)
   listing.version = VERSION
   listing.description = ext.interface.longDescription =
-    'Develop a video idea in ChatGPT, compare nine AI voices and direct a script, storyboard or video. Select timing, framing and export settings. Sign in with a passkey to save creative preferences and private release drafts. Open the web studio to review them before publishing separately through YouTube Studio. Production tools depend on your ChatGPT account.'
+    'Turn an idea into a finished video. Direct the visuals, choose the narrator, reuse your production templates and prepare for YouTube. Sign in with a passkey to save creative preferences and private release drafts. Open the web studio to review them before publishing separately through YouTube Studio. Production tools depend on your ChatGPT account.'
   ext.interface.privacyPolicyURL = ORIGIN + '/privacy'
   ext.publication.release_notes =
     'Compare nine narrators, review YouTube title and description suggestions, and save private release drafts. A passkey keeps your settings and drafts in sync between ChatGPT and the web studio. You control publishing in YouTube Studio.'
