@@ -36,7 +36,7 @@ add('create_job','Queue a draft','Save a production or YouTube release job for l
 add('list_jobs','List drafts','List this user’s saved release and production jobs. Returns only metadata and creative briefs, never videos or credentials. Give an id to open just one private draft.',{id:jobKey});
 add('update_job','Edit release draft','Replace selected fields of an existing draft by ID. State is draft, ready or paused. Supply the current revision stamp. For requested YouTube suggestions send only id, updated and suggestions, then open show_studio with draftId for creator review. Never approve or upload.',{id:jobKey,updated:jobKey,requestCopy,suggestions,state:{type:'string',enum:['draft','ready','paused']},topic,...schema},['id','updated'],true,true);
 add('remove_job','Remove release draft','Delete the selected FrameLab record on explicit request. Does not delete or unschedule anything on YouTube.',{id:jobKey,updated:jobKey},['id','updated'],true,true);
-add('approve_copy','Approve YouTube wording','Save the creator’s reviewed title and description for this draft only. No upload or scheduling.',{id:jobKey,updated:jobKey,...schema},['id','updated','title','description'],true,true)
+add('approve_copy','Approve YouTube wording','Save the creator’s reviewed title and description for this draft only. No upload or scheduling.',{id:jobKey,updated:jobKey,topic,...schema},['id','updated','title','description'],true,true)
 tools.at(-1)._meta.ui.visibility=['app']
 export function html(source,logic,web,assets={}){
  const webHead=web?`
