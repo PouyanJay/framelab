@@ -26,14 +26,15 @@
     }
   },
   "active": "primary",
-  "phase": "publishing-studio",
+  "phase": "publishing-website",
   "head": "6de9aaaba6e5f28cc17cc5ec8c03081c4f37d8ea",
   "counts": {
-    "studio": 1
+    "studio": 1,
+    "website": 1
   },
   "lease": {
     "owner": "6ddeba77-4ac8-47cd-8564-e01bc4d351cf",
-    "until": 1798577531099
+    "until": 1798577552348
   },
-  "nextAt": 1798576816099
+  "nextAt": 1798576837348
 }
