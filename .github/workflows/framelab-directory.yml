@@ -51,3 +51,24 @@ jobs:
           done
           echo "::error::Public launch unverified. Check directory status, Preview privacy and both public handoffs. Never roll back a healthy runtime for review delays."
           exit 1
+  record-publication:
+    name: Record verified ChatGPT availability on the GitHub release
+    needs: directory
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    concurrency: framelab-github-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Append availability once, preserving existing notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/release/github.mjs --confirm-directory

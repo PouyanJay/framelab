@@ -41,3 +41,7 @@ Include each installed skill’s agents/openai.yaml when present. The checks com
 ## Public directory gate
 
 Every deployment includes preparing and reconciling the public FrameLab listing. Follow tools/release/README.md. Compare the current directory version and upload the tested candidate to the existing production draft when authorized. Keep the two installed apps private. Never submit Preview. Obtain any required review sign-off for the current version and use only the secure portal for reviewer credentials. Report draft, review, approval, publication and independent public access separately. The verified-release branch attests to runtime only. A pending directory gate leaves end-to-end delivery incomplete. Never roll back a healthy runtime for review delays.
+
+## GitHub release required
+
+Every verified Studio release requires a stable GitHub release and notes for vX.Y.Z. Follow tools/release/README.md. Check the GitHub release job and read back its public URL, tag target and notes before reporting success. Do not manually move a tag. Keep Preview private and track ChatGPT approval separately.
