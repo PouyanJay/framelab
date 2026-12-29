@@ -1,6 +1,7 @@
 // Private account data enters on stdin only. Keep archives outside the repository.
 // One JSON line, keyed by studio and preview, each containing the package readback.
 // For verification also include expectedRelease, context and panel from live readbacks.
+import {skillBrand,listingDrift} from './branding.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -10,7 +11,7 @@ import { createInterface } from 'node:readline'
 import { VERSION, widgets, workbenches } from '../studio/worker/release.mjs'
 import { handoffPins } from '../studio/worker/private-handoff.mjs'
 import { ORIGIN } from '../connector/config.mjs'
-const {zipSync,unzipSync,strToU8,strFromU8}=createRequire(new URL('../connector/package.json',import.meta.url))('fflate')
+const {zipSync,unzipSync,strToU8}=createRequire(new URL('../connector/package.json',import.meta.url))('fflate')
 const root=realpathSync(fileURLToPath(new URL('..',import.meta.url)))
 const [command,output]=process.argv.slice(2)
 const requireThat=(ok,msg)=>{if(!ok)throw Error(msg)}
@@ -22,6 +23,7 @@ const site='https://studio.framelab.pouyan.ai'
 const template=readFileSync(join(root,'plugin/skills/framelab/SKILL.md'),'utf8')
 const both=[['studio',site,workbenches[0]],['preview',ORIGIN,widgets[0]]]
 const archives=[]
+const listing={}
 requireThat(command==='prepare'||command==='verify','Use prepare <private-directory> or verify')
 for(const [key,host,uri] of both){
   const {package:pkg,expectedRelease,context,panel}=data[key]
@@ -40,7 +42,17 @@ for(const [key,host,uri] of both){
   let text=template.trimEnd()
   if(preview)text=text.replace('name: framelab\n','name: framelab-preview\n').replace('Use FrameLab to','Use FrameLab Preview to')
   text=text.replaceAll(site+'/#jobs',host+'/?view=jobs#connect='+appId).replaceAll(site,host)+extra+'\n'
+  const branding=skillBrand(preview)
+  listing[key]=listingDrift(pkg,preview)
   const overlay={}
+  for(const [path,bytes] of Object.entries(branding)){
+    const file=pkg.files.find(f=>f.path===path)
+    const yaml=path.endsWith('.yaml')
+    if(yaml&&file)requireThat(typeof contents[path]==='string',fail('read installed skill metadata first'))
+    const match=file?.size_bytes===bytes.length&&(!yaml||contents[path]===bytes.toString())
+    if(command==='verify'||plugin.version===VERSION)requireThat(match,fail('skill branding drift: '+path))
+    else if(!match)overlay[path]=bytes
+  }
   for(const file of ['plugin.json','.codex-plugin/plugin.json']){
     const manifest=JSON.parse(contents[file])
     requireThat(manifest.name===plugin.name && manifest.version===plugin.version,fail('inconsistent input manifest'))
@@ -73,7 +85,7 @@ for(const [key,host,uri] of both){
   overlay[skill]=strToU8(text)
   const zip=zipSync(overlay)
   const check=unzipSync(zip)
-  for(const file of Object.keys(overlay))requireThat(strFromU8(check[file])===strFromU8(overlay[file]),fail('bad overlay'))
+  for(const file of Object.keys(overlay))requireThat(Buffer.from(check[file]).equals(overlay[file]),fail('bad overlay'))
   archives.push([key,zip])
 }
 for(const [key,zip] of archives){
@@ -82,3 +94,4 @@ for(const [key,zip] of archives){
   writeFileSync(join(dir,key+'.zip'),zip,{flag:'wx',mode:0o600})
   console.log(key,VERSION,'private overlay validated')
 }
+console.log('App listing differences',JSON.stringify(listing))

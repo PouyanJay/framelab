@@ -33,3 +33,7 @@ Follow [the publisher runbook](tools/release/README.md). Stage and test the prev
 Separate providers publish sequentially. If any step fails, leave verified-release unchanged, report the release as partial, identify the affected version and retry from the first missing proof. Reconcile conflicts before retrying. Keep the last known-good release recoverable. For rollback, restore working code under a new higher synchronized version if a provider disallows downgrades. Never silently roll back unrelated work.
 
 Report the exact production commit, all live URLs, installed versions, backend readbacks, and any handoff limitations. Provider success, a push or green unit tests alone cannot establish completion.
+
+## Branding checks
+
+Include each installed skill’s agents/openai.yaml when present. The checks compare the listing and composer logos, starter prompts, theme colors, skill icons and live PNG bytes. Report any listingDifferences separately from runtime verification. App presentation changes belong in the owning App editor. Preserve managed fields in private overlays. Never report an icon as visible in ChatGPT based solely on package contents or HTTP checks. Confirm the actual client display.

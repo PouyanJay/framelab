@@ -16,7 +16,7 @@ const cmd=(file,args,data)=>execFileSync(file,args,{encoding:'utf8',stdio:['pipe
 const git=(...args)=>cmd('git',args)
 const local=(args,data)=>cmd(process.execPath,args,data)
 const apply=process.argv[2]==='--apply'
-let step='checkout',blob,plan,baseVersion,dir
+let listingDifferences,step='checkout',blob,plan,baseVersion,dir
 const call=async(op,args={})=>{
   step=op
   write({op,args})
@@ -132,7 +132,8 @@ const io={
           requireSafe(part.brief?.release?.version===version&&part.brief.tab==='brief','Missing Brief')
         }
         step='authenticated versions'
-        local(['tools/managed-release.mjs','verify'],packages)
+        const report=local(['tools/managed-release.mjs','verify'],packages)
+        listingDifferences=JSON.parse(report.split('App listing differences ').at(-1))
         return
       }catch(e){if(n===2)throw e;await sleep([5000,20000][n])}
     }
@@ -140,7 +141,7 @@ const io={
 }
 try{
   const result=await reconcile(io)
-  write({done:true,result,version,head,attempts:plan.counts})
+  write({done:true,result,version,head,listingDifferences,attempts:plan.counts})
 }catch(e){
   write({done:true,error:e instanceof Stop?e.message:'Unverified at '+step,version,head})
   process.exitCode=1

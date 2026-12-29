@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { buildWidget } from '../connector/widget.mjs'
+import {checkBrand,iconSizes,icon} from './branding.mjs'
 import { Script } from 'node:vm'
 import { ORIGIN, VERSION } from '../connector/config.mjs'
 import { widgets, workbenches } from '../studio/worker/release.mjs'
@@ -45,6 +46,7 @@ if (base) {
 }
 assert(newer('3.10.0','3.9.9') && newer('2.3.1','2.3.0') && !newer('2.4.0','2.4.0') && !newer('2.4.0','3.0.0'))
 parts(VERSION)
+checkBrand()
 for(const path of ['package.json','plugin/plugin.json','connector/package.json','studio/package.json'])
   assert.equal(json(path).version,VERSION,path+' must match the shared release')
 for(const name of ['connector','studio']){
@@ -103,6 +105,17 @@ if (process.argv.includes('--live')) {
       console.log(url, actual)
     } catch (error) { failures.push(url + ' ' + error.message) }
   }
+  const hosts = new Set([site,ORIGIN,new URL(json('plugin/mcp.json').mcpServers.framelab.url).origin])
+  await Promise.all([...hosts].map(async host=>{
+    for(const name of Object.keys(iconSizes)){
+      const url=host+'/icon/framelab-'+name+'.png'
+      try{
+        const res=await fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000)})
+        if(!res.ok||!res.headers.get('content-type')?.startsWith('image/png')||
+          !Buffer.from(await res.arrayBuffer()).equals(icon(name)))throw Error('missing or stale icon')
+      }catch(error){failures.push(url+' '+error.message)}
+    }
+  }))
   // Compare the immutable widget bytes for this checkout with the public CDN.
   // These checks never send a user identity or invoke a write tool.
   const dir=mkdtempSync(join(tmpdir(),'framelab-release-'))
