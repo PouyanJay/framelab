@@ -1,7 +1,0 @@
-/dist/
-/.wrangler/
-/.dev.vars*
-/.env*
-/wrangler*.toml
-/wrangler*.json*
-/private/

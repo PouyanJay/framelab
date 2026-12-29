@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "base": "cf5393741be9b5edf0a672655b0093ad721eda5c",
+  "primary": {
+    "tree": "058a64f393c338356786e4d4f8dd291c801d2376",
+    "version": "3.6.0",
+    "studio": {
+      "number": 13,
+      "hash": "sha256:93b7dfe0174a59a00f39338d73f59a28240c89f4153164782b17f0cab36c3571"
+    },
+    "website": {
+      "number": 12,
+      "hash": "sha256:9f6bef83cfc8e20a1aae0551031a7b923d3cd494a02ad1943f61f938a020bb77"
+    }
+  },
+  "standby": {
+    "tree": "85efbd8ce1e4bc00298943b16ee38ad512aa1d3b",
+    "version": "3.6.1",
+    "studio": {
+      "number": 12,
+      "hash": "sha256:1310ad23e7cfe39531a3b7185c7e550b4182b76b52f6ffc7510017a1f9e6e7e3"
+    },
+    "website": {
+      "number": 11,
+      "hash": "sha256:70837507bd9cca3c65562baf19769f2ac8f6da168be71ec1008e1c78fa7ea0b7"
+    }
+  },
+  "active": "primary",
+  "phase": "staged"
+}
