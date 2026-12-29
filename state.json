@@ -26,11 +26,7 @@
     }
   },
   "active": "primary",
-  "phase": "checking",
+  "phase": "awaiting-tests",
   "head": "8b9ef4b0a883d3aee7cdb93c19db7689c49ebff2",
-  "counts": {},
-  "lease": {
-    "owner": "44a01f60-019b-45e2-90ed-2116f5acbfd1",
-    "until": 1798568199864
-  }
+  "counts": {}
 }
