@@ -14,6 +14,8 @@ export const presets={
  colors:['Auto','Rec.709','Display P3','HDR10','Custom'],
  mode:['Creative lead','Pick roles','Custom team'],
  cadence:['Manual','Once','Daily','Weekdays','Weekly','Monthly','Custom'],
+ titleStyle:['Choose for me','Curiosity-driven','Search optimized','Bold and provocative','Cinematic','Educational','Minimal','Custom','Write my own'],
+ descriptionStyle:['Choose for me','Search optimized','Storytelling','Educational','Professional','Chapters and resources','Minimal','Custom','Write my own'],
  visibility:['private','unlisted','public','scheduled'],
  kids:['Choose before upload','Yes','No'],disclose:['Choose before upload','Yes','No'],
  category:['27 Education','28 Science & Technology','22 People & Blogs','24 Entertainment','26 Howto & Style','1 Film & Animation','20 Gaming','10 Music','17 Sports','19 Travel & Events','23 Comedy','2 Autos & Vehicles','15 Pets & Animals','25 News & Politics','29 Nonprofits & Activism'],
@@ -21,7 +23,7 @@ export const presets={
 };
 export const labels={thirtySec:'30 seconds',fortyFiveSec:'45 seconds',fiveMin:'5 minutes',tenMin:'10 minutes',threeD:'3D animation',bespoke:'Custom',explainer:'Explainer',lecture:'Lecture',short:'Short',film:'Full video',opening:'Opening preview',concept:'Concept only',script:'Script',storyboard:'Storyboard',package:'YouTube packaging',revision:'Revise existing video',custom:'Custom',series:'Science series',cinematic:'Cinematic',animation:'Animation',minimal:'Minimal',screen:'Screen recording',mixed:'Mixed media',auto:'Let the story decide',brief:'5–10 minutes',medium:'15–30 minutes',hour:'About one hour',deep:'About two hours',match:'Match previous narrator',natural:'Choose for me',silent:'No narration',private:'Private',public:'Public',unlisted:'Unlisted',scheduled:'Schedule public release'};
 export const ranges={rate:[0.6,1.6,.05,1],pitch:[-6,6,.5,0],gain:[-18,6,1,0],pause:[0,2,.05,.35],emotion:[0,100,1,50],loudness:[-30,-10,1,-16],audioRate:[64,512,16,192],bitrate:[0,300,1,0],passes:[0,5,1,1],retries:[0,5,1,2]};
-export const texts={customScope:220,direction:1400,customFormat:100,duration:64,audience:240,language:60,voiceNote:1000,pronounce:600,accent:120,customVoice:180,tone:120,renderNote:1000,palette:180,typography:160,music:240,styleNote:800,deliver:450,teamNote:1200,roles:6000,zone:80,when:100,channel:130,title:100,description:5000,tags:400,releaseAt:40,playlist:130,releaseNote:600};
+export const texts={titleGuide:600,descriptionGuide:600,customScope:220,direction:1400,customFormat:100,duration:64,audience:240,language:60,voiceNote:1000,pronounce:600,accent:120,customVoice:180,tone:120,renderNote:1000,palette:180,typography:160,music:240,styleNote:800,deliver:450,teamNote:1200,roles:6000,zone:80,when:100,channel:130,title:100,description:5000,tags:400,releaseAt:40,playlist:130,releaseNote:600};
 export const namedVoices={"ellis":{"name":"Ellis","id":"voice_vc_e73ffe29789c_1991c593580b4498bd48c787eb8fb68c","tag":"Understated"},"mira":{"name":"Mira","id":"voice_vc_e73ffe29789c_e16ed06f9f774feaa7985205e650d0d6","tag":"Clear"},"reed":{"name":"Reed","id":"voice_vc_e73ffe29789c_106ea2dfe16240f69327b650461479ff","tag":"Energetic"},"iris":{"name":"Iris","id":"voice_vc_e73ffe29789c_a0bef9d1e30c43f694f45af398591da5","tag":"Observant"},"miles":{"name":"Miles","id":"voice_vc_e73ffe29789c_e567eec187a04550bcf0e12570531898","tag":"Grounded"},"nika":{"name":"Nika","id":"voice_vc_e73ffe29789c_5754fcb667d24ef883ee41e10a227d30","tag":"Playful"},"theo":{"name":"Theo","id":"voice_vc_e73ffe29789c_9e73c94278f9462bb86a6d1a5495c5c9","tag":"Precise"},"luna":{"name":"Luna","id":"voice_vc_e73ffe29789c_6bcdf314144542578ff5e6fd8b219369","tag":"Soothing"},"kai":{"name":"Kai","id":"voice_vc_e73ffe29789c_0bfc58975c1045b89ed6b5ac0b1298fb","tag":"Warm"}};
 export const addVoices=()=>{for(const [k,v]of Object.entries(namedVoices)){presets.voice.push(k);labels[k]=v.name}};
 addVoices();
@@ -29,7 +31,7 @@ export const schema=Object.fromEntries([...Object.entries(presets).map(([k,v])=>
 export const defaults={...Object.fromEntries(Object.entries(schema).map(([k,v])=>[k,v.enum?.[0]??ranges[k]?.[3]??''])),resolution:'1080p',fps:'60',quality:'Highest',mix:'Stereo',sampleRate:'48 kHz',language:'English',voice:'natural',zone:'UTC'};
 export const keys=Object.keys(schema);
 export function choices(input={},base=defaults){
- const out={...base};
+ const out={...defaults,...base};
  if(!input||typeof input!=='object'||Array.isArray(input))throw Error('Expected settings');
  for(const [k,v]of Object.entries(input)){
    if(!Object.hasOwn(schema,k))throw Error('Unknown field '+k);
@@ -42,7 +44,8 @@ export function choices(input={},base=defaults){
 }
 export function term(k,v){if(k==='style'&&v==='custom')return 'Adapt to subject';if(k==='length'&&v==='short')return 'Under 60 seconds';return labels[v]||v[0]?.toUpperCase()+v.slice(1)}
 export const roleSamples=[['Researcher','Find credible sources and test the key claims.'],['Writer','Make the opening earn attention and simplify difficult ideas.'],['Visual director','Design original demonstrations and check legibility.'],['Sound editor','Check pronunciation, mix and timing.'],['Reviewer','Check the actual cut, calculations and captions.'],['Channel editor','Prepare honest YouTube metadata and release notes.']];
-export const jobFields=['channel','title','description','tags','playlist','releaseAt','releaseNote','when','kids','disclose','visibility','notify'];
+export const copyFields=['title','description','titleStyle','descriptionStyle','titleGuide','descriptionGuide']
+export const jobFields=[...copyFields,'channel','tags','playlist','releaseAt','releaseNote','when','kids','disclose','visibility','notify'];
 export function compact(p){return Object.fromEntries(Object.entries(p).filter(([k,v])=>!jobFields.includes(k)&&k!=='direction'&&v!==''))}
 // Compare only single, explicit instructions. Leave ambiguous creative intent to the conversation.
 export function briefConflicts(p,topic=''){
@@ -103,6 +106,82 @@ export function resolveBriefConflict(p,topic,x,useWords){
 }
 
 // Preview and handoff share these rows. Only the production text needs service voice IDs.
+export function wantsCopy(p){
+ return ['film','package'].includes(p.scope)||p.deliver?.includes('YouTube description')||
+   ['title','description'].some(k=>p[k+'Style']&&p[k+'Style']!=='Choose for me')
+}
+export function copyDirection(p,k){
+ const style=p[k+'Style']||'Choose for me'
+ if(style==='Custom')return 'Custom — '+(p[k+'Guide']||'').trim()
+ if(style==='Write my own')return 'Keep my wording — '+(p[k]||'')
+ return style
+}
+export function copyIssue(p){
+ for(const k of ['title','description']){
+  const style=p[k+'Style']
+  if(style==='Custom'&&!p[k+'Guide']?.trim())return k+'Guide'
+  if(style==='Write my own'&&!p[k]?.trim())return k
+ }
+ return ''
+}
+export function copyTarget(p){
+ const auto=k=>p[k+'Style']!=='Write my own'
+ return auto('title')?(auto('description')?'both':'title'):(auto('description')?'description':'')
+}
+export function copyValid(k,value){
+ return typeof value==='string'&&!!value.trim()&&!/[<>]/.test(value)&&
+  (k==='title'?value.length<=100&&!/[\r\n]/.test(value):new TextEncoder().encode(value).length<=5000)
+}
+
+// Proposals never mark a release ready. Each response must match the exact
+// saved revision, including requests to rewrite a single field.
+export function reviseCopy(old,p,{requestCopy,suggestions,approve=false}={}){
+ const prior=old?.copy
+ const changed=copyFields.some(k=>p[k]!==old?.preferences?.[k])
+ if(approve){
+  if(prior?.request||copyIssue(p)||!copyValid('title',p.title)||!copyValid('description',p.description))
+   throw Error('Review a valid title and description before approving.')
+  return {...prior,status:'approved'}
+ }
+ if(suggestions!==undefined){
+  const request=prior?.request
+  if(!request||changed||!suggestions||Array.isArray(suggestions)||typeof suggestions!=='object')
+   throw Error('No matching request. Reopen the draft.')
+  const title=request!=='description',description=request!=='title'
+  const fields=Object.keys(suggestions)
+  if(fields.length!==Number(title)+Number(description)||title!==fields.includes('titles')||description!==fields.includes('description'))
+   throw Error('Return only the requested YouTube fields.')
+  const {titles,description:body}=suggestions
+  if(title&&(!Array.isArray(titles)||titles.length!==3||!titles.every(t=>copyValid('title',t))||
+    new Set(titles.map(t=>t.trim().toLowerCase())).size!==3))throw Error('Provide three distinct titles of up to 100 characters.')
+  if(description&&!copyValid('description',body))throw Error('Provide a description of up to 5,000 UTF-8 bytes.')
+  const previous={}
+  if(title){
+   if(p.title)previous.title=p.title
+   p.title=titles[0]
+  }
+  if(description){
+   if(p.description)previous.description=p.description
+   p.description=body
+  }
+  return {status:'review',titles:title?titles:prior.titles||[],previous:{...prior.previous,...previous}}
+ }
+ if(requestCopy==='cancel'){
+  if(!prior?.request)throw Error('No active request.')
+  const {request,...rest}=prior
+  return {...rest,status:p.title||p.description?'review':'plan'}
+ }
+ if(requestCopy!==undefined&&!['plan','both','title','description'].includes(requestCopy))throw Error('Invalid writing request.')
+ if(requestCopy&&requestCopy!=='plan'){
+  const target=copyTarget(p)
+  if(copyIssue(p)||(target!=='both'&&target!==requestCopy))throw Error('Complete your writing choices first.')
+  return {...prior,status:'pending',request:requestCopy}
+ }
+ if(prior?.request)throw Error('Wait for the suggestions or cancel this request first.')
+ if(!changed&&prior)return prior
+ if(!prior&&!requestCopy&&(!old||!changed))return undefined
+ return {...prior,status:p.title||p.description?'review':'plan'}
+}
 export function briefSections(p,topic){
  const join=(...items)=>items.filter(Boolean).join(' · ')
  const deliverable={custom:p.customScope?.trim()||'Clarify the desired deliverable first.',film:'Produce and inspect a playable video and its YouTube title, cover and description.',concept:'Pitch the concept and payoff only.',script:'Deliver the script only.',storyboard:'Create the storyboard.',package:'Prepare packaging for the supplied video. Use actual timings for chapters.',opening:'Render an opening preview.',revision:'Revise the supplied work and preserve unaffected parts.'}[p.scope]
@@ -126,6 +205,7 @@ export function briefSections(p,topic){
  const activeRoles=p.mode!=='Creative lead'&&p.roles?JSON.parse(p.roles).filter(r=>r.active).map(r=>r.name+' — '+r.task):[]
  const direction=join(p.teamNote,p.passes!==1?p.passes+' review passes':'',p.retries!==2?p.retries+' retries for recoverable production failures':'')
  if(activeRoles.length||direction)rows.push({key:'agents',label:'Creative team',value:activeRoles.join('\n')||direction,detail:activeRoles.length?direction:''})
+ if(wantsCopy(p))rows.push({key:'youtube',label:'YouTube',value:'Title · '+copyDirection(p,'title'),detail:'Description · '+copyDirection(p,'description')})
  return rows
 }
 export function makeBrief(p,topic,{discuss=false}={}){

@@ -20,6 +20,8 @@ FrameLab is a free video workspace for ChatGPT. Start with a question, a line of
 
 **Availability** · The [web studio](https://studio.framelab.pouyan.ai/) is live. The ChatGPT integration is in private development. The [public connector](connector/#deploy-on-vercel) supports Vercel deployment, passkey sign-in and OAuth registration for the directory release. Public directory access and general YouTube upload access are pending.
 
+See [AGENTS.md](AGENTS.md) for the release sequence, version checks and required live verification across both web deployments and ChatGPT packages.
+
 ## Try a shot
 
 > Follow one raindrop from a rooftop to the river. Give me a 45-second vertical film. Let the sound change every time the surface changes. Hold the first line of narration until we hit the street.
@@ -65,6 +67,12 @@ A release draft contains metadata. Saving one never starts a render, schedules a
 ### Brief preferences
 
 Select **Refine in chat** next to **Review package** to discuss the brief. Use **More settings → Brief defaults** to save or reset preferences without saving the current prompt. More settings remembers its open or closed state on supported devices. Speech recognition is optional. A browser may process audio through its speech service. FrameLab receives the text you choose to insert and does not store recordings. If microphone access is unavailable, use keyboard dictation.
+
+### YouTube writing
+
+Choose title and description styles in **Publish → New videos**. **Custom** accepts typed or dictated direction. **Write my own** keeps your text. For full videos and packaging, review the choices with the brief, then send the request in ChatGPT. The connected workflow saves an editable private draft. A one-time text override leaves the answer in chat.
+
+ChatGPT can return three titles and one description to the requested revision. Reopen **Publish** to review them. Switch titles, revise the text, or regenerate one field and compare it with the previous wording. Approve both before marking ready. Editing the wording requires another approval. YouTube transfer still requires a separate confirmation.
 
 ### YouTube and privacy
 

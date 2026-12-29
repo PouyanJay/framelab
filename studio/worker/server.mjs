@@ -1,5 +1,5 @@
-import {choices,defaults,schema,makeBrief,compact} from './creative.mjs';
-const uri='ui://framelab/workbench-v2-3.html';
+import {choices,defaults,schema,makeBrief,compact,reviseCopy} from './creative.mjs';
+const uri='ui://framelab/workbench-v2-4.html';
 export const studioOrigin='https://studio.framelab.pouyan.ai';
 const panelMetadata={
   ui:{domain:studioOrigin,prefersBorder:false,csp:{connectDomains:[],resourceDomains:[]}},
@@ -18,19 +18,26 @@ const resource={uri,icons,name:'FrameLab',description:'Video settings, narrator 
 const jobKey={type:'string',minLength:1,maxLength:80};
 const tools=[];
 function add(name,title,description,properties={},required=[],write=false,destructive=false,window=false){
- const _meta=window?{ui:{resourceUri:uri},'openai/outputTemplate':uri}:{ui:{visibility:['app','model']},'openai/widgetAccessible':true};
+ const _meta=window?{'openai/ui':{entrypoints:[{type:'global'}]},ui:{resourceUri:uri},'openai/outputTemplate':uri}:{ui:{visibility:['app','model']},'openai/widgetAccessible':true};
  tools.push({name,title,description,icons,inputSchema:{type:'object',properties,additionalProperties:false,...required.length?{required}:{}},annotations:{readOnlyHint:!write,openWorldHint:false,destructiveHint:destructive,idempotentHint:name!=='create_job'},_meta});
 }
 const topic={type:'string',maxLength:4000};
 const tab={type:'string',enum:['brief','voice','video','agents','jobs','channel']};
-add('show_studio','Open FrameLab','Open the studio. Voice, video and creative team open within Brief. Jobs opens Publish → New videos. Channel opens Publish → Existing videos. Only the creator can apply changes in Studio. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
+const requestCopy={type:'string',enum:['plan','both','title','description','cancel'],description:'Only for an explicit writing request. Use suggestions to answer a pending request.'}
+const suggestions={type:'object',additionalProperties:false,properties:{
+ titles:{type:'array',minItems:3,maxItems:3,items:{type:'string',maxLength:100},description:'Three distinct YouTube titles, recommended first.'},
+ description:{type:'string',maxLength:5000,description:'Final description grounded in the video. No invented chapters or links.'}
+}}
+add('show_studio','Open FrameLab','Open the studio. Voice, video and creative team open within Brief. Jobs opens Publish → New videos. Channel opens Publish → Existing videos. Use draftId to reopen an exact saved release in Publish. Only the creator can apply changes in Studio. For direct production requests skip the panel and use production_context.',{topic,tab,draftId:jobKey,...schema},[],false,false,true);
 add('production_context','Read creative settings','Read production targets and the selected narrator. Use arguments as temporary overrides. Carry out the user’s creative brief with available ChatGPT tools. No rendering, schedule or upload happens in this call.',{topic,...schema});
 add('save_preferences','Save defaults','Replace only the specified reusable settings on explicit request. Per-video metadata stays in the draft.',schema,[],true,true);
 add('reset_preferences','Clear defaults','Clear my saved defaults only when explicitly requested. Does not change queued drafts.',{},[],true,true);
-add('create_job','Queue a draft','Save a production or YouTube release job for later review when asked. No publication or background process starts. Supply topic or title.',{topic,...schema},[],true);
+add('create_job','Queue a draft','Save a production or YouTube release job for later review when asked. No publication or background process starts. Supply topic or title.',{topic,requestCopy,...schema},[],true);
 add('list_jobs','List drafts','List this user’s saved release and production jobs. Returns only metadata and creative briefs, never videos or credentials. Give an id to open just one private draft.',{id:jobKey});
-add('update_job','Edit release draft','Replace selected fields of an existing draft by ID. State is draft, ready or paused. Supply the current revision stamp. No upload occurs.',{id:jobKey,updated:jobKey,state:{type:'string',enum:['draft','ready','paused']},topic,...schema},['id','updated'],true,true);
+add('update_job','Edit release draft','Replace selected fields of an existing draft by ID. State is draft, ready or paused. Supply the current revision stamp. For requested YouTube suggestions send only id, updated and suggestions, then open show_studio with draftId for creator review. Never approve or upload.',{id:jobKey,updated:jobKey,requestCopy,suggestions,state:{type:'string',enum:['draft','ready','paused']},topic,...schema},['id','updated'],true,true);
 add('remove_job','Remove release draft','Delete the selected FrameLab record on explicit request. Does not delete or unschedule anything on YouTube.',{id:jobKey,updated:jobKey},['id','updated'],true,true);
+add('approve_copy','Approve YouTube wording','Save the creator’s reviewed title and description for this draft only. No upload or scheduling.',{id:jobKey,updated:jobKey,...schema},['id','updated','title','description'],true,true)
+tools.at(-1)._meta.ui.visibility=['app']
 export function html(source,logic,web,assets={}){
  const webHead=web?`
  <meta name="theme-color" content="#000000">
@@ -60,17 +67,23 @@ async function invoke(name,args,db,owner,web){
  // Only the authenticated web flow can create a handoff. Subsequent edits
  // replace the payload and drop intent so an old link cannot start a different brief.
  let intent
- if(web&&name==='create_job'&&Object.hasOwn(args,'intent')){
+ if(web&&['create_job','update_job'].includes(name)&&Object.hasOwn(args,'intent')){
   intent=args.intent
-  if(typeof intent!=='string'||!/^(build|research|refine|schedule|role-(?:[0-9]|1[01]))$/.test(intent))throw Error('Unknown action.')
+  if(typeof intent!=='string'||!/^(build|research|refine|schedule|youtube-(?:both|title|description)|role-(?:[0-9]|1[01]))$/.test(intent))throw Error('Unknown action.')
   args={...args};delete args.intent
  }
  if(tool&&(Object.keys(args).some(k=>!Object.hasOwn(tool.inputSchema.properties,k))||tool.inputSchema.required?.some(k=>!args[k])))throw Error('Check required fields.');
  if(!db||!owner)throw Error('Sign in to FrameLab to access settings and jobs.');
  const sql=(q,...v)=>db.prepare(q).bind(...v);
  const settings=async()=>{const row=await sql('SELECT preferences FROM studio_defaults WHERE owner = ?',owner).first();return row?choices({...JSON.parse(row.preferences),direction:''}):defaults};
- const {topic='',tab='brief',state,id,updated,...patch}=args;
+ const {topic='',tab='brief',state,id,updated,draftId,requestCopy,suggestions,...patch}=args;
  if(typeof topic!=='string'||topic.length>4000||!['brief','voice','video','agents','jobs','channel'].includes(tab))throw Error('Invalid brief.');
+ if(name==='show_studio'&&draftId!==undefined){
+  const {structuredContent:{jobs}}=await invoke('list_jobs',{id:draftId},db,owner,web)
+  if(jobs.length!==1)throw Error('Draft unavailable in this studio.')
+  const job=jobs[0]
+  return answer({preferences:job.preferences,topic:job.topic,tab:'jobs',job},'Open Publish to review the saved draft. Nothing has been uploaded.')
+ }
  if(name==='reset_preferences'){
   await sql('DELETE FROM studio_defaults WHERE owner = ?',owner).run();return answer({preferences:defaults,saved:true},'Defaults cleared.');
  }
@@ -82,7 +95,7 @@ async function invoke(name,args,db,owner,web){
   const jobs=rows.results.map(({payload,...j})=>({...j,...JSON.parse(payload)}));
   return answer({jobs},JSON.stringify(jobs.map(j=>({id:j.id,updated:j.updated,title:j.preferences.title||j.topic||'Untitled brief',state:j.state,video:j.video,releaseAt:j.preferences.releaseAt}))));
  }
- if(name==='update_job'||name==='remove_job'||internal){
+ if(name==='approve_copy'||name==='update_job'||name==='remove_job'||internal){
   if(typeof id!=='string'||typeof updated!=='string')throw Error('Choose a job.');
   const row=await sql('SELECT * FROM release_jobs WHERE id = ? AND owner = ? AND updated = ?',id,owner,updated).first();
   if(!row)throw Error('This job changed. Refresh jobs and try again.');
@@ -93,11 +106,19 @@ async function invoke(name,args,db,owner,web){
   }
   const old=JSON.parse(row.payload);
   let target=state||row.state,video=null,data=old;
-  if(name==='update_job'){
+  if(name==='update_job'||name==='approve_copy'){
    if(!['ready','paused','draft'].includes(row.state)||!['ready','paused','draft'].includes(target))throw Error('This release is locked. Check YouTube Studio.');
-   data={preferences:choices(patch,old.preferences),topic:args.topic??old.topic};
+   if(suggestions!==undefined&&(name!=='update_job'||intent||Object.keys(args).some(k=>!['id','updated','suggestions'].includes(k))))
+    throw Error('Send suggestions separately from other edits.')
+   const preferences=choices(patch,old.preferences)
+   const copy=reviseCopy(old,preferences,{requestCopy,suggestions,approve:name==='approve_copy'})
+   if(target==='ready'&&copy&&copy.status!=='approved'){
+    if(state==='ready')throw Error('Approve the title and description first.')
+    target='draft'
+   }
+   data={preferences,topic:args.topic??old.topic,copy,intent};
   }else if(name==='begin'){
-   if(row.state!=='ready')throw Error('Review this job before upload.');target='uploading';
+   if(row.state!=='ready'||old.copy&&old.copy.status!=='approved')throw Error('Review this job before upload.');target='uploading';
   }else{
    if(row.state!=='uploading')throw Error('Check YouTube Studio for the actual upload state.');
    if(name==='finish'){
@@ -108,7 +129,7 @@ async function invoke(name,args,db,owner,web){
   const stamp=new Date(Math.max(Date.now(),Date.parse(updated)+1)).toISOString();
   const change=await sql('UPDATE release_jobs SET payload=?,state=?,updated=?,video=? WHERE id=? AND owner=? AND updated=?',JSON.stringify(data),target,stamp,video,id,owner,updated).run();
   if(!change.meta.changes)throw Error('Refresh jobs before continuing.');
-  return answer({job:{id,updated:stamp,state:target,video,...data}},'FrameLab record '+id+' is '+target+'. Revision '+stamp);
+  return answer({job:{id,updated:stamp,state:target,video,...data}},'FrameLab record '+id+' is '+target+'. Revision '+stamp+(suggestions?' Suggestions saved. Call show_studio with tab jobs and draftId '+id+' for creator review.':''));
  }
  const preferences=choices(patch,await settings());
  if(name==='save_preferences'){
@@ -119,11 +140,12 @@ async function invoke(name,args,db,owner,web){
  }
  if(name==='create_job'){
   if(intent?.startsWith('role-')&&!JSON.parse(preferences.roles||'[]')[Number(intent.slice(5))])throw Error('Choose a role.')
-  if(!intent&&!topic.trim()&&!preferences.title.trim())throw Error('Add a topic or title first.');
+  if(!intent&&!topic.trim()&&!preferences.title.trim()&&!requestCopy)throw Error('Add a topic or title first.');
+  const copy=reviseCopy(null,preferences,{requestCopy})
   const id=crypto.randomUUID(),updated=new Date().toISOString();
-  const key=await sql("INSERT INTO release_jobs (id,owner,payload,state,updated) SELECT ?,?,?,'draft',? WHERE (SELECT COUNT(*) FROM release_jobs WHERE owner=?)<50",id,owner,JSON.stringify({topic,preferences,intent}),updated,owner).run();
+  const key=await sql("INSERT INTO release_jobs (id,owner,payload,state,updated) SELECT ?,?,?,'draft',? WHERE (SELECT COUNT(*) FROM release_jobs WHERE owner=?)<50",id,owner,JSON.stringify({topic,preferences,intent,copy}),updated,owner).run();
   if(!key.meta.changes)throw Error('Remove an old record first. The limit is 50 jobs.');
-  return answer({job:{id,topic,preferences,updated,state:'draft'}},'Saved draft '+id+' at '+updated+'. No upload is scheduled.');
+  return answer({job:{id,topic,preferences,updated,state:'draft',copy,intent}},'Saved draft '+id+' at '+updated+'. No upload is scheduled.');
  }
  if(name==='show_studio' && tab==='channel')return answer({preferences,topic,tab,studioUrl:studioOrigin+'/#channel'},'Open Publish → Existing videos at '+studioOrigin+'/#channel to connect your own YouTube account, review and approve edits. No video has changed.');
  if(name==='show_studio')return answer({preferences,topic,tab},'FrameLab is ready. You can also describe anything you want to change in chat.');
@@ -141,7 +163,7 @@ export async function serve(request,DB,source,logic,assets={}){
  const error=(code,message)=>Response.json({jsonrpc:'2.0',id:id??null,error:{code,message}});
  const fail=msg=>result({isError:true,content:[{type:'text',text:msg}]});
  const capabilities={tools:{},resources:{}};
- const serverInfo={name:'framelab',title:'FrameLab',version:'2.3.0',icons,websiteUrl:'https://framelab.pouyan.ai/'};
+ const serverInfo={name:'framelab',title:'FrameLab',version:'2.4.0',icons,websiteUrl:'https://framelab.pouyan.ai/'};
  if(method==='server/discover')return result({supportedVersions:['2026-07-28'],serverInfo,capabilities});
  if(method==='initialize')return result({protocolVersion:['2025-03-26','2025-06-18','2025-11-25','2026-07-28'].includes(params?.protocolVersion)?params.protocolVersion:'2025-11-25',serverInfo,capabilities});
  if(typeof method!=='string')return error(-32600,'Invalid request');
@@ -151,7 +173,7 @@ export async function serve(request,DB,source,logic,assets={}){
  if(method==='resources/list')return result({resources:[resource]});
  if(method==='resources/templates/list')return result({resourceTemplates:[]});
  if(method==='resources/read'){
-  if(![uri,'ui://framelab/workbench-v2-2.html','ui://framelab/workbench-v2-1.html','ui://framelab/workbench-v2.html'].includes(params?.uri))return error(-32002,'Unknown resource');
+  if(![uri,'ui://framelab/workbench-v2-3.html','ui://framelab/workbench-v2-2.html','ui://framelab/workbench-v2-1.html','ui://framelab/workbench-v2.html'].includes(params?.uri))return error(-32002,'Unknown resource');
   return result({contents:[{...resource,uri:params.uri,text:html(source,logic,false,assets),_meta:panelMetadata}]})
  }
  if(method!=='tools/call')return error(-32601,'Method not found');

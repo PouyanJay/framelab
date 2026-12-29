@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci --prefix connector --include=dev --no-fund",
-  "buildCommand": "npm --prefix connector run build:vercel",
+  "buildCommand": "node tools/release-check.mjs && (cd studio && node worker/check.mjs) && node tools/check-release.mjs && npm --prefix connector run build:vercel",
   "outputDirectory": "connector/dist/public",
   "rewrites": [
     {

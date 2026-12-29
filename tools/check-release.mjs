@@ -87,7 +87,7 @@ const ref = ({ id, updated }) => ({ id, updated });
 const init = await rpc("server/discover");
 assert.equal(init.serverInfo.version, pkg.version);
 const tools = (await rpc("tools/list")).tools;
-assert.equal(tools.length, 8);
+assert.equal(tools.length, 9);
 for (const { name } of tools) {
   const result = await rpc("tools/call", { name, arguments: {} }, null);
   assert(result.isError);

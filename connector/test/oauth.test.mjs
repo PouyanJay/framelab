@@ -154,7 +154,7 @@ test('independent OAuth connection and private Studio', async (t) => {
   assert.ok(discovery.supportedVersions.includes('2026-07-28'))
   const catalog = await run('tools/list')
   const { tools } = catalog
-  assert.equal(tools.length, 8)
+  assert.equal(tools.length, 9)
   assert.ok(tools.every((item) => item.securitySchemes[0].scopes.includes(SCOPE)))
   const resources = await run('resources/list')
   const read = await run('resources/read', { uri: resources.resources[0].uri })
@@ -199,7 +199,7 @@ test('independent OAuth connection and private Studio', async (t) => {
   if (process.env.DEPLOY_TARGET === 'vercel') {
     assert.equal(voicePanel.studioUrl, ORIGIN + '/#voice')
     const channelPanel = await call('show_studio', { tab: 'channel' })
-    assert.equal(channelPanel.studioUrl, 'https://studio.framelab.pouyan.ai/#channel')
+    assert.equal(channelPanel.studioUrl, ORIGIN + '/#channel')
     assert.equal(channelPanel.tab, 'channel')
     assert.doesNotMatch(widget.text, /initTokenClient|youtube\.force-ssl/)
     // Real clients are not required to generate JS-safe integer IDs.
@@ -218,8 +218,8 @@ test('independent OAuth connection and private Studio', async (t) => {
         )
       }
     }
-    assert.equal(init.serverInfo.version, '3.3.0')
-    assert.equal(widget.uri, 'ui://widget/framelab-v3-3.html')
+    assert.equal(init.serverInfo.version, '3.4.0')
+    assert.equal(widget.uri, 'ui://widget/framelab-v3-4.html')
     const v32 = 'ui://widget/framelab-v3-2.html'
     assert.equal((await run('resources/read', { uri: v32 })).contents[0].uri, v32)
     const prior = 'ui://widget/framelab-v3-1.html'

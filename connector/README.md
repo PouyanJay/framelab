@@ -1,6 +1,6 @@
 # FrameLab public connector
 
-This service hosts the eight FrameLab tools and a matching web studio on a single origin. The target is `https://mcp.framelab.pouyan.ai`. The existing private Studio continues to use ChatGPT Sites. The two deployments use separate identities and databases. Deploying this code does not migrate any drafts or publish a plugin.
+This service hosts the eight model-facing FrameLab tools plus a creator-only wording approval action and a matching web studio on a single origin. The target is `https://mcp.framelab.pouyan.ai`. The existing private Studio continues to use ChatGPT Sites. The two deployments use separate identities and databases. Deploying this code does not migrate any drafts or publish a plugin.
 
 ## What a creator sees
 

@@ -105,9 +105,10 @@ async function authorize(req, env, user) {
   return new Response(null, { status: 303, headers: grant.headers })
 }
 
-const widgetURI = 'ui://widget/framelab-v3-3.html'
+const widgetURI = 'ui://widget/framelab-v3-4.html'
 const supportedWidgetURIs = [
   widgetURI,
+  'ui://widget/framelab-v3-3.html',
   'ui://widget/framelab-v3-2.html',
   'ui://widget/framelab-v3-1.html',
   'ui://widget/framelab-v3.html',
@@ -241,8 +242,7 @@ async function callStudio(req, env, owner, web) {
     const studio = json.result?.structuredContent
     if (studio && !json.result.isError) {
       const tab = studio.tab
-      studio.studioUrl =
-        tab === 'channel' ? 'https://studio.framelab.pouyan.ai/#channel' : ORIGIN + '/#' + tab
+      studio.studioUrl = ORIGIN + '/#' + tab
       json.result.content = [
         {
           type: 'text',
@@ -251,7 +251,7 @@ async function callStudio(req, env, owner, web) {
             ({ jobs: 'new video', channel: 'existing video', agents: 'creative team' }[tab] || tab) +
             ' controls in FrameLab](' +
             studio.studioUrl +
-            '). The link opens this section in the web studio. Only the section name is included. No defaults or drafts changed.',
+            '). ' + (studio.job ? 'Review the proposal in the panel or select that draft in the web studio.' : 'The link opens this section in the web studio. Only the section name is included. No defaults or drafts changed.'),
         },
       ]
     }
@@ -266,7 +266,7 @@ async function callStudio(req, env, owner, web) {
       tool._meta.ui.resourceUri = widgetURI
       tool._meta['openai/outputTemplate'] = widgetURI
       tool.description =
-        'Show video settings or compare narrators. Use tab=agents for Creative team, tab=jobs for Publish → New videos and tab=channel for Publish → Existing videos. The creator approves changes there. Give the user the returned studioUrl as a link. For production requests use production_context.'
+        'Show video settings or compare narrators. Pass draftId for an exact draft review. Use tab=agents for Creative team, tab=jobs for Publish → New videos and tab=channel for Publish → Existing videos. The creator approves changes there. Give the user the returned studioUrl as a link. For production requests use production_context.'
     }
     tool.securitySchemes = [{ type: 'oauth2', scopes: [SCOPE] }]
     tool._meta.securitySchemes = tool.securitySchemes

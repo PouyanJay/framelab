@@ -13,7 +13,7 @@ import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const path = new URL(request.url).pathname;
-    const assets={sounds,art,upload:upload+"\n;"+channelDesk,tabIcon,host:studioOrigin,clientId:(env as {YOUTUBE_CLIENT_ID?:string}).YOUTUBE_CLIENT_ID};
+    const assets={sounds,art,upload:upload+"\n;"+channelDesk,tabIcon,host:studioOrigin,pluginId:(env as {FRAMELAB_PLUGIN_ID?:string}).FRAMELAB_PLUGIN_ID,clientId:(env as {YOUTUBE_CLIENT_ID?:string}).YOUTUBE_CLIENT_ID};
     if (path === '/mcp' || path === '/mcp/' || path==='/actions') return serve(request,env.DB,panel,logic,assets);
     if(path === '/' || path === '/brief') return new Response(html(panel,logic,true,assets), {headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'strict-origin','X-Frame-Options':'DENY','Cross-Origin-Opener-Policy':'same-origin-allow-popups'}});
     let binding = ctx.props?.CONNECTORS;

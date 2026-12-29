@@ -25,7 +25,11 @@ try {
         }
         if(d.method==='tools/call'){
           window.reads.push(d.params)
-          s.postMessage({jsonrpc:'2.0',id:d.id,result:{structuredContent:{jobs:window.job?[window.job]:[]}}},'*')
+          const args=d.params.arguments
+          if(['create_job','update_job'].includes(d.params.name))window.job={
+            id:args.id||'b8e23858-b985-4837-a4f7-0f6798e5dfce',updated:'2026-12-29T03:30:00.000Z',
+            topic:args.topic,preferences:args,state:'draft',copy:{request:args.requestCopy}}
+          s.postMessage({jsonrpc:'2.0',id:d.id,result:{structuredContent:{job:window.job,jobs:window.job?[window.job]:[]}}},'*')
         }
         if(d.method==='ui/notifications/initialized')s.postMessage({jsonrpc:'2.0',method:'ui/notifications/tool-result',params:{structuredContent:{preferences:{},tab:'voice'}}},'*')
       })
@@ -151,6 +155,8 @@ try {
   await frame.locator('#send:disabled').waitFor({timeout:3500})
   const delivered=await page.evaluate(()=>messages)
   assert.equal(delivered.length,1)
+  assert.match(delivered[0].content[0].text,/update_job.*b8e23858.*suggestions/)
+  assert.equal(await page.evaluate(()=>reads.at(-1).name),'update_job')
   assert.equal(delivered[0].role,'user')
   const message=delivered[0].content[0].text
   for(const word of ['Follow the last raindrop','Iris','Warm','#AAAAAA 70%','Do not upload or publish.'])assert.ok(message.includes(word),word)
