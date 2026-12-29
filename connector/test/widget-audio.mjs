@@ -66,7 +66,11 @@ try {
     await press('Play ' + name)
     await waitFor(() => !basic && player?.buffer && ac.currentTime - startTime > 0.12)
   }
-  assert(await child.evaluate(()=>[...document.querySelectorAll('.envelope')].every(el=>el.clientWidth>200)))
+  assert(await child.evaluate(()=>[...document.querySelectorAll('.envelope')].every(el=>{
+    const wave=el.getBoundingClientRect(),name=el.nextElementSibling.getBoundingClientRect()
+    return el.childElementCount===12 && wave.width>=36 && wave.width<=56 &&
+      wave.right<name.left && Math.abs(wave.y+wave.height/2-name.y-name.height/2)<2
+  })))
   assert(await frame.locator('#tuning').evaluate(el=>el.open))
   const adjust = (key) => frame.getByRole('slider', { name: key, exact: true }).press('ArrowRight')
   await adjust('Pitch')
@@ -81,9 +85,22 @@ try {
   )
   await adjust('Voice gain')
   await waitFor(() => level.gain.value > 1)
-  await press('Stop Reed')
-  await waitFor(() => player === null && !active && level === null)
+  const selection=await child.evaluate(()=>p.voice)
+  await press('Pause Reed')
+  await waitFor(() => paused && ac.state==='suspended')
+  const before=await child.evaluate(()=>player.playbackRate.value)
+  await adjust('Pitch')
+  await waitFor(() => paused && ac.state==='suspended' && retuneOnResume)
+  await press('Resume Reed')
+  await waitFor(() => !paused && ac.state==='running' && player?.buffer)
+  assert(await child.evaluate(()=>player.playbackRate.value)>before)
+  await press('Pause Reed')
+  await waitFor(() => paused && ac.state==='suspended')
+  await press('Resume Reed')
+  await waitFor(() => !paused && ac.state==='running')
+  assert.equal(await child.evaluate(()=>p.voice),selection)
   await press('Publish')
+  await waitFor(() => player === null && !active && level === null)
   assert.equal(await frame.locator('#openupload').count(),0)
   await press('Existing videos')
   await frame.getByText('Existing YouTube videos').waitFor({state:'visible',timeout:3500})
@@ -145,7 +162,7 @@ try {
   console.log('PASS current chat, one-time edits, no automatic sends, saved deep link, stale link, host rejection')
   assert.deepEqual(errors, [])
   console.log(
-    'PASS nine embedded voices, independent pitch, timing, gain boost and stop with blob playback disabled',
+    'PASS nine embedded voices, pause, resume, independent pitch, timing, gain boost and stop with blob playback disabled',
   )
 } finally {
   await browser.close()

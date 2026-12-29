@@ -26,9 +26,10 @@ FrameLab is a free video workspace for ChatGPT. Start with a question, a line of
 
 1. Type or dictate your idea in **Brief**, or select **Guide me** for four short questions. Skip a question to keep your current setting. **Finish** returns you to the same brief.
 2. Choose a format and deliverable. **Find a topic** offers three starter ideas, or three angles on an existing prompt. **Research with ChatGPT** opens a separate request for sourced suggestions.
-3. Open **Visual direction** to try 18 palette and type pairings, adjust color percentages, or match up to five images. Only the extracted settings enter the brief. In **Voice**, audition nine narrators and select one by name. Accent and tone guide the build. Sample playback reflects speed, pitch and gain.
-4. In **More settings**, choose length, audience, languages, extras and sound. Under **Video**, choose 9:16, 1080p and 60 fps. Resolve conflicts and select **Review package**.
-5. Inside ChatGPT, select **Build in this chat**. On the connected website, use **Continue in ChatGPT** first. This saves a private draft and opens it in the same FrameLab account. The independent private Studio and the offline design preview cannot send to the connector.
+3. Open **Visual direction** to try 18 palette and type pairings or match up to five images. In **Match reference**, adjust the colors, percentages, lighting and contrast. **Match frame** appears when the images share a supported aspect ratio. Select **Apply direction** to update the brief. Images stay on your device.
+4. In **Voice**, play or pause a sample and select a narrator by name. **All 9 voices** expands the list. Speed, pitch and gain affect playback. Accent and tone guide the build.
+5. Open **More settings → Length** for presets and **Custom length**. Choose the audience, languages, extras and sound. Under **Video**, choose 9:16, 1080p and 60 fps. Resolve conflicts and select **Review package**.
+6. Inside ChatGPT, select **Build in this chat**. On the connected website, use **Continue in ChatGPT** first. This saves a private draft and opens it in the same FrameLab account. The independent private Studio and the offline design preview cannot send to the connector.
 
 Dictation uses your browser’s speech service where available. Tap the microphone, stop to review, then check to insert the words or cancel to discard them. Inserting text leaves it editable. You can also use your keyboard’s microphone.
 
