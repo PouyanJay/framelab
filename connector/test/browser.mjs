@@ -589,7 +589,7 @@ try {
   await tab.goto(ORIGIN+'/#jobs')
   await tab.waitForFunction(()=>read && !checkingSession)
   await tab.click('#drafts')
-  await tab.getByRole('button',{name:/Raindrops on a city street/}).click()
+  await tab.locator('[data-job]').filter({hasText:'Raindrops on a city street'}).click()
   await tab.waitForSelector('[data-key=titleGuide]')
   const sentDraft=await tab.evaluate(async()=>{
     const {job}=await prepareCopy('both')
@@ -608,7 +608,7 @@ try {
   await tab.fill('#copy-description','Edited by the creator.')
   await tab.click('#approve-copy')
   await tab.waitForSelector('.approved')
-  await tab.waitForFunction(()=>current.copy.status==='approved')
+  await tab.waitForFunction(()=>current.copy.status==='approved'&&!area.inert)
   await tab.fill('#copy-title','A revised title')
   assert.equal(await tab.isVisible('.approved'),false)
   assert.equal(await tab.isVisible('[data-state=ready]'),false)

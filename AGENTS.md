@@ -17,6 +17,6 @@ A request to ship, push and deploy includes all affected surfaces. Keep a previe
 
 ## Completion gate
 
-Run `node tools/release-check.mjs --live` and separately read back both installed plugin manifests and current releases. Verify the matching version and resource in a fresh ChatGPT session on each connection, then open Brief and Publish. Test the handoff and return to the exact saved draft with a fixture. Use only authorized test accounts for writing. No real YouTube actions.
+On main, the separate live-web job tests all three public web endpoints and handoff configuration. Rerun that job after the managed deployments finish. Run `node tools/release-check.mjs --live` and separately read back both installed plugin manifests and current releases. Verify the matching version and resource in a fresh ChatGPT session on each connection, then open Brief and Publish. Test the handoff and return to the exact saved draft with a fixture. Use only authorized test accounts for writing. No real YouTube actions.
 
 Report each live URL, version and evidence for the exact revision. A push, local build, preview, successful provider deployment or one updated plugin alone is insufficient. If any surface is inaccessible, report a partial release, name the missing proof and resume from the first incomplete stage. Preserve the last good SHA, Site versions and plugin release IDs for rollback. Never record access tokens or account data in the repository or logs.

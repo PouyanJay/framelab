@@ -48,7 +48,7 @@ if (process.argv.includes('--live')) {
       else {
         assert(body.includes('function copyView(') && body.includes("version:'"+expected+"'"))
         assert(body.includes('approve_copy'))
-        if (!/clientID=.*?pluginId="plugin_/s.test(body) && !body.includes('const pluginId="plugin_'))
+        if (!body.includes('const pluginId="plugin_'))
           throw Error('ChatGPT handoff ID unavailable')
       }
       console.log(url, actual)

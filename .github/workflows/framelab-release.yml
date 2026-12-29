@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -33,15 +33,22 @@ jobs:
       - run: npm --prefix connector run browser:vercel
       - run: python3 tools/package-plugin.py
   live-web:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - run: node tools/release-check.mjs --live
+      - name: Compare live sites with the release versions
+        run: |
+          for attempt in 1 2 3; do
+            node tools/release-check.mjs --live && exit 0
+            if [ "$attempt" -lt 3 ]; then sleep 20; fi
+          done
+          echo "::error::Web rollout incomplete. Follow AGENTS.md and rerun live-web after the remaining deployments."
+          exit 1
