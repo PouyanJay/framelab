@@ -98,24 +98,38 @@ export function resolveBriefConflict(p,topic,x,useWords){
  return {preferences:p,topic:result}
 }
 
+// Preview and handoff share these rows. Only the production text needs service voice IDs.
+export function briefSections(p,topic){
+ const join=(...items)=>items.filter(Boolean).join(' · ')
+ const deliverable={custom:p.customScope?.trim()||'Clarify the desired deliverable first.',film:'Produce and inspect a playable video and its YouTube title, cover and description.',concept:'Pitch the concept and payoff only.',script:'Deliver the script only.',storyboard:'Create the storyboard.',package:'Prepare packaging for the supplied video. Use actual timings for chapters.',opening:'Render an opening preview.',revision:'Revise the supplied work and preserve unaffected parts.'}[p.scope]
+ const format=p.format==='custom'?p.customFormat:term('format',p.format)
+ const length=p.length==='custom'?p.duration:p.length==='auto'?'':term('length',p.length)
+ const rows=[
+  {key:'idea',label:'Idea',value:topic?.trim()||'Choose a compelling original topic for this audience.',detail:p.direction},
+  {key:'output',label:'Output',value:join(format,length,p.language),detail:[deliverable,p.audience&&'For '+p.audience,p.deliver].filter(Boolean).join('\n')}
+ ]
+ const style=['custom','bespoke'].includes(p.style)?p.styleNote:join(term('style',p.style),p.styleNote)
+ if(style)rows[1].detail+='\n'+style
+ if(!['concept','package'].includes(p.scope)){
+  const ratio=p.framing==='Auto'?(p.format==='short'?'9:16':'16:9'):p.framing
+  rows.push({key:'video',label:'Video',value:join(ratio,p.resolution,p.fps+' fps'),
+   detail:join(p.quality,p.codec==='Auto'?'':p.codec,p.bitrate?p.bitrate+' Mbps':'',p.colors==='Auto'?'':p.colors,p.captions==='None'?'No captions':p.captions,p.palette,p.typography,p.renderNote)})
+  const narrator=namedVoices[p.voice],silent=p.voice==='silent'
+  rows.push({key:'voice',label:'Voice',value:silent?'Silent narration track':join(narrator?.name||(p.voice==='custom'?p.customVoice||'Custom narrator':labels[p.voice]),p.rate+'× speed',p.tone,p.accent),
+   detail:silent?'':join(p.pitch+' semitones',p.gain+' dB voice gain',p.pause+' s pauses','Expression '+p.emotion+'/100',p.pronounce,p.voiceNote),voiceId:narrator?.id})
+  rows.push({key:'audio',label:'Audio',value:join(p.mix,p.sampleRate,p.loudness+' LUFS'),detail:join(p.audioRate+' kbps',p.music)})
+ }
+ const activeRoles=p.mode!=='Creative lead'&&p.roles?JSON.parse(p.roles).filter(r=>r.active).map(r=>r.name+' — '+r.task):[]
+ const direction=join(p.teamNote,p.passes!==1?p.passes+' review passes':'',p.retries!==2?p.retries+' retries for recoverable production failures':'')
+ if(activeRoles.length||direction)rows.push({key:'agents',label:'Agents',value:activeRoles.join('\n')||direction,detail:activeRoles.length?direction:''})
+ return rows
+}
 export function makeBrief(p,topic,{discuss=false}={}){
  const conflicts=briefConflicts(p,[topic,p.direction].filter(Boolean).join('\n\n'))
  if(conflicts.length&&!discuss)return 'Pause production. Ask me to resolve these choices first.\n'+conflicts.map(x=>x.label+' — '+x.word+' or '+x.setting+'?').join('\n')+'\nOriginal request — '+[topic,p.direction].filter(Boolean).join('\n')
-
- const deliverable={custom:p.customScope?.trim()||'Clarify the desired deliverable first.',film:'Produce and inspect a playable video and its YouTube title, cover and description.',concept:'Pitch the concept and payoff only.',script:'Deliver the script only.',storyboard:'Create the storyboard.',package:'Prepare packaging for the supplied video. Use actual timings for chapters.',opening:'Render an opening preview.',revision:'Revise the supplied work and preserve unaffected parts.'}[p.scope];
- const lines=['FrameLab · '+(p.customFormat&&p.format==='custom'?p.customFormat:term('format',p.format)),topic?.trim()||'Choose a compelling original topic for this audience.',deliverable];
- const list=(label,vs)=>{const words=vs.filter(Boolean);if(words.length)lines.push(label+' — '+words.join(' · '))};
- list('Direction',[p.language,p.audience,p.length==='custom'?p.duration:p.length==='auto'?'':term('length',p.length),['custom','bespoke'].includes(p.style)?'':term('style',p.style),p.styleNote,p.deliver]);
- if(!['concept','package'].includes(p.scope)){
-  list('Picture',[p.framing==='Auto'?(p.format==='short'?'9:16':'16:9'):p.framing,p.resolution,p.fps+' fps',p.quality,p.codec==='Auto'?'':p.codec,p.bitrate?p.bitrate+' Mbps':'',p.colors==='Auto'?'':p.colors,p.captions,p.palette,p.typography,p.renderNote]);
-  const who=namedVoices[p.voice];list('Narration',p.voice==='silent'?['Silent narration track']:[who?who.name+' (Sound voice '+who.id+')':p.voice==='custom'?p.customVoice:labels[p.voice],p.tone,p.accent,p.rate+'× speed',p.pitch+' semitones',p.pause+' s pauses','expression '+p.emotion+'/100',p.pronounce,p.voiceNote]);
-  list('Mix',[p.gain+' dB voice gain',p.loudness+' LUFS',p.audioRate+' kbps',p.sampleRate,p.mix,p.music]);
- }
- if(p.mode!=='Creative lead'&&p.roles)list('Requested roles',JSON.parse(p.roles).filter(r=>r.active).map(r=>r.name+' — '+r.task));
- list('Creative lead',[p.teamNote,p.passes!==1?p.passes+' review passes':'',p.retries!==2?p.retries+' retries for recoverable production failures':'']);
- if(p.direction)lines.push('Additional context — '+p.direction);
- if(discuss)return lines.join('\n');
- lines.push('If the request and settings conflict materially, ask one concise question before producing anything. Otherwise proceed.');
- lines.push('Choose how to make this work. Check quality and disclose unsupported targets. Return for review. Do not upload or publish.');
- return lines.join('\n');
+ const sections=briefSections(p,topic).map(row=>[
+  '## '+row.label,row.value,row.detail,row.voiceId&&'Sound voice '+row.voiceId
+ ].filter(Boolean).join('\n'))
+ if(!discuss)sections.push('If the request and settings conflict materially, ask one concise question before producing anything. Otherwise proceed.\nChoose how to make this work. Check quality and disclose unsupported targets. Return for review. Do not upload or publish.')
+ return sections.join('\n\n')
 }

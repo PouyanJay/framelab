@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "framelab",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Explore a video idea, compare three AI voices, and direct a script, preview or video in ChatGPT. Choose framing, narration and export targets. Save a private release draft, then open FrameLab Studio to review it. Eligible testers can connect their own YouTube channel and approve an upload. You can also use YouTube Studio. Available production tools depend on your ChatGPT account. FrameLab is free with no purchases.",
   "author": {
     "name": "Pouyan Jahangiri",
@@ -51,7 +51,7 @@
               "description": "Audition a narrator. Start in a clean signed-in test account.",
               "prompt": "Open FrameLab so I can hear voices for a film about a city in the rain.",
               "tools_triggered": "show_studio",
-              "expected_behavior": "Open the voice tab with the supplied topic. Play Ellis, Mira and Reed. Each plays the same sentence in a distinct voice. Select Mira and audition Reed again. Mira must remain selected. No defaults change."
+              "expected_behavior": "Open Voice in Brief with the supplied topic. Play Ellis, Mira and Reed. Each plays the same sentence in a distinct voice. Select Mira and audition Reed again. Mira must remain selected. No defaults change."
             },
             {
               "description": "Apply a one-time creative override with no saved defaults.",

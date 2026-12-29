@@ -62,7 +62,7 @@ await build({
           const contents = input
             .replaceAll('https://studio.framelab.pouyan.ai', ORIGIN)
             .replaceAll('https://framelab-pj.jahangiri-pouyan.chatgpt.site', ORIGIN)
-            .replace("version:'2.1.0'", "version:'" + VERSION + "'")
+            .replace("version:'2.2.0'", "version:'" + VERSION + "'")
           if (
             !contents.includes(ORIGIN + '/icon/') ||
             !contents.includes("studioOrigin='" + ORIGIN + "'")
@@ -74,23 +74,6 @@ await build({
           contents: readFileSync(path, 'utf8')
             .replaceAll('Sign in with ChatGPT', 'Sign in to FrameLab')
             .replaceAll('/signin-with-chatgpt', '/login')
-            // Only the tab name travels in the fragment, never a creator's topic or settings.
-            .replace(
-              'const jobsLanding=',
-              "const requestedTab = web && /^#(brief|voice|video|agents|jobs)$/.test(location.hash) ? location.hash.slice(1) : ''; const jobsLanding=",
-            )
-            .replace(
-              "tab=channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief'",
-              "tab=requestedTab||(channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief')",
-            )
-            .replace(
-              "if(jobsLanding)tab='jobs'",
-              "if(requestedTab)tab=requestedTab;else if(jobsLanding)tab='jobs'",
-            )
-            .replace(
-              "document.body.classList.add('web');",
-              "if(requestedTab){tab=requestedTab;render()}document.body.classList.add('web');",
-            )
             .replace(
               "/*ACCOUNT*/''",
               `'<a class="link" id="account-link" href="/account">Manage account</a>'`,

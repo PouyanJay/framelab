@@ -1,6 +1,6 @@
 # FrameLab for ChatGPT
 
-The files here are the portable **2.1.0 review candidate**. This directory excludes private app bindings, account credentials, and personal production references.
+The files here are the portable **2.2.0 review candidate**. This directory excludes private app bindings, account credentials, and personal production references.
 
 | File | Purpose |
 | --- | --- |

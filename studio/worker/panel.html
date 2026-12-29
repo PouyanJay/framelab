@@ -6,7 +6,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1b1c);--fg:light-dark(#201e1c,#faf9f7);--muted:light-dark(#68645f,#b7b6b6);--line:light-dark(#dfdfda,#414142);--well:light-dark(#f6f5f2,#262627);--accent:light-dark(#b84909,#ffac66);--hot:#ff994b;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--fg);background:var(--bg)}
 *{box-sizing:border-box;min-width:0}body{margin:0}main{max-width:710px;margin:auto;padding:0 0 10px}body.web{background:var(--well);min-height:100vh;padding:2.5vw 0}body.web main{background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden}header{height:clamp(136px,29vw,185px);background:#000 url(data:image/webp;base64,__ART__) right center/contain no-repeat;color:#fff;display:flex;align-items:center;padding:5%;position:relative;isolation:isolate}header:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0de8 4%,#0b0b0d66 41%,transparent 64%);z-index:-1}h1{font-size:clamp(26px,5vw,38px);font-weight:670;letter-spacing:-.065em;margin:0;line-height:1.12}header p{color:#f3dfcd;max-width:14em;margin:7px 0 0;font-size:clamp(.8rem,2.6vw,.95rem)}h2,h3,p,output{margin:0}h2,h3{font-weight:630;letter-spacing:-.03em}h3{font-size:1.02rem}p,small,.link{color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}button,a,summary{touch-action:manipulation;cursor:pointer;color:inherit}button,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);padding:9px 12px;border-radius:12px;background:var(--bg);width:100%;min-height:43px;max-width:100%}button,.btn{width:auto;font-size:.885rem;font-weight:560;text-decoration:none}button:hover{border-color:var(--muted)}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}textarea{resize:vertical;display:block;min-height:76px}label{display:flex;flex-direction:column;gap:5px;font-size:.87rem;font-weight:550}label input,label textarea{font-size:1rem;font-weight:420}label>span{display:flex;justify-content:space-between;gap:4px}input[type=range]{accent-color:var(--accent);margin:0;padding:0;min-height:26px}input[type=checkbox]{accent-color:var(--accent);min-height:20px;width:20px}
 nav{display:flex;padding:0 3.2%;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:2px}nav button{padding:0 2%;font-size:.91rem;border:0;min-height:50px;background:transparent;color:var(--muted);border-radius:0}nav button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent);color:var(--fg);font-weight:620}
-#screen,footer,.stack{display:grid;gap:15px}#screen{padding:18px 4% 12px}footer{padding:2px 4% 8px;gap:9px}.box,details{display:grid;gap:12px;border:1px solid var(--line);border-radius:15px;padding:14px}details{display:block}summary{font-weight:560;font-size:.91rem}details[open]>summary{margin:0 0 15px}details input+button{margin-top:9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.row>*{overflow-wrap:anywhere}.fill{flex:1}.flat{border:0;background:none;min-height:34px;padding:4px;color:var(--muted);font-weight:480}.flat:hover{text-decoration:underline}.primary{background:var(--hot);color:#211304;border:1px solid transparent;font-weight:660}.primary:hover{background:#ffa862;border:1px solid transparent}.selected{color:var(--accent);background:var(--well);border-color:var(--accent)}.voices{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.voices>div{display:grid;text-align:center;gap:5px}.voices button strong{display:block;font-size:1rem}.voices small{display:block;font-weight:400;font-size:.79rem}.play{font-size:.86rem;min-height:37px;padding:5px}.play[aria-pressed=true]{background:var(--fg);color:var(--bg)}.primary.fill{flex:2}.mini{font-size:.83rem}.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.job button{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job small{display:block}a.link{color:var(--accent)}.warning{color:var(--accent)}#login[hidden],#msg:empty,#prompt[hidden]{display:none}#msg{position:sticky;bottom:8px;display:block;background:var(--fg);color:var(--bg);border-radius:12px;padding:12px;margin:6px 4%;font-size:.92rem;overflow-wrap:anywhere;z-index:3}#prompt{margin:6px 4%;width:92%}dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:16px;max-width:min(520px,94%);padding:20px}dialog::backdrop{background:#0009}dialog>*{margin:0 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:12px;background:var(--well);border-radius:12px}.meta{font-size:.83rem;color:var(--muted)}.wide{grid-column:1/-1}#lead{font-size:1rem}.spacer{display:block;height:3px}
+#screen,.stack{display:grid;gap:15px}#screen{padding:18px 4% 12px}.box,details{display:grid;gap:12px;border:1px solid var(--line);border-radius:15px;padding:14px}details{display:block}summary{font-weight:560;font-size:.91rem}details[open]>summary{margin:0 0 15px}details input+button{margin-top:9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.row>*{overflow-wrap:anywhere}.fill{flex:1}.flat{border:0;background:none;min-height:34px;padding:4px;color:var(--muted);font-weight:480}.flat:hover{text-decoration:underline}.primary{background:var(--hot);color:#211304;border:1px solid transparent;font-weight:660}.primary:hover{background:#ffa862;border:1px solid transparent}.selected{color:var(--accent);background:var(--well);border-color:var(--accent)}.voices{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.voices>div{display:grid;text-align:center;gap:5px}.voices button strong{display:block;font-size:1rem}.voices small{display:block;font-weight:400;font-size:.79rem}.play{font-size:.86rem;min-height:37px;padding:5px}.play[aria-pressed=true]{background:var(--fg);color:var(--bg)}.primary.fill{flex:2}.mini{font-size:.83rem}.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.job button{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job small{display:block}a.link{color:var(--accent)}.warning{color:var(--accent)}#login[hidden],#msg:empty,#prompt[hidden]{display:none}#msg{position:sticky;bottom:8px;display:block;background:var(--fg);color:var(--bg);border-radius:12px;padding:12px;margin:6px 4%;font-size:.92rem;overflow-wrap:anywhere;z-index:3}#prompt{margin:6px 4%;width:92%}dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:16px;max-width:min(520px,94%);padding:20px}dialog::backdrop{background:#0009}dialog>*{margin:0 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:12px;background:var(--well);border-radius:12px}.meta{font-size:.83rem;color:var(--muted)}.wide{grid-column:1/-1}#lead{font-size:1rem}.spacer{display:block;height:3px}
 @media(max-width:520px){body.web{padding:0}body.web main{border:none;border-radius:0}header{height:clamp(102px,33vw,165px)}header p{max-width:12ch}nav button{padding:0 4px;font-size:.86rem}.row{gap:6px}.box{padding:11px}.voices button{padding:7px 4px}button{padding:8px}.grid{gap:10px}#screen{gap:13px}.row .flat{font-size:.82rem}}
 @media(max-width:340px){.grid{grid-template-columns:1fr}nav button{font-size:.8rem;padding:0 2px}}
 /* Web display uses the same type and colors as the public FrameLab site. */
@@ -82,7 +82,7 @@ nav button{flex:1;padding-inline:3px}
 .yt-stack details>div{margin-top:12px}
 .yt-stack strong,.yt-stack h3{overflow-wrap:anywhere}
 .yt-stack small{font-size:.8rem}
-.yt-stack [hidden],footer[hidden],#login[hidden]{display:none!important}
+.yt-stack [hidden],#login[hidden]{display:none!important}
 .yt-links{margin:6px 0;font-size:.77rem}
 .yt-links a{font-size:inherit}
 .yt-stack input[type=file]{font-size:.825rem}
@@ -120,7 +120,7 @@ body.web main:has(#channel-desk){overflow:clip}
 body:has(#channel-desk) #login{display:none!important}
 /* Brief */
 .fl-icon{flex:none;width:19px;height:19px;vertical-align:middle}
-.fl-line,.brief-head,.fl-tools,.quiet,#preview,#send,#extras,#customize>summary,.resolve-card h3,#voice-input button,.fl-list button{display:flex;align-items:center;gap:9px}
+.fl-line,.brief-head,.fl-tools,.quiet,#preview,#send,#extras,.resolve-card h3,#voice-input button,.fl-list button{display:flex;align-items:center;gap:9px}
 .fl-line,.brief-head{justify-content:space-between}
 .brief-head{margin:-8px 0 -8px}
 .brief-head label{font-size:1.025rem;letter-spacing:-.018em;font-weight:610}
@@ -143,13 +143,7 @@ body:has(#channel-desk) #login{display:none!important}
 #customize{border:0;padding:0;border-radius:0}
 #customize summary{list-style:none;cursor:pointer}
 #customize summary::-webkit-details-marker{display:none}
-#customize>summary{min-height:44px;margin:0;padding:0 2px;font-size:.94rem}
-#customize[open]>summary{margin-bottom:10px}
-#customize summary>svg:last-child{width:17px;height:17px;color:var(--muted);flex:none;margin-left:4px}
-#customize[open]>summary>svg:last-child{transform:rotate(180deg)}
-#fl-summary,#extras span{font-size:.82rem;font-weight:450;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;color:var(--muted)}
-#customize[open] #fl-summary{visibility:hidden}
-#customize.flagged>summary .fl-icon{color:var(--accent)}
+#extras span{font-size:.82rem;font-weight:450;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;color:var(--muted)}
 .brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .brief-grid>div{align-self:start}
 .brief-grid .picker{font-size:.94rem;font-weight:480;min-height:46px;text-align:left}
@@ -171,12 +165,7 @@ body:has(#channel-desk) #login{display:none!important}
 .replies button{display:grid;gap:1px;overflow-wrap:anywhere;justify-items:center;align-content:center}
 .replies button:hover,.picker.mismatch{border-color:var(--accent)}
 .replies small{font-size:.74rem;color:var(--muted);font-weight:450}
-footer .fl-line{gap:12px}
-#preview,#send{justify-content:center;min-height:46px;border-radius:12px}
-#send{min-width:42%;padding-inline:17px}
-#preview:hover{text-decoration:none;color:var(--fg)}
 #preview .fl-icon{width:18px}
-footer #brief-more{margin:0}
 #fl-sheet,#voice-input{width:min(420px,94%);max-height:90dvh;overflow:auto}
 #fl-sheet::backdrop,#voice-input::backdrop{background:rgba(0,0,0,.66)}
 #fl-sheet[open],#voice-input[open]{display:grid;gap:15px}
@@ -214,16 +203,13 @@ footer #brief-more{margin:0}
  .brief-grid .picker{font-size:.865rem}
  #composer{padding:12px 10px 8px}
  #preview,#send{font-size:.85rem}
- footer .fl-line{gap:6px}
  #send{padding-inline:12px}
  #extras span{font-size:.78rem}
 }
 @media(max-width:410px){
  #preview span{display:none}
  #preview{min-width:44px}
- #send{flex:1}
  .brief-grid{grid-template-columns:1fr}
- #fl-summary{font-size:.76rem}
  .checks{grid-template-columns:1fr}
 }
 @media(max-width:350px){
@@ -231,11 +217,61 @@ footer #brief-more{margin:0}
  #extras span{max-width:40%}
  .brief-head label{font-size:.925rem}
 }
+/* The composer and review share one handoff. All production controls live in Brief. */
+#screen [hidden]{display:none!important}
+.brief-bar{gap:10px;flex-wrap:wrap}
+#tune,#back{font-size:.86rem;color:var(--fg);margin-right:auto;font-weight:570;gap:6px;padding-inline:3px 7px}
+#tune svg:last-child,.part>summary svg:last-child{width:16px;height:16px;color:var(--muted)}
+#tune[aria-expanded=true] svg:last-child,.part[open]>summary svg:last-child{transform:rotate(180deg)}
+#tune.flagged,#tune[aria-expanded=true],.part[open]>summary{color:var(--accent)}
+#preview,#send,#done{min-height:46px;justify-content:center;display:flex;align-items:center;gap:8px}
+#send{min-width:0;padding-inline:18px}
+#preview{padding-inline:15px;background:transparent}
+#preview:hover,#preview:focus-visible{background:var(--well)}
+#extras{margin-bottom:10px}
+.part{border:0;border-radius:0;border-top:1px solid var(--line);padding:0}
+.part>summary{display:flex;align-items:center;gap:11px;min-height:54px}
+.part>summary svg:last-child{margin-left:auto}
+.part[open]>summary{margin-bottom:5px}
+.part .stack{padding-bottom:18px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.section-heading h2{font-size:1.16rem;letter-spacing:-.025em}
+#review-title:focus{outline:none}
+#brief-review{display:grid}
+.brief-row{display:grid;grid-template-columns:23px minmax(0,1fr) 44px;gap:12px;padding:15px 0;align-items:start}
+.brief-row+.brief-row{border-top:1px solid var(--line)}
+.brief-row>.fl-icon{color:var(--accent);margin-top:1px}
+.brief-row .quiet{justify-self:end;margin:-9px -6px 0 0}
+.brief-row .quiet .fl-icon{width:17px;height:17px}
+.brief-row h3{font-size:.8rem;letter-spacing:.005em;color:var(--muted);font-weight:560}
+.review-value,.brief-row p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px;line-height:1.5}
+.review-value{font-size:.975rem;font-weight:550}
+.brief-row p{font-size:.84rem}
+#fl-sheet:has(#raw-brief),#fl-sheet:has(#manual-copy){width:min(590px,94%)}
+#raw-brief,#manual-copy{margin:14px 0;max-height:55dvh;line-height:1.55}
+.edit-actions{justify-content:flex-end}
+#done{padding-inline:24px}
+@media(max-width:580px){
+ .brief-bar{gap:7px}
+ #preview span,#tune svg:last-child{display:none}
+ #preview{min-width:44px;padding-inline:9px}
+ #send{padding-inline:12px;flex:none}
+}
+@media(max-width:380px){
+ #tune span{display:none}
+ #tune{padding-inline:6px}
+ #back span{font-size:.82rem}
+ .brief-row{grid-template-columns:19px minmax(0,1fr) 36px;gap:9px}
+ .brief-row .quiet{min-width:44px}
+}
+@media(max-width:365px){
+ #send .fl-icon,#back span{display:none}
+ #send{padding-inline:10px}
+}
 </style></head>
 <body><main><header><div><h1>FrameLab</h1><p>From an idea to a video.</p></div></header>
 <nav aria-label="Studio"></nav><section id="screen"></section>
-<footer></footer>
-<div class="row" style="margin:0 4%" id="login" hidden><a class="link" target="_top" href="/signin-with-chatgpt?return_to=%2F">Sign in with ChatGPT to save your work ↗</a></div><textarea id="prompt" rows="8" aria-label="Editable prompt" hidden></textarea><output role="status" id="msg"></output></main>
+<div class="row" style="margin:0 4%" id="login" hidden><a class="link" target="_top" href="/signin-with-chatgpt?return_to=%2F">Sign in with ChatGPT to save your work ↗</a></div><output role="status" id="msg"></output></main>
 <div id="choices" role="listbox" hidden></div>
 <dialog id="review"></dialog><dialog id="confirm"><p></p><div class="row"><button id="no">Cancel</button><button id="yes">Confirm</button></div></dialog>
 <script>
@@ -243,9 +279,10 @@ footer #brief-more{margin:0}
 /*LOGIC*/
 const web=/*WEB*/false,clientID=/*CLIENT*/"",host=/*HOST*/"",sounds=/*AUDIO*/{};
 const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-const area=$('#screen'),tabs={brief:'Brief',voice:'Voice',video:'Video',agents:'Agents',jobs:'Jobs',channel:'Channel'},tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+const area=$('#screen'),tabs={brief:'Brief',agents:'Agents',jobs:'Jobs',channel:'Channel'},tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 let tab='brief',topic='',p={...defaults,zone:tz},roles=[],jobs=[],current=null,dirty=false,interacted=false,bridge,ready=false,seq=0,read=false,msgTimer;
 const channelLanding=web&&(location.hash==='#channel'||new URLSearchParams(location.search).get('view')==='channel');
+const requestedTab=web&&/^#(brief|voice|video|agents|jobs|audio)$/.test(location.hash)?location.hash.slice(1):''
 const jobsLanding=web&&(location.hash==='#jobs'||new URLSearchParams(location.search).get('view')==='jobs');
 const pending=new Map(),note=t=>{clearTimeout(msgTimer);$('#msg').textContent=t;msgTimer=setTimeout(()=>$('#msg').textContent='',12500)};
 function guard(fn){return async e=>{const b=e?.currentTarget;if(b)b.disabled=true;try{await fn(e)}catch(err){note(err.message||'Could not complete this action.')}finally{if(b)b.disabled=false}}}
@@ -261,7 +298,7 @@ async function call(name,args={}){
  if(!result?.structuredContent||result.isError)throw Error(result?.content?.[0]?.text||'Could not confirm. Refresh before retrying.');
  return result.structuredContent
 }
-function setup(data){if(!data?.preferences||interacted)return;p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;adoptTopic(data.topic||'');tab=channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief';hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
+function setup(data){if(!data?.preferences||interacted)return;p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;adoptTopic(data.topic||'');tab=requestedTab||(channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief');hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
 function hydrate(){roles=p.roles?JSON.parse(p.roles):roleSamples.map(([name,task])=>({name,task,active:false}))}
 function ctx(c){if(!c)return;if(['light','dark'].includes(c.theme))document.documentElement.style.colorScheme=c.theme;
  if(c.safeAreaInsets)for(const s of ['top','right','bottom','left'])document.body.style.setProperty('padding-'+s,(Number(c.safeAreaInsets[s])||0)+'px')}
@@ -274,14 +311,17 @@ function onHost(e){
 }
 function targets(){if(p.mode!=='Creative lead'||p.roles)p.roles=JSON.stringify(roles);return choices(p)}
 function promptText(discuss=false){return (discuss?'Help me refine this idea in conversation. Ask one useful question at a time and wait to produce anything until I say go. Treat the following as draft notes.\n\n':'')+makeBrief(targets(),topic,{discuss})}
-function preview(v){$('#prompt').hidden=false;$('#prompt').value=v;previewLabel();$('#prompt').focus();$('#prompt').scrollIntoView({block:'nearest'})}
+function manualCopy(text){
+ showSheet('Copy manually','<p>'+(web?'Paste this message into ChatGPT.':'If nothing arrived in chat, copy and send this message.')+'</p><textarea readonly id="manual-copy" rows="10" aria-label="Message to copy"></textarea>')
+ const field=$('#manual-copy');field.value=text;field.focus();field.select()
+}
 async function send(v){
  try{
  if(web){await navigator.clipboard.writeText(v);note('Copied. Paste into your FrameLab chat.');return}
  if(ready&&bridge?.message?.text){let r=await rpc('ui/message',{role:'user',content:[{type:'text',text:v}]});if(r?.isError)throw Error()}
  else if(window.openai?.sendFollowUpMessage)await window.openai.sendFollowUpMessage({prompt:v});else throw Error();
  note('Sent to ChatGPT.')
- }catch{preview(v);$('#prompt').select();note(web?'Copy this text into ChatGPT.':'If nothing arrived in chat, copy and send this text.')}
+ }catch{manualCopy(v)}
 }
 const grid=(...rows)=>'<div class="grid">'+rows.join('')+'</div>',more=(title,...rows)=>'<details><summary>'+title+'</summary><div class="stack">'+rows.join('')+'</div></details>';
 const units={rate:'×',pitch:' st',gain:' dB',pause:' s',emotion:'%',loudness:' LUFS',audioRate:' kbps',bitrate:' Mbps'},num=k=>k==='bitrate'&&!p[k]?'Auto':p[k]+(units[k]||'');
@@ -290,9 +330,11 @@ const list=$('#choices');
 const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+path+'"/></svg>';
 const chevron=icon('M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9');
 const tick=icon('M5 14L8.5 17.5L19 6.5');
+// Named narrators are selectable on the audition tiles. Keep them out of the alternate menu.
+function menuValues(k){return k==='voice'?presets.voice.filter(value=>!namedVoices[value]):presets[k]}
 function picker(k,title,value){
  return '<div class="field"><label id="label-'+k+'" for="pick-'+k+'">'+esc(title)+'</label>'+
- '<button type="button" class="picker" id="pick-'+k+'" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="choices" aria-labelledby="label-'+k+'" data-key="'+k+'" value="'+esc(value)+'"><span>'+esc(term(k,value))+'</span>'+chevron+'</button></div>'
+ '<button type="button" class="picker" id="pick-'+k+'" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="choices" aria-labelledby="label-'+k+'" data-key="'+k+'" value="'+esc(value)+'"><span>'+esc(k==='voice'&&namedVoices[value]?'Other options':term(k,value))+'</span>'+chevron+'</button></div>'
 }
 let owner=null, cursor=-1, buffer='', lastKey=0;
 function dismiss(){
@@ -333,7 +375,7 @@ function pointTo(index,keyboard){
  const item=items[cursor];item.classList.add('hot');
  list.toggleAttribute('data-keyboard',keyboard);
  owner.setAttribute('aria-activedescendant',item.id);
- if(keyboard||cursor===presets[owner.dataset.key].indexOf(owner.value))revealChoice(item)
+ if(keyboard||cursor===menuValues(owner.dataset.key).indexOf(owner.value))revealChoice(item)
 }
 function revealChoice(item){
  const top=item.offsetTop-5,bottom=item.offsetTop+item.offsetHeight+5;
@@ -342,7 +384,7 @@ function revealChoice(item){
 }
 function openPicker(el,keyboard=false){
  dismiss();owner=el;
- const k=el.dataset.key,values=presets[k];
+ const k=el.dataset.key,values=menuValues(k);
  el.focus({preventScroll:true});el.setAttribute('aria-expanded','true');
  list.setAttribute('aria-labelledby','label-'+k);
  list.innerHTML=values.map((v,i)=>'<div class="choice" id="choice-'+i+'" role="option" data-index="'+i+'" aria-selected="'+(v===el.value)+'"><span>'+esc(term(k,v))+'</span>'+(v===el.value?tick:'')+'</div>').join('');
@@ -351,7 +393,7 @@ function openPicker(el,keyboard=false){
 }
 function choose(index){
  if(!owner||index<0)return;
- const el=owner,k=el.dataset.key,v=presets[k][index];
+ const el=owner,k=el.dataset.key,v=menuValues(k)[index];
  dismiss();
  if(el.value!==v){
   el.value=v;el.querySelector('span').textContent=term(k,v);
@@ -361,7 +403,7 @@ function choose(index){
 }
 function pickerKeys(e){
  if(e.ctrlKey||e.metaKey||e.isComposing)return;
- const el=e.currentTarget,k=el.dataset.key,key=e.key,values=presets[k];
+ const el=e.currentTarget,k=el.dataset.key,key=e.key,values=menuValues(k);
  if(key==='Tab'){if(owner===el)dismiss();return}
  if(key==='Escape'){
   if(owner===el){e.preventDefault();e.stopPropagation();dismiss()}return
@@ -412,7 +454,7 @@ function fld(k,title,hint='',kind='text'){
  return label+'</span>'+(kind==='area'?'<textarea'+a+attr+' rows="'+(k==='description'?5:3)+'">'+esc(v)+'</textarea>':'<input'+a+attr+' value="'+esc(v)+'">')+'</label>'
 }
 // Hugeicons free stroke icons, MIT (media/hugeicons-license.txt).
-const glyphs={"mic":"<path d=\"M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z\"/><path d=\"M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22\"/>","lamp":"<path d=\"M17.2916 16C18.9525 14.5341 20 12.3894 20 10C20 5.58173 16.4182 2 12 2C7.58173 2 4 5.58173 4 10C4 12.3894 5.04751 14.5341 6.70836 16\"/><path d=\"M12 11V16\"/><path d=\"M8.5 19H15.5\"/><path d=\"M10 22H14\"/>","eye":"<path d=\"M2 8C2 8 6.47715 3 12 3C17.5228 3 22 8 22 8\"/><path d=\"M21.544 13.045C21.848 13.4713 22 13.6845 22 14C22 14.3155 21.848 14.5287 21.544 14.955C20.1779 16.8706 16.6892 21 12 21C7.31078 21 3.8221 16.8706 2.45604 14.955C2.15201 14.5287 2 14.3155 2 14C2 13.6845 2.15201 13.4713 2.45604 13.045C3.8221 11.1294 7.31078 7 12 7C16.6892 7 20.1779 11.1294 21.544 13.045Z\"/><path d=\"M15 14C15 12.3431 13.6569 11 12 11C10.3431 11 9 12.3431 9 14C9 15.6569 10.3431 17 12 17C13.6569 17 15 15.6569 15 14Z\"/>","copy":"<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\"/><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\"/>","more":"<path d=\"M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z\"/>","yes":"<path d=\"M5 14L8.5 17.5L19 6.5\"/>","stop":"<path d=\"M4 12C4 8.72077 4 7.08116 4.81382 5.91891C5.1149 5.48891 5.48891 5.1149 5.91891 4.81382C7.08116 4 8.72077 4 12 4C15.2792 4 16.9188 4 18.0811 4.81382C18.5111 5.1149 18.8851 5.48891 19.1862 5.91891C20 7.08116 20 8.72077 20 12C20 15.2792 20 16.9188 19.1862 18.0811C18.8851 18.5111 18.5111 18.8851 18.0811 19.1862C16.9188 20 15.2792 20 12 20C8.72077 20 7.08116 20 5.91891 19.1862C5.48891 18.8851 5.1149 18.5111 4.81382 18.0811C4 16.9188 4 15.2792 4 12Z\"/>","close":"<path d=\"M18.9991 19L5 5.00098\"/><path d=\"M19 5L5.00092 18.999\"/>","edit":"<path d=\"M2.99982 12.0002H10.9998\"/><path d=\"M13.9998 5.00015L20.9998 5.00015\"/><path d=\"M11.9998 19.0002L20.9998 19.0002\"/><path d=\"M2.99982 5.00015H9.99982M9.99982 5.00015V3.00015M9.99982 5.00015V7.00015\"/><path d=\"M2.99982 19.0002H7.99982M7.99982 19.0002V17.0002M7.99982 19.0002V21.0002\"/><path d=\"M14.9998 12.0002L20.9998 12.0002M14.9998 12.0002V10.0002M14.9998 12.0002V14.0002\"/>","plus":"<path d=\"M12 4V20M20 12H4\"/>","send":"<path d=\"M21.0477 3.05293C18.8697 0.707363 2.48648 6.4532 2.50001 8.551C2.51535 10.9299 8.89809 11.6617 10.6672 12.1581C11.7311 12.4565 12.016 12.7625 12.2613 13.8781C13.3723 18.9305 13.9301 21.4435 15.2014 21.4996C17.2278 21.5892 23.1733 5.342 21.0477 3.05293Z\"/><path d=\"M11.4999 12.5L14.9999 9\"/>","choice":"<path d=\"M6 8C7.10457 8 8 7.10457 8 6C8 4.89543 7.10457 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z\"/><path d=\"M12 20C13.1046 20 14 19.1046 14 18C14 16.8954 13.1046 16 12 16C10.8954 16 10 16.8954 10 18C10 19.1046 10.8954 20 12 20Z\"/><path d=\"M18 8C19.1046 8 20 7.10457 20 6C20 4.89543 19.1046 4 18 4C16.8954 4 16 4.89543 16 6C16 7.10457 16.8954 8 18 8Z\"/><path d=\"M6.01734 8.74067C6.01734 10.4142 5.77537 12.1995 9.22051 11.9855H12.0053M17.9929 8.57617C18.1259 11.9855 16.9199 11.7648 15.7861 11.9855H12.0053M12.0053 15.7001V11.9855\"/>","chat":"<path d=\"M16 22C12.6863 22 10 19.3137 10 16C10 12.6863 12.6863 10 16 10C19.3137 10 22 12.6863 22 16C22 16.8449 21.8966 17.6171 21.6091 18.3339C21.1679 19.4341 21.2535 20.3731 22 21.3684C21.1401 21.7881 19.8728 21.7739 19.1579 21.0984C18.2401 21.6683 17.1598 22 16 22Z\"/><path d=\"M8 19.5C7.38818 19.2825 6.80668 18.9851 6.26316 18.6476C5.19084 19.6608 3.28981 19.6821 2 19.0526C3.11974 17.5596 3.24821 16.1512 2.58633 14.5009C2.1551 13.4257 2 12.2673 2 11C2 6.02944 6.02944 2 11 2C14.7292 2 18.1345 4.26806 19.5 7.5\"/>","save":"<path d=\"M8 22V19C8 17.1144 8 16.1716 8.58579 15.5858C9.17157 15 10.1144 15 12 15C13.8856 15 14.8284 15 15.4142 15.5858C16 16.1716 16 17.1144 16 19V22\"/><path d=\"M10 7H14\"/><path d=\"M3 11.8584C3 7.28199 3 4.99376 4.38674 3.54394C4.43797 3.49038 4.49038 3.43797 4.54394 3.38674C5.99376 2 8.28199 2 12.8584 2C13.943 2 14.4655 2.00376 14.9628 2.18936C15.4417 2.3681 15.8429 2.70239 16.6452 3.37099L18.8411 5.20092C19.9027 6.08561 20.4335 6.52795 20.7168 7.13266C21 7.73737 21 8.42833 21 9.81025V13C21 16.7497 21 18.6246 20.0451 19.9389C19.7367 20.3634 19.3634 20.7367 18.9389 21.0451C17.6246 22 15.7497 22 12 22C8.25027 22 6.3754 22 5.06107 21.0451C4.6366 20.7367 4.26331 20.3634 3.95491 19.9389C3 18.6246 3 16.7497 3 13V11.8584Z\"/>","reset":"<path d=\"M20.4879 15C19.2524 18.4956 15.9187 21 12 21C7.02943 21 3 16.9706 3 12C3 7.02943 7.02943 3 12 3C15.7292 3 18.9286 5.26806 20.2941 8.5\"/><path d=\"M15 9H18C19.4142 9 20.1213 9 20.5607 8.56066C21 8.12132 21 7.41421 21 6V3\"/>"};
+const glyphs={"mic":"<path d=\"M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z\"/><path d=\"M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22\"/>","lamp":"<path d=\"M17.2916 16C18.9525 14.5341 20 12.3894 20 10C20 5.58173 16.4182 2 12 2C7.58173 2 4 5.58173 4 10C4 12.3894 5.04751 14.5341 6.70836 16\"/><path d=\"M12 11V16\"/><path d=\"M8.5 19H15.5\"/><path d=\"M10 22H14\"/>","eye":"<path d=\"M2 8C2 8 6.47715 3 12 3C17.5228 3 22 8 22 8\"/><path d=\"M21.544 13.045C21.848 13.4713 22 13.6845 22 14C22 14.3155 21.848 14.5287 21.544 14.955C20.1779 16.8706 16.6892 21 12 21C7.31078 21 3.8221 16.8706 2.45604 14.955C2.15201 14.5287 2 14.3155 2 14C2 13.6845 2.15201 13.4713 2.45604 13.045C3.8221 11.1294 7.31078 7 12 7C16.6892 7 20.1779 11.1294 21.544 13.045Z\"/><path d=\"M15 14C15 12.3431 13.6569 11 12 11C10.3431 11 9 12.3431 9 14C9 15.6569 10.3431 17 12 17C13.6569 17 15 15.6569 15 14Z\"/>","copy":"<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\"/><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\"/>","more":"<path d=\"M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z\"/>","yes":"<path d=\"M5 14L8.5 17.5L19 6.5\"/>","stop":"<path d=\"M4 12C4 8.72077 4 7.08116 4.81382 5.91891C5.1149 5.48891 5.48891 5.1149 5.91891 4.81382C7.08116 4 8.72077 4 12 4C15.2792 4 16.9188 4 18.0811 4.81382C18.5111 5.1149 18.8851 5.48891 19.1862 5.91891C20 7.08116 20 8.72077 20 12C20 15.2792 20 16.9188 19.1862 18.0811C18.8851 18.5111 18.5111 18.8851 18.0811 19.1862C16.9188 20 15.2792 20 12 20C8.72077 20 7.08116 20 5.91891 19.1862C5.48891 18.8851 5.1149 18.5111 4.81382 18.0811C4 16.9188 4 15.2792 4 12Z\"/>","close":"<path d=\"M18.9991 19L5 5.00098\"/><path d=\"M19 5L5.00092 18.999\"/>","edit":"<path d=\"M2.99982 12.0002H10.9998\"/><path d=\"M13.9998 5.00015L20.9998 5.00015\"/><path d=\"M11.9998 19.0002L20.9998 19.0002\"/><path d=\"M2.99982 5.00015H9.99982M9.99982 5.00015V3.00015M9.99982 5.00015V7.00015\"/><path d=\"M2.99982 19.0002H7.99982M7.99982 19.0002V17.0002M7.99982 19.0002V21.0002\"/><path d=\"M14.9998 12.0002L20.9998 12.0002M14.9998 12.0002V10.0002M14.9998 12.0002V14.0002\"/>","plus":"<path d=\"M12 4V20M20 12H4\"/>","send":"<path d=\"M21.0477 3.05293C18.8697 0.707363 2.48648 6.4532 2.50001 8.551C2.51535 10.9299 8.89809 11.6617 10.6672 12.1581C11.7311 12.4565 12.016 12.7625 12.2613 13.8781C13.3723 18.9305 13.9301 21.4435 15.2014 21.4996C17.2278 21.5892 23.1733 5.342 21.0477 3.05293Z\"/><path d=\"M11.4999 12.5L14.9999 9\"/>","choice":"<path d=\"M6 8C7.10457 8 8 7.10457 8 6C8 4.89543 7.10457 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z\"/><path d=\"M12 20C13.1046 20 14 19.1046 14 18C14 16.8954 13.1046 16 12 16C10.8954 16 10 16.8954 10 18C10 19.1046 10.8954 20 12 20Z\"/><path d=\"M18 8C19.1046 8 20 7.10457 20 6C20 4.89543 19.1046 4 18 4C16.8954 4 16 4.89543 16 6C16 7.10457 16.8954 8 18 8Z\"/><path d=\"M6.01734 8.74067C6.01734 10.4142 5.77537 12.1995 9.22051 11.9855H12.0053M17.9929 8.57617C18.1259 11.9855 16.9199 11.7648 15.7861 11.9855H12.0053M12.0053 15.7001V11.9855\"/>","chat":"<path d=\"M16 22C12.6863 22 10 19.3137 10 16C10 12.6863 12.6863 10 16 10C19.3137 10 22 12.6863 22 16C22 16.8449 21.8966 17.6171 21.6091 18.3339C21.1679 19.4341 21.2535 20.3731 22 21.3684C21.1401 21.7881 19.8728 21.7739 19.1579 21.0984C18.2401 21.6683 17.1598 22 16 22Z\"/><path d=\"M8 19.5C7.38818 19.2825 6.80668 18.9851 6.26316 18.6476C5.19084 19.6608 3.28981 19.6821 2 19.0526C3.11974 17.5596 3.24821 16.1512 2.58633 14.5009C2.1551 13.4257 2 12.2673 2 11C2 6.02944 6.02944 2 11 2C14.7292 2 18.1345 4.26806 19.5 7.5\"/>","save":"<path d=\"M8 22V19C8 17.1144 8 16.1716 8.58579 15.5858C9.17157 15 10.1144 15 12 15C13.8856 15 14.8284 15 15.4142 15.5858C16 16.1716 16 17.1144 16 19V22\"/><path d=\"M10 7H14\"/><path d=\"M3 11.8584C3 7.28199 3 4.99376 4.38674 3.54394C4.43797 3.49038 4.49038 3.43797 4.54394 3.38674C5.99376 2 8.28199 2 12.8584 2C13.943 2 14.4655 2.00376 14.9628 2.18936C15.4417 2.3681 15.8429 2.70239 16.6452 3.37099L18.8411 5.20092C19.9027 6.08561 20.4335 6.52795 20.7168 7.13266C21 7.73737 21 8.42833 21 9.81025V13C21 16.7497 21 18.6246 20.0451 19.9389C19.7367 20.3634 19.3634 20.7367 18.9389 21.0451C17.6246 22 15.7497 22 12 22C8.25027 22 6.3754 22 5.06107 21.0451C4.6366 20.7367 4.26331 20.3634 3.95491 19.9389C3 18.6246 3 16.7497 3 13V11.8584Z\"/>","reset":"<path d=\"M20.4879 15C19.2524 18.4956 15.9187 21 12 21C7.02943 21 3 16.9706 3 12C3 7.02943 7.02943 3 12 3C15.7292 3 18.9286 5.26806 20.2941 8.5\"/><path d=\"M15 9H18C19.4142 9 20.1213 9 20.5607 8.56066C21 8.12132 21 7.41421 21 6V3\"/>","pencil":"<path d=\"M16.4249 4.60509L17.4149 3.6151C18.2351 2.79497 19.5648 2.79497 20.3849 3.6151C21.205 4.43524 21.205 5.76493 20.3849 6.58507L19.3949 7.57506M16.4249 4.60509L9.76558 11.2644C9.25807 11.772 8.89804 12.4078 8.72397 13.1041L8 16L10.8959 15.276C11.5922 15.102 12.228 14.7419 12.7356 14.2344L19.3949 7.57506M16.4249 4.60509L19.3949 7.57506\"/><path d=\"M18.9999 13.5C18.9999 16.7875 18.9999 18.4312 18.092 19.5376C17.9258 19.7401 17.7401 19.9258 17.5375 20.092C16.4312 21 14.7874 21 11.4999 21H11C7.22876 21 5.34316 21 4.17159 19.8284C3.00003 18.6569 3 16.7712 3 13V12.5C3 9.21252 3 7.56879 3.90794 6.46244C4.07417 6.2599 4.2599 6.07417 4.46244 5.90794C5.56879 5 7.21252 5 10.5 5\"/>","video":"<path d=\"M2 11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4H10C13.2998 4 14.9497 4 15.9749 5.02513C17 6.05025 17 7.70017 17 11V13C17 16.2998 17 17.9497 15.9749 18.9749C14.9497 20 13.2998 20 10 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11Z\"/><path d=\"M17 8.90585L17.1259 8.80196C19.2417 7.05623 20.2996 6.18336 21.1498 6.60482C22 7.02628 22 8.42355 22 11.2181V12.7819C22 15.5765 22 16.9737 21.1498 17.3952C20.2996 17.8166 19.2417 16.9438 17.1259 15.198L17 15.0941\"/><circle cx=\"11.5\" cy=\"9.5\" r=\"1.5\"/>","audio":"<path d=\"M14 14.8135V9.18646C14 6.04126 14 4.46866 13.0747 4.0773C12.1494 3.68593 11.0603 4.79793 8.88232 7.02192C7.75439 8.17365 7.11085 8.42869 5.50604 8.42869C4.10257 8.42869 3.40084 8.42869 2.89675 8.77262C1.85035 9.48655 2.00852 10.882 2.00852 12C2.00852 13.118 1.85035 14.5134 2.89675 15.2274C3.40084 15.5713 4.10257 15.5713 5.50604 15.5713C7.11085 15.5713 7.75439 15.8264 8.88232 16.9781C11.0603 19.2021 12.1494 20.3141 13.0747 19.9227C14 19.5313 14 17.9587 14 14.8135Z\"/><path d=\"M17 9C17.6254 9.81968 18 10.8634 18 12C18 13.1366 17.6254 14.1803 17 15\"/><path d=\"M20 7C21.2508 8.36613 22 10.1057 22 12C22 13.8943 21.2508 15.6339 20 17\"/>","back":"<path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\"/>","output":"<path d=\"M2.5 10.5C2.5 6.72876 2.5 4.84315 3.67157 3.67157C4.84315 2.5 6.72876 2.5 10.5 2.5H13.5C17.2712 2.5 19.1569 2.5 20.3284 3.67157C21.5 4.84315 21.5 6.72876 21.5 10.5V13.5C21.5 17.2712 21.5 19.1569 20.3284 20.3284C19.1569 21.5 17.2712 21.5 13.5 21.5H10.5C6.72876 21.5 4.84315 21.5 3.67157 20.3284C2.5 19.1569 2.5 17.2712 2.5 13.5V10.5Z\"/><path d=\"M3 8H22\"/><path d=\"M6 8L11.5 2.5\"/><path d=\"M13 8L18.5 2.5\"/><path d=\"M6.5 17.5H10.5\"/><path d=\"M6.5 13.5L15.5 13.5\"/>","team":"<path d=\"M18.4995 20.5C18.2663 17.5685 15.8417 15.2477 12.808 15.0521L11.9995 15C11.7107 15.0076 11.4416 15.0178 11.1877 15.0298C8.18075 15.1723 5.7304 17.5974 5.49951 20.5\"/><path d=\"M15.2495 9.25C15.2495 11.0449 13.7944 12.5 11.9995 12.5C10.2046 12.5 8.74952 11.0449 8.74952 9.25C8.74952 7.45507 10.2046 6 11.9995 6C13.7944 6 15.2495 7.45507 15.2495 9.25Z\"/><path d=\"M5.50249 8.5C5.17908 7.99485 4.99158 7.39432 4.99158 6.75C4.99158 4.95507 6.44665 3.5 8.24157 3.5C8.68752 3.5 9.1125 3.58982 9.49939 3.75235\"/><path d=\"M18.4963 8.5C18.8197 7.99485 19.0072 7.39432 19.0072 6.75C19.0072 4.95507 17.5521 3.5 15.7572 3.5C15.3113 3.5 14.8863 3.58982 14.4994 3.75235\"/><path d=\"M22.0007 17.9996C21.8208 15.7374 19.9995 13.5 17.9995 13\"/><path d=\"M1.99927 17.9996C2.17923 15.7374 4.00049 13.5 6.00049 13\"/>"};
 const glyph=k=>'<svg class="fl-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+glyphs[k]+'</svg>';
 const audiences=['General audience','Curious beginners','High school students','University students','Advanced learners','Professionals','Researchers','Experts','Children']
 const languages='English|Spanish|French|Persian|Arabic|Chinese (Mandarin)|German|Portuguese|Italian|Japanese|Korean|Hindi|Bengali|Dutch|Greek|Hebrew|Indonesian|Polish|Punjabi|Russian|Swedish|Tamil|Thai|Turkish|Ukrainian|Urdu|Vietnamese|Multilingual'.split('|')
@@ -421,9 +463,11 @@ const storageKey='framelab.brief.customize'
 function recall(key){try{return window.localStorage.getItem(key)}catch{return null}}
 function remember(key,v){try{window.localStorage.setItem(key,v)}catch{}}
 let expanded=(recall(storageKey)??window.openai?.widgetState?.customize)==='open'
-function rememberCustomize(e){
- if(!e.currentTarget.isConnected||e.currentTarget.open===expanded)return
- expanded=e.currentTarget.open
+function toggleCustomize(open){
+ expanded=open
+ $('#customize').hidden=!open
+ $('#tune').setAttribute('aria-expanded',String(open))
+ if(!open)stop()
  const state=expanded?'open':'closed'
  remember(storageKey,state)
  try{window.openai?.setWidgetState?.({...window.openai.widgetState,customize:state})?.catch?.(()=>{})}catch{}
@@ -500,28 +544,54 @@ function pickExtras(){
   p.deliver=result;edited();sheet.close();render();$('#extras').focus({preventScroll:true})
  }
 }
-function briefView(){
+let reviewing=false,editSession=null,openPart=''
+const parts={voice:['Voice','mic',voiceView],video:['Video','video',videoView],audio:['Audio','audio',audioView]}
+const sendButton=()=>'<button class="primary" id="send">'+(web?glyph('copy')+'Copy for ChatGPT':glyph('send')+'Create in ChatGPT')+'</button>'
+function composer(){
+ return '<div class="brief-head"><label for="idea">What do you want to make?</label>'+(editSession?'':moreButton)+'</div>'+
+ '<div id="composer"><textarea id="idea" rows="2" data-key="topic" maxlength="4000" aria-keyshortcuts="Enter" placeholder="Describe your idea, add a reference, or tell me what to try…">'+esc(topic)+'</textarea>'+
+ '<div class="fl-tools">'+(editSession?'':'<button id="surprise" type="button" class="quiet" aria-label="Find a topic for me" title="Find a topic for me">'+glyph('lamp')+'<span>Find a topic</span></button>')+microphone('topic','prompt')+'</div></div>'
+}
+function outputView(){
  const custom=(key,v,field,title,hint)=>p[key]===v?manualField(field,title,hint):''
- return '<div class="brief-head"><label for="idea">What do you want to make?</label>'+moreButton+'</div>'+
- '<div id="composer"><textarea id="idea" rows="2" data-key="topic" maxlength="4000" placeholder="Describe your idea, add a reference, or tell me what to try…">'+esc(topic)+'</textarea>'+
- '<div class="fl-tools"><button id="surprise" type="button" class="quiet" aria-label="Find a topic for me" title="Find a topic for me">'+glyph('lamp')+'<span>Find a topic</span></button>'+microphone('topic','prompt')+'</div></div>'+
- '<details id="customize" '+(expanded?'open':'')+'><summary>'+glyph('edit')+'Customize<span id="fl-summary"></span>'+chevron+'</summary>'+
- '<div class="brief-grid"><div>'+fld('format','Format')+custom('format','custom','customFormat','Custom format','A field experiment')+'</div>'+
+ return '<div class="brief-grid"><div>'+fld('format','Format')+custom('format','custom','customFormat','Custom format','A field experiment')+'</div>'+
  '<div>'+fld('scope','Deliverable')+custom('scope','custom','customScope','Custom deliverable','A narrated lesson plan')+'</div>'+
  '<div>'+fld('length','Length')+custom('length','custom','duration','Running time','45 seconds')+'</div>'+
- '<div>'+fld('style','Visual style')+custom('style','bespoke','styleNote','Visual direction','Architectural cutaway in pencil')+'</div>'+
- wordPicker('audience','Audience')+wordPicker('language','Language')+'</div>'+
+ wordPicker('language','Language')+wordPicker('audience','Audience')+
+ '<div>'+fld('style','Visual style')+custom('style','bespoke','styleNote','Visual direction','Architectural cutaway in pencil')+'</div></div>'+
  (p.style!=='bespoke'?'<details class="style-add" '+(p.styleNote?'open':'')+'><summary>Visual direction</summary>'+manualField('styleNote','Style notes','A reference, camera angle or color palette')+'</details>':'')+
- '<button id="extras">'+glyph('plus')+'Add extras<span>'+esc(p.deliver.replaceAll('\n',' · ')||'Thumbnail, chapters, study guide')+'</span></button></details>'+
- '<section id="resolve" aria-live="polite" hidden></section>'
+ '<button id="extras">'+glyph('plus')+'Add extras<span>'+esc(p.deliver.replaceAll('\n',' · ')||'Thumbnail, chapters, study guide')+'</span></button>'
+}
+function briefView(){
+ if(reviewing)return reviewView()
+ const issues='<section id="resolve" aria-live="polite" hidden></section>'
+ if(editSession){
+  const {key,label}=editSession
+  return '<div class="section-heading"><h2>Edit '+esc(label.toLowerCase())+'</h2></div>'+
+   (key==='idea'?composer():'<div id="customize" class="stack">'+(key==='output'?outputView():parts[key][2]())+'</div>')+
+   issues+'<div class="fl-line edit-actions"><button id="revert">Cancel</button><button class="primary" id="done">'+glyph('yes')+'Done</button></div>'
+ }
+ const controls=Object.entries(parts).map(([key,[title,icon,view]])=>
+  '<details class="part" name="production" id="'+key+'-settings" data-part="'+key+'" '+(openPart===key?'open':'')+'><summary>'+glyph(icon)+title+chevron+'</summary><div class="stack">'+view()+'</div></details>').join('')
+ return composer()+issues+
+ '<div class="fl-line brief-bar"><button id="tune" class="quiet" aria-controls="customize" aria-expanded="'+expanded+'" aria-label="Customize" title="Customize">'+glyph('edit')+'<span>Customize</span>'+chevron+'</button>'+
+ '<button id="preview" aria-label="Preview brief" title="Preview brief">'+glyph('eye')+'<span>Preview</span></button>'+sendButton()+'</div>'+
+ '<div id="customize" '+(expanded?'':'hidden')+'>'+outputView()+controls+'</div>'
+}
+function reviewView(){
+ const icons={idea:'lamp',output:'output',video:'video',voice:'mic',audio:'audio',agents:'team'}
+ const rows=briefSections(targets(),topic).map(({key,label,value,detail})=>
+  '<div class="brief-row">'+glyph(icons[key])+'<div><h3>'+label+'</h3><div class="review-value">'+esc(value)+'</div>'+
+  (detail?'<p>'+esc(detail)+'</p>':'')+'</div><button class="quiet" data-edit="'+key+'" aria-label="Edit '+label.toLowerCase()+'" title="Edit '+label.toLowerCase()+'">'+glyph('pencil')+'</button></div>').join('')
+ return '<div class="section-heading"><h2 tabindex="-1" id="review-title">Brief preview</h2><button id="as-text" class="flat">Edit as text</button></div>'+
+  '<div id="brief-review">'+rows+'</div><div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
 }
 function autoSize(el){el.style.height='auto';el.style.height=Math.min(320,el.scrollHeight+2)+'px'}
 function reviewSettings(){
  if(tab!=='brief'||!$('#resolve'))return
- $('#fl-summary').textContent=[p.format==='custom'?(p.customFormat||'Custom'):term('format',p.format),p.length==='custom'?p.duration:p.length==='auto'?'':term('length',p.length),p.language].filter(Boolean).join(' · ')
  const issues=briefConflicts(p,topic),box=$('#resolve')
  for(const el of $$('.mismatch'))el.classList.remove('mismatch')
- $('#customize').classList.toggle('flagged',issues.length>0)
+ $('#tune')?.classList.toggle('flagged',issues.length>0)
  for(const x of issues)$('#pick-'+x.k)?.classList.add('mismatch')
  const signature=JSON.stringify(issues)
  if(box.dataset.conflicts===signature)return
@@ -531,7 +601,7 @@ function reviewSettings(){
   const x=issues[+b.dataset.issue],useWords=b.dataset.side==='prompt'
   const result=resolveBriefConflict(p,topic,x,useWords)
   p=result.preferences;topic=result.topic;edited();render()
-  const next=$('#resolve button')||$('#idea')
+  const next=$('#resolve button')||$('#idea')||$('#done')
   next.focus({preventScroll:true});next.scrollIntoView({block:'nearest'})
   note(useWords?'Setting updated to match your prompt.':'Prompt updated to match your setting.')
  })
@@ -542,7 +612,7 @@ function validateBrief(check=true){
  sheet.close()
  if(tab!=='brief'){tab='brief';stop();render()}
  if(incomplete){
-   $('#customize').open=true
+   if(!editSession)toggleCustomize(true)
    const target=$('[data-key="'+incomplete[2]+'"]')
    target?.focus();target?.scrollIntoView({block:'center'})
    note('Complete this custom setting or choose a preset.')
@@ -552,17 +622,20 @@ function validateBrief(check=true){
  return false
 }
 function bindBrief(){
- $('#customize').ontoggle=rememberCustomize
+ if($('#pick-audience')){
  $('#pick-audience').onclick=()=>pickWords('audience','Audience',audiences)
  $('#pick-language').onclick=()=>pickWords('language','Language',languages)
  $('#extras').onclick=pickExtras
- $('#idea').oncompositionend=reviewSettings
- autoSize($('#idea'))
+ }
+ if($('#idea')){
+  $('#idea').oncompositionend=reviewSettings
+  autoSize($('#idea'))
+ }
  for(const b of area.querySelectorAll('[data-dictate]')){
   const el=area.querySelector('[data-key="'+b.dataset.dictate+'"]')
   b.onclick=()=>dictate(el)
  }
- $('#surprise').onclick=guard(()=>send('Suggest one original video topic with a strong visual payoff. Use any notes below as context. Pitch only and wait for my choice. Do not produce a video.\n'+makeBrief({...targets(),scope:'concept'},topic,{discuss:true})))
+ if($('#surprise'))$('#surprise').onclick=guard(()=>send('Suggest one original video topic with a strong visual payoff. Use any notes below as context. Pitch only and wait for my choice. Do not produce a video.\n'+makeBrief({...targets(),scope:'concept'},topic,{discuss:true})))
  reviewSettings()
 }
 // Dictation uses the browser's speech service. Only confirmed text is inserted.
@@ -656,13 +729,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&voiceDialo
 function voiceView(){
  const tags=['Understated','Clear','Energetic'];
  return '<div class="voices">'+Object.keys(namedVoices).map((k,i)=>'<div><button class="'+(p.voice===k?'selected':'')+'" data-voice="'+k+'" aria-pressed="'+(p.voice===k)+'"><strong>'+labels[k]+'</strong><small>'+tags[i]+'</small></button><button class="play" data-play="'+k+'" aria-label="Play '+labels[k]+'" aria-pressed="false">▶ Play</button></div>').join('')+'</div>'+
- fld('voice','Narrator')+(p.voice==='custom'?fld('customVoice','Voice description or authorized reference'):'')+
- '<p>Play compares AI samples. Select a name to use it. Speed, pitch and gain affect the preview.</p>'+
- grid(fld('rate','Speed'),fld('pitch','Pitch'),fld('gain','Voice gain'),fld('pause','Pause'),fld('emotion','Expression'),fld('loudness','Mix target'))+
+ fld('voice','Narrator options')+(p.voice==='custom'?fld('customVoice','Voice description or authorized reference'):'')+
+ '<p>Play a sample, then select a name. Speed, pitch and gain affect playback.</p>'+
+ grid(fld('rate','Speed'),fld('pitch','Pitch'),fld('gain','Voice gain'),fld('pause','Pause'),fld('emotion','Expression'))+
  fld('voiceNote','Direct the performance','Start quietly and build to the reveal.','area')+
- more('Language, pronunciation & mix',grid(fld('accent','Accent'),fld('tone','Tone')),fld('pronounce','Pronunciations','Spell unfamiliar terms phonetically.','area'),grid(fld('sampleRate','Sample rate'),fld('mix','Channels')),fld('audioRate','Audio bitrate'),fld('music','Sound direction','Ambient sounds only'))+
- '<p>Delivery, pauses, pronunciation and mix settings apply to the production request. Ask in chat to hear a fresh take.</p>'
+ grid(fld('accent','Accent'),fld('tone','Tone'))+
+ fld('pronounce','Pronunciations','Spell unfamiliar terms phonetically.','area')
 }
+function audioView(){return grid(fld('sampleRate','Sample rate'),fld('mix','Channels'),fld('loudness','Mix target'),fld('audioRate','Audio bitrate'))+fld('music','Sound direction','Ambient sounds only')}
 function videoView(){return grid(fld('framing','Aspect ratio'),fld('resolution','Resolution'),fld('fps','Frame rate'),fld('quality','Quality'),fld('codec','Codec'),fld('colors','Color space'))+
  fld('bitrate','Video bitrate')+fld('captions','Captions')+grid(fld('palette','Palette','Ink and amber'),fld('typography','Type','Editorial serif'))+
  fld('renderNote','Custom picture & export settings','Specify lenses, transitions, motion, container, custom dimensions or caption styling.','area')+
@@ -694,7 +768,7 @@ async function refreshJobs(){
  if(current&&!dirty){const fresh=jobs.find(x=>x.id===current.id);if(fresh)loadJob(fresh);else current=null}
  if(tab==='jobs')render()
 }
-function loadJob(j){current=j;p=choices(j.preferences);adoptTopic(j.topic);hydrate();dirty=false;$('#prompt').hidden=true}
+function loadJob(j){current=j;p=choices(j.preferences);adoptTopic(j.topic);hydrate();dirty=false}
 async function saveJob(state){
  if(state==='ready'&&!validateBrief())return
  if(state==='ready'&&(!p.title.trim()||p.kids.startsWith('Choose')||p.disclose.startsWith('Choose')||p.visibility==='scheduled'&&!(Date.parse(p.releaseAt)>Date.now())))throw Error('Set a title, audience, synthetic disclosure and any scheduled time before marking ready.');
@@ -738,45 +812,114 @@ async function listen(k,restart=false){
  }catch{
  if(serial!==playSeq)return;stop();active=k;playUI();player=new Audio('data:audio/mpeg;base64,'+sounds[k]);player.dataset.factor=1;player.onended=stop;player.playbackRate=p.rate;player.volume=Math.min(1,10**(p.gain/20));try{await player.play();note('Basic playback. Pitch and gain boost unavailable here.')}catch{stop();note('Playback unavailable here. Try the web workspace.')}}
 }
-function edited(){interacted=true;dirty=true;$('#prompt').hidden=true;previewLabel();reviewSettings()}
-function previewLabel(){
- const b=$('#preview')
- if(!b)return
- const title=$('#prompt').hidden?'Preview brief':'Hide brief'
- b.setAttribute('aria-label',title);b.title=title;b.innerHTML=glyph('eye')+'<span>'+title+'</span>'
+function edited(){interacted=true;dirty=true;reviewSettings()}
+function focusControl(el){
+ if(!el)return
+ el.focus({preventScroll:true})
+ el.scrollIntoView({block:'nearest'})
 }
-function footerActions(){
- const foot=$('footer')
- foot.innerHTML='<div class="fl-line"><button class="flat" id="preview"></button>'+(tab==='brief'?'':moreButton)+'<button class="primary" id="send">'+(web?glyph('copy')+'Copy for ChatGPT':glyph('send')+'Create in ChatGPT')+'</button></div>'
- $('#brief-more').onclick=showActions
- previewLabel()
- $('#preview').onclick=guard(()=>{
-   if(!$('#prompt').hidden){$('#prompt').hidden=true;previewLabel();return}
-   if(validateBrief())preview(promptText())
- })
- $('#send').onclick=guard(()=>{
-   if(!validateBrief())return
-   const message=$('#prompt').hidden?promptText():$('#prompt').value
-   if(!message.trim())throw Error('Add a brief first.')
-   return send(message)
- })
+function openReview(key){
+ stop()
+ reviewing=true;editSession=null;render()
+ focusControl(key&&$('[data-edit="'+key+'"]')||$('#review-title'))
 }
+function closeReview(){
+ reviewing=false;render();focusControl($('#preview'))
+}
+function startEdit(key){
+ if(key==='agents'){
+  reviewing=false;tab='agents';render();focusControl($('#pick-mode'));return
+ }
+ const row=briefSections(targets(),topic).find(r=>r.key===key)
+ editSession={key,label:row.label,original:{...p},topic,dirty}
+ reviewing=false;render()
+ focusControl($('#idea')||area.querySelector('#customize button,#customize input'))
+}
+function cancelEdit(){
+ const {original,topic:prior,dirty:oldDirty,key}=editSession
+ p=original;topic=prior;dirty=oldDirty
+ openReview(key)
+}
+function editText(){
+ showSheet('Edit as text','<p>Changes apply to this message only. Your settings stay the same.</p>'+
+  '<textarea id="raw-brief" rows="12" aria-label="One-time message"></textarea><div class="row"><button id="raw-cancel">Cancel</button><button id="raw-use" class="primary">'+(web?'Copy for ChatGPT':'Create in ChatGPT')+'</button></div>')
+ const raw=$('#raw-brief')
+ raw.value=promptText()
+ $('#raw-cancel').onclick=()=>sheet.close()
+ $('#raw-use').onclick=guard(()=>{
+  if(!raw.value.trim()){raw.focus();return}
+  sheet.close();return send(raw.value)
+ })
+ raw.focus()
+}
+function bindBriefActions(){
+ if($('#send'))$('#send').onclick=guard(()=>{
+  if(!validateBrief())return
+  return send(promptText())
+ })
+ if(reviewing){
+  $('#back').onclick=closeReview
+  $('#as-text').onclick=editText
+  for(const button of area.querySelectorAll('[data-edit]'))button.onclick=()=>startEdit(button.dataset.edit)
+  return
+ }
+ if(editSession){
+  $('#revert').onclick=cancelEdit
+  $('#done').onclick=guard(()=>{if(validateBrief())openReview(editSession.key)})
+ }else{
+  $('#brief-more').onclick=showActions
+  $('#preview').onclick=guard(()=>{if(validateBrief())openReview()})
+  $('#tune').onclick=()=>toggleCustomize(!expanded)
+  for(const part of area.querySelectorAll('[data-part]'))part.ontoggle=()=>{
+   if(!part.isConnected)return
+   if(part.open){
+    openPart=part.dataset.part
+    for(const other of area.querySelectorAll('[data-part][open]'))if(other!==part)other.open=false
+   }else{
+    if(part.dataset.part===openPart)openPart=''
+    if(part.dataset.part==='voice')stop()
+   }
+  }
+ }
+ bindBrief()
+}
+document.addEventListener('keydown',e=>{
+ if(tab!=='brief'||e.defaultPrevented||e.isComposing||e.keyCode===229||owner||document.querySelector('dialog[open]'))return
+ if(e.key==='Escape'&&(reviewing||editSession)){
+  e.preventDefault();if(!e.repeat)editSession?cancelEdit():closeReview()
+  return
+ }
+ if(e.key!=='Enter'||e.shiftKey||e.altKey)return
+ const shortcut=e.metaKey||e.ctrlKey
+ if(editSession){
+  if(!shortcut&&!(e.target.type==='text'||e.target.id==='idea'))return
+  e.preventDefault();if(!e.repeat)$('#done').click()
+  return
+ }
+ if(!area.contains(e.target)&&!reviewing)return
+ if(!shortcut&&e.target.id!=='idea')return
+ e.preventDefault()
+ if(e.repeat)return
+ if(!topic.trim()&&!reviewing){focusControl($('#idea'));return}
+ $('#send')?.click()
+})
+
 function channelView(){
  if(web&&typeof channelDesk!=='undefined'&&window.top===window.self)return channelDesk.view();
  return '<div class="yt-stack"><div class="yt-intro"><h2>Manage your YouTube videos</h2><p>Select videos, refine titles and descriptions, update thumbnails or plan a release. You approve changes in Studio.</p></div><button class="primary" id="open-channel">Open Channel in Studio</button><p>Connect your own Google account. Channel access stays in the web browser.</p></div>'
 }
 function render(){
  dismiss();if(voiceDialog.open)stopDictation()
+ const landing=Object.hasOwn(parts,tab)?tab:''
+ if(landing){openPart=landing;tab='brief';expanded=true}
  document.body.classList.toggle('brief-mode',tab==='brief')
  area.dataset.panel=tab;
  if(web)$('#login a').style.display=tab==='jobs'?'none':'';
  if(web)$('#login a').href='/signin-with-chatgpt?return_to='+encodeURIComponent(tab==='jobs'?'/?view=jobs':'/');
  $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<button aria-pressed="'+(tab===k)+'" data-tab="'+k+'">'+v+'</button>').join('');
- area.innerHTML=({brief:briefView,voice:voiceView,video:videoView,agents:agentsView,jobs:jobsView,channel:channelView})[tab]();
- for(let b of $$('[data-tab]'))b.onclick=guard(async()=>{interacted=true;stop();tab=b.dataset.tab;render();if(tab==='jobs'&&!read&&(!web||$('#login').hidden))await refreshJobs()});
- $('footer').hidden=tab==='channel';
+ area.innerHTML=({brief:briefView,agents:agentsView,jobs:jobsView,channel:channelView})[tab]();
+ for(let b of $$('[data-tab]'))b.onclick=guard(async()=>{interacted=true;stop();reviewing=false;editSession=null;tab=b.dataset.tab;render();if(tab==='jobs'&&!read&&(!web||$('#login').hidden))await refreshJobs()});
  if(tab==='channel'){
-   $('#prompt').hidden=true;
    $('#msg').textContent='';
    if($('#open-channel'))$('#open-channel').onclick=guard(async()=>{
     const url='https://studio.framelab.pouyan.ai/#channel';
@@ -788,8 +931,10 @@ function render(){
    else channelDesk.bind();
    return
  }
- footerActions()
- if(tab==='brief')bindBrief()
+ if(tab==='brief'){
+  bindBriefActions()
+  if(landing)requestAnimationFrame(()=>focusControl($('#'+landing+'-settings summary')))
+ }
  for(const el of $$('[data-key]')){
  const k=el.dataset.key;
  if(presets[k]){
@@ -808,7 +953,7 @@ function render(){
  
  if(['format','scope','style','length','mode','cadence','visibility','voice'].includes(k))render()
  }}
- for(const b of $$('[data-voice]'))b.onclick=()=>{p.voice=b.dataset.voice;edited();render()};
+ for(const b of $$('[data-voice]'))b.onclick=()=>{p.voice=b.dataset.voice;edited();render();$('[data-voice="'+p.voice+'"]').focus({preventScroll:true})};
  for(const b of $$('[data-play]'))b.onclick=()=>listen(b.dataset.play);playUI();
  for(const el of $$('[data-role]'))el.oninput=()=>{roles[Number(el.dataset.i)][el.dataset.role]=el.type==='checkbox'?el.checked:el.value;edited()};
  for(const b of $$('[data-remove]'))b.onclick=()=>{roles.splice(Number(b.dataset.remove),1);edited();render()};
@@ -818,13 +963,21 @@ function render(){
  if(tab==='jobs')bindJobs()
 }
 /*UPLOAD*/
+area.addEventListener('pointerdown',()=>{interacted=true})
+area.addEventListener('keydown',()=>{interacted=true})
+if(web)window.addEventListener('hashchange',()=>{
+ const key=location.hash.slice(1)||'brief'
+ if(!Object.hasOwn(tabs,key)&&!Object.hasOwn(parts,key))return
+ if(Object.hasOwn(tabs,key))$('[data-tab="'+key+'"]').click()
+ else{stop();reviewing=false;editSession=null;tab=key;render()}
+})
 hydrate();render();
 if(web){
- if(channelLanding){tab='channel';render()}document.body.classList.add('web');call('show_studio').then(setup).catch(()=>{$('#login').hidden=false;if(interacted)return;if(jobsLanding)tab='jobs';if(channelLanding)tab='channel';render();if(!['channel','brief'].includes(tab))note('Sign in to use saved defaults and jobs.')})
+ if(channelLanding||requestedTab){tab=requestedTab||'channel';render()}document.body.classList.add('web');call('show_studio').then(setup).catch(()=>{$('#login').hidden=false;if(interacted)return;if(requestedTab)tab=requestedTab;else if(jobsLanding)tab='jobs';else if(channelLanding)tab='channel';render();if(!['channel','brief'].includes(tab))note('Sign in to use saved defaults and jobs.')})
 }else{
  window.addEventListener('message',onHost);
  new ResizeObserver(()=>post('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
- rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.1.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
+ rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.2.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
  .then(r=>{bridge=r.hostCapabilities||{};ctx(r.hostContext);ready=true;post('ui/notifications/initialized',{})}).catch(()=>setup(window.openai?.toolOutput))
 }
 </script></body></html>

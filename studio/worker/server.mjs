@@ -1,5 +1,5 @@
 import {choices,defaults,schema,makeBrief,compact} from './creative.mjs';
-const uri='ui://framelab/workbench-v2-1.html';
+const uri='ui://framelab/workbench-v2-2.html';
 export const studioOrigin='https://studio.framelab.pouyan.ai';
 const panelMetadata={
   ui:{domain:studioOrigin,prefersBorder:false,csp:{connectDomains:[],resourceDomains:[]}},
@@ -23,7 +23,7 @@ function add(name,title,description,properties={},required=[],write=false,destru
 }
 const topic={type:'string',maxLength:4000};
 const tab={type:'string',enum:['brief','voice','video','agents','jobs','channel']};
-add('show_studio','Open FrameLab','Open the settings panel. Use the channel tab for the YouTube editor. Only the creator can apply changes in Studio. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
+add('show_studio','Open FrameLab','Open the studio. Voice and video open sections within Brief. Use the channel tab for the YouTube editor. Only the creator can apply changes in Studio. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
 add('production_context','Read creative settings','Read production targets and the selected narrator. Use arguments as temporary overrides. Carry out the user’s creative brief with available ChatGPT tools. No rendering, schedule or upload happens in this call.',{topic,...schema});
 add('save_preferences','Save defaults','Replace only the specified reusable settings on explicit request. Per-video metadata stays in the draft.',schema,[],true,true);
 add('reset_preferences','Clear defaults','Clear my saved defaults only when explicitly requested. Does not change queued drafts.',{},[],true,true);
@@ -128,7 +128,7 @@ export async function serve(request,DB,source,logic,assets={}){
  const error=(code,message)=>Response.json({jsonrpc:'2.0',id:id??null,error:{code,message}});
  const fail=msg=>result({isError:true,content:[{type:'text',text:msg}]});
  const capabilities={tools:{},resources:{}};
- const serverInfo={name:'framelab',title:'FrameLab',version:'2.1.0',icons,websiteUrl:'https://framelab.pouyan.ai/'};
+ const serverInfo={name:'framelab',title:'FrameLab',version:'2.2.0',icons,websiteUrl:'https://framelab.pouyan.ai/'};
  if(method==='server/discover')return result({supportedVersions:['2026-07-28'],serverInfo,capabilities});
  if(method==='initialize')return result({protocolVersion:['2025-03-26','2025-06-18','2025-11-25','2026-07-28'].includes(params?.protocolVersion)?params.protocolVersion:'2025-11-25',serverInfo,capabilities});
  if(typeof method!=='string')return error(-32600,'Invalid request');
@@ -138,7 +138,7 @@ export async function serve(request,DB,source,logic,assets={}){
  if(method==='resources/list')return result({resources:[resource]});
  if(method==='resources/templates/list')return result({resourceTemplates:[]});
  if(method==='resources/read'){
-  if(params?.uri!==uri&&params?.uri!=='ui://framelab/workbench-v2.html')return error(-32002,'Unknown resource');
+  if(params?.uri!==uri&&params?.uri!=='ui://framelab/workbench-v2-1.html'&&params?.uri!=='ui://framelab/workbench-v2.html')return error(-32002,'Unknown resource');
   return result({contents:[{...resource,uri:params.uri,text:html(source,logic,false,assets),_meta:panelMetadata}]})
  }
  if(method!=='tools/call')return error(-32601,'Method not found');

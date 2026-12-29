@@ -25,9 +25,11 @@ FrameLab is a free video workspace for ChatGPT. Start with a question, a line of
 > Follow one raindrop from a rooftop to the river. Give me a 45-second vertical film. Let the sound change every time the surface changes. Hold the first line of narration until we hit the street.
 
 1. Type or dictate your idea in **Brief**. Check the transcript before inserting it. Open **Customize** for format, length, style, audience, language and extras. If the prompt and settings disagree, choose which value to keep.
-2. In **Voice**, compare Ellis, Mira, and Reed. Playing a sample leaves the selected narrator in place.
-3. In **Video**, choose 9:16, 1080p, and 60 fps. Preview the brief, then choose **Copy for ChatGPT** and paste it into ChatGPT.
+2. Under **Customize → Voice**, compare Ellis, Mira, and Reed. Playing a sample leaves the selected narrator in place.
+3. Under **Customize → Video**, choose 9:16, 1080p, and 60 fps. Preview the brief, then choose **Copy for ChatGPT** and paste it into ChatGPT.
 4. Ask for just the opening five seconds. When the cut works, develop the rest in the same conversation.
+
+Select a pencil in **Preview** to change a section. **Done** updates the brief and **Cancel** restores it. **Edit as text** changes only the outgoing message. Enter in the main idea box copies or sends the brief. Shift+Enter adds a line.
 
 The connected version also opens these controls inside ChatGPT. Rendering, speech generation, and scheduling depend on the tools available in the chat. Export settings describe the intended result. Check the finished file before release.
 

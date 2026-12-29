@@ -14,7 +14,7 @@ export function buildWidget(staticDir) {
   const embeddedPanel = panel
     .replace('data:image/webp;base64,__ART__', sampleRoot + 'studio.webp')
     .replace(
-      "appInfo:{name:'FrameLab',version:'2.1.0'}",
+      "appInfo:{name:'FrameLab',version:'2.2.0'}",
       `appInfo:{name:'FrameLab',version:'${VERSION}'}`,
     )
     .replace(/\/\/ Preview speed and pitch[\s\S]*?function playUI/, 'function playUI')

@@ -3,4 +3,4 @@ export const ORIGIN = 'https://' + HOST
 export const RESOURCE = ORIGIN + '/mcp'
 export const SCOPE = 'framelab:studio'
 export const REDIRECT = 'https://chatgpt.com/connector_platform_oauth_redirect'
-export const VERSION = '3.1.0'
+export const VERSION = '3.2.0'

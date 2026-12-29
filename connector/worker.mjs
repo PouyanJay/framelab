@@ -104,7 +104,8 @@ async function authorize(req, env, user) {
   return new Response(null, { status: 303, headers: grant.headers })
 }
 
-const widgetURI = 'ui://widget/framelab-v3-1.html'
+const widgetURI = 'ui://widget/framelab-v3-2.html'
+const priorWidgetURI = 'ui://widget/framelab-v3-1.html'
 const legacyWidgetURI = 'ui://widget/framelab-v3.html'
 const previousURI = 'ui://framelab/workbench-v2.html'
 
@@ -192,7 +193,7 @@ async function callStudio(req, env, owner, web) {
   const widget = hosted && data.method === 'resources/read'
   const requestedURI = widget && data.params?.uri
   const rpcBody =
-    requestedURI === widgetURI || requestedURI === legacyWidgetURI
+    [widgetURI, priorWidgetURI, legacyWidgetURI].includes(requestedURI)
       ? JSON.stringify({ ...data, params: { ...data.params, uri: previousURI } })
       : body
   if (web && data.method !== 'tools/call') return invalid(403)

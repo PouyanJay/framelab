@@ -3,7 +3,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {Script,runInNewContext} from 'node:vm';
-import {defaults,namedVoices,choices,makeBrief,schema,presets,term} from './creative.mjs';
+import {briefSections,defaults,namedVoices,choices,makeBrief,schema,presets,term} from './creative.mjs';
 const mem=new DatabaseSync(':memory:');
 for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())mem.exec(readFileSync('drizzle/'+f,'utf8'));
 const db={prepare(q){return {bind(...args){const stmt=mem.prepare(q);return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})}}}}};
@@ -164,3 +164,12 @@ assert.equal((await ok('show_studio',{topic:'b'.repeat(4000)},'brief-test')).top
 await bad('show_studio',{topic:'b'.repeat(4001)},'brief-test');
 assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-v2.html'})).contents[0].uri,'ui://framelab/workbench-v2.html');
 console.log('Passed Brief conflict resolution, missing directions, defaults, compatibility and project isolation.');
+
+const grouped=briefSections(choices({voice:'mira',format:'short'}),'A drop of rain')
+assert.deepEqual(grouped.map(r=>r.key),['idea','output','video','voice','audio'])
+assert.match(grouped[2].value,/9:16/)
+assert.match(grouped[3].value,/Mira/)
+assert.deepEqual(briefSections(choices({scope:'concept'}),'Sketch').map(r=>r.key),['idea','output'])
+assert.match(brief,/## Idea\nPrototype\noriginal\n\n## Output/)
+assert.match(brief,/Do not upload or publish\./)
+assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-v2-1.html'})).contents[0].text,doc.text)
