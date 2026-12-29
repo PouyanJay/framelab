@@ -1,7 +1,7 @@
 interface:
   display_name: "FrameLab"
-  short_description: "Your AI video studio"
-  default_prompt: "Use FrameLab to turn my idea into a cinematic YouTube Short."
+  short_description: "Direct a video in ChatGPT"
+  default_prompt: "Open FrameLab and let me audition the narrators for my next video."
   icon_small: "./assets/framelab-64.png"
   icon_large: "./assets/framelab-512.png"
   brand_color: "#FF893E"

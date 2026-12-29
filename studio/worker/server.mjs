@@ -53,10 +53,8 @@ export function html(source,logic,web,assets={}){
  <meta name="color-scheme" content="dark">
  <meta name="application-name" content="FrameLab">
  <meta name="apple-mobile-web-app-title" content="FrameLab">
- <meta name="description" content="Turn an idea into a finished video. Direct the visuals, choose the narrator, reuse your production templates and prepare for YouTube.">
- <meta property="og:description" content="Turn an idea into a finished video. Direct the visuals, choose the narrator, reuse your production templates and prepare for YouTube.">
  <meta property="og:site_name" content="FrameLab">
- <meta property="og:title" content="FrameLab · Your AI video studio">
+ <meta property="og:title" content="FrameLab · Video studio">
  <meta property="og:image" content="https://studio.framelab.pouyan.ai/icon/framelab-512.png">
  <meta property="og:image:alt" content="FrameLab orange clapperboard">
  <link rel="manifest" href="/site.webmanifest">
@@ -282,7 +280,7 @@ export async function serve(request,DB,source,logic,assets={}){
  const error=(code,message)=>Response.json({jsonrpc:'2.0',id:id??null,error:{code,message}});
  const fail=msg=>result({isError:true,content:[{type:'text',text:msg}]});
  const capabilities={tools:{},resources:{}};
- const serverInfo={name:'framelab',title:'FrameLab',description:'Your AI video studio',version:VERSION,icons,websiteUrl:'https://framelab.pouyan.ai/'};
+ const serverInfo={name:'framelab',title:'FrameLab',version:VERSION,icons,websiteUrl:'https://framelab.pouyan.ai/'};
  if(method==='server/discover')return result({supportedVersions:['2026-07-28'],serverInfo,capabilities});
  if(method==='initialize')return result({protocolVersion:['2025-03-26','2025-06-18','2025-11-25','2026-07-28'].includes(params?.protocolVersion)?params.protocolVersion:'2025-11-25',serverInfo,capabilities});
  if(typeof method!=='string')return error(-32600,'Invalid request');

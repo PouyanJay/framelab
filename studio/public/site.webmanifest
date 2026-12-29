@@ -1,7 +1,7 @@
 {
   "name": "FrameLab",
   "short_name": "FrameLab",
-  "description": "Turn an idea into a finished video. Direct the visuals, choose the narrator, reuse your production templates and prepare for YouTube.",
+  "description": "Direct a video in ChatGPT and prepare a YouTube release.",
   "start_url": "/",
   "display": "browser",
   "theme_color": "#000000",
