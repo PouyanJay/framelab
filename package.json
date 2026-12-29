@@ -1,6 +1,10 @@
 {
   "name": "framelab",
   "private": true,
+  "version": "3.5.0",
+  "scripts": {
+    "release:version": "node tools/set-version.mjs"
+  },
   "type": "module",
   "engines": {
     "node": "24.x"

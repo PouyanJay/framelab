@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { html } from '../studio/worker/server.mjs'
-import { ORIGIN, VERSION } from './config.mjs'
+import { ORIGIN } from './config.mjs'
 
 export function buildWidget(staticDir) {
   const source = (name) => readFileSync('../studio/worker/' + name, 'utf8')
-  const panel = source('panel.html').replaceAll('2.4.0', VERSION)
+  const panel = source('panel.html')
     .replaceAll('Sign in with ChatGPT', 'Sign in to FrameLab')
     .replaceAll('/signin-with-chatgpt', '/login')
   // Keep the embedded document small. Do not send every voice recording in

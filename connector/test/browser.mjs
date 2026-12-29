@@ -47,7 +47,8 @@ try {
       })
     }
     if (url.pathname === '/brief' && url.search === '?unlinked') {
-      const body=(await response.text()).replace('const pluginId="plugin_framelab_fixture"', 'const pluginId=""')
+      const body=(await response.text()).replace('let pluginId="plugin_framelab_fixture"', 'let pluginId=""')
+        .replace(/const handoffPin="[^"]*"/,'const handoffPin="'+createHash('sha256').update('plugin_framelab_fixture').digest('hex')+'"')
       return route.fulfill({status:response.status, headers, body})
     }
     await route.fulfill({
@@ -639,6 +640,28 @@ try {
   assert.equal(tab.url(),ORIGIN+'/brief?unlinked')
   await tab.click('#back')
   console.log('PASS no direct link saves the brief privately and never claims a send')
+  const unlinked=ORIGIN+'/brief?unlinked'
+  await tab.goto(unlinked+'#connect=plugin_untrusted')
+  await tab.reload()
+  await tab.waitForFunction(()=>!checkingSession)
+  assert.equal(await tab.evaluate(()=>canContinue),false)
+  await tab.goto(ORIGIN+'/')
+  await tab.goto(unlinked+'#connect=plugin_framelab_fixture')
+  await tab.waitForFunction(()=>!checkingSession)
+  assert.equal(tab.url(),unlinked)
+  assert.equal(await tab.evaluate(()=>canContinue),true)
+  await tab.reload()
+  await tab.waitForFunction(()=>!checkingSession)
+  await tab.fill('#idea','Private handoff')
+  await tab.click('#preview')
+  assert.equal(await tab.innerText('#send'),'Continue in ChatGPT')
+  await tab.click('#send')
+  await tab.waitForURL(target+'*')
+  assert.equal(new URL(tab.url()).searchParams.size,1)
+  assert.equal(tab.url().includes('Private'),false)
+  await tab.goto(ORIGIN+'/')
+  await tab.waitForFunction(()=>!checkingSession)
+  console.log('PASS verified private app link, reload, stripped fragment and correct ChatGPT destination')
   await tab.click('[data-tab=brief]')
   await tab.click('#account-link')
   await tab.waitForSelector('form[action="/logout"]')

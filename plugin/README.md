@@ -1,6 +1,6 @@
 # FrameLab for ChatGPT
 
-The files here are the portable **2.4.0 review candidate**. This directory excludes private app bindings, account credentials, and personal production references.
+The files here are the portable **review candidate** for the shared root package version. This directory excludes private app bindings, account credentials, and personal production references.
 
 | File | Purpose |
 | --- | --- |

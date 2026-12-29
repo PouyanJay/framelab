@@ -28,6 +28,8 @@ The browser test can use an existing Chromium binary via `CHROME_BIN`. It runs a
 
 The Vercel connector advertises the [global entry point](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#global-entrypoint) on `show_studio`. Set `FRAMELAB_PLUGIN_ID` to this connector’s registered ChatGPT plugin ID for the target environment. Leave it unset for a disconnected workspace. Keep private preview IDs out of public deployments. Refresh the plugin tool list and verify that the sidebar opens before enabling a public link.
 
+For private previews the creator receives a link with an app ID in the fragment. The browser removes the fragment, verifies it against the pin for that origin and remembers the destination locally. The app ID grants no access to drafts. Unlinked browsers can save privately. Keep the owner links out of public materials. A public release requires the registered public ID and the additional `node tools/release-check.mjs --live --public` check.
+
 **Continue in ChatGPT** creates a private snapshot in the signed-in studio. The URL contains a random draft ID. FrameLab requests just that record with the current account’s OAuth connection. A missing, edited or inaccessible draft stops the handoff. Only the user’s confirmation inside the panel sends a message to the conversation. Named voices and color proportions are production instructions. ChatGPT’s available tools determine what can be rendered.
 
 Verify the real connection using one sample topic on web and mobile. Check that it opens the exact draft, that opening sends nothing, and that one click posts one request. The Vercel design preview simulates both steps locally and has no connection to the database or ChatGPT.

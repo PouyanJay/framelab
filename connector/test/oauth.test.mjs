@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { key, hash, runtime } from './runtime.mjs'
-import { RESOURCE, ORIGIN, REDIRECT, SCOPE } from '../config.mjs'
+import { RESOURCE, ORIGIN, REDIRECT, SCOPE, VERSION } from '../config.mjs'
 const random = () => randomBytes(32).toString('base64url')
 const json = (data, headers = {}) => ({
   method: 'POST',
@@ -197,6 +197,8 @@ test('independent OAuth connection and private Studio', async (t) => {
   const voicePanel = await call('show_studio', { tab: 'voice', topic: 'A city in the rain' })
   assert.equal(voicePanel.tab, 'voice')
   if (process.env.DEPLOY_TARGET === 'vercel') {
+    for(const result of [voicePanel,await call('production_context')])
+      assert.deepEqual(result.release,{version:VERSION,resourceUri:widget.uri})
     assert.equal(voicePanel.studioUrl, ORIGIN + '/#voice')
     const channelPanel = await call('show_studio', { tab: 'channel' })
     assert.equal(channelPanel.studioUrl, ORIGIN + '/#channel')
@@ -218,8 +220,10 @@ test('independent OAuth connection and private Studio', async (t) => {
         )
       }
     }
-    assert.equal(init.serverInfo.version, '3.4.0')
-    assert.equal(widget.uri, 'ui://widget/framelab-v3-4.html')
+    assert.equal(init.serverInfo.version, VERSION)
+    assert.equal(widget.uri, 'ui://widget/framelab-v'+VERSION.replace(/\.0$/, '').replaceAll('.', '-')+'.html')
+    for(const uri of ['ui://widget/framelab-v3-3.html','ui://widget/framelab-v3-4.html'])
+      assert.equal((await run('resources/read', { uri })).contents[0].uri, uri)
     const v32 = 'ui://widget/framelab-v3-2.html'
     assert.equal((await run('resources/read', { uri: v32 })).contents[0].uri, v32)
     const prior = 'ui://widget/framelab-v3-1.html'
