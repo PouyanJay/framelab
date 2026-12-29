@@ -1,38 +1,30 @@
 {
   "schema": 1,
-  "base": "cf5393741be9b5edf0a672655b0093ad721eda5c",
+  "base": "8b9ef4b0a883d3aee7cdb93c19db7689c49ebff2",
   "primary": {
-    "tree": "058a64f393c338356786e4d4f8dd291c801d2376",
-    "version": "3.6.0",
+    "tree": "0ea040764592253b911acd1149071ccf4df2cc04",
+    "version": "3.7.0",
     "studio": {
-      "number": 13,
-      "hash": "sha256:93b7dfe0174a59a00f39338d73f59a28240c89f4153164782b17f0cab36c3571"
+      "number": 15,
+      "hash": "sha256:f33d419d44208b15d195d4cd4397fe07f0927ff3de35dae9a30ad8ac57730bd1"
     },
     "website": {
-      "number": 12,
-      "hash": "sha256:9f6bef83cfc8e20a1aae0551031a7b923d3cd494a02ad1943f61f938a020bb77"
+      "number": 14,
+      "hash": "sha256:74bdefa47fb50d28136562698c3f8a418f999d2ce210f90488547ba57b886b44"
     }
   },
   "standby": {
-    "tree": "85efbd8ce1e4bc00298943b16ee38ad512aa1d3b",
-    "version": "3.6.1",
+    "tree": "28b8c2df9aac0a7774022b24387be94a60432b5e",
+    "version": "3.7.1",
     "studio": {
-      "number": 12,
-      "hash": "sha256:1310ad23e7cfe39531a3b7185c7e550b4182b76b52f6ffc7510017a1f9e6e7e3"
+      "number": 14,
+      "hash": "sha256:93c2bdd587bf802deeefe8b4269521f867fb32200fb388711144b34758741d4d"
     },
     "website": {
-      "number": 11,
-      "hash": "sha256:70837507bd9cca3c65562baf19769f2ac8f6da168be71ec1008e1c78fa7ea0b7"
+      "number": 13,
+      "hash": "sha256:4163ae5aa4fc3f748ecbe5c96888cda63a4969bb644dbee257e69aa78805c7d8"
     }
   },
   "active": "primary",
-  "phase": "verified",
-  "head": "8b9ef4b0a883d3aee7cdb93c19db7689c49ebff2",
-  "counts": {
-    "studio": 1,
-    "website": 1,
-    "framelab": 1,
-    "preview": 1
-  },
-  "nextAt": 1798567622303
+  "phase": "staged"
 }
