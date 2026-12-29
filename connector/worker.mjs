@@ -105,9 +105,11 @@ async function authorize(req, env, user) {
   return new Response(null, { status: 303, headers: grant.headers })
 }
 
-const widgetURI = 'ui://widget/framelab-v3-4.html'
+import { widgets } from '../studio/worker/release.mjs'
+const widgetURI = widgets[0]
 const supportedWidgetURIs = [
-  widgetURI,
+  ...widgets,
+  'ui://widget/framelab-v3-4.html',
   'ui://widget/framelab-v3-3.html',
   'ui://widget/framelab-v3-2.html',
   'ui://widget/framelab-v3-1.html',
@@ -218,7 +220,7 @@ async function callStudio(req, env, owner, web) {
     env.DB,
     widget ? FRAME_WIDGET : panel,
     logic,
-    widget ? {} : assets,
+    widget ? {} : hosted ? { ...assets, resourceUri:widgetURI } : assets,
   )
   if (result.status === 202) return result
   const cacheable = cacheableMethods.has(data.method)

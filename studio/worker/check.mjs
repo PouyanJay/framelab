@@ -34,6 +34,10 @@ for(const t of tools){
 console.log('Verified widget domain, explicit external destination, and read, overwrite and delete annotations.');
 const discovered=(await rpc('server/discover')).serverInfo,initialized=(await rpc('initialize',{})).serverInfo;
 assert.deepEqual(discovered,initialized);
+assert.equal(discovered.version,JSON.parse(readFileSync('package.json','utf8')).version)
+assert(doc.text.includes('class="release-version">v'+discovered.version+'<'))
+for(const method of ['production_context','show_studio'])
+ assert.deepEqual((await ok(method,{})).release,{version:discovered.version,resourceUri:doc.uri})
 assert.deepEqual(discovered.icons.map(i=>i.theme||'any'),['any','light','dark']);
 for (const item of [...tools,...(await rpc('resources/list')).resources,doc])assert.deepEqual(item.icons,discovered.icons);
 function checkPNG(path,size){
@@ -250,4 +254,4 @@ assert.match(grouped[3].value,/Mira/)
 assert.deepEqual(briefSections(choices({scope:'concept'}),'Sketch').map(r=>r.key),['idea','output'])
 assert.match(brief,/## Idea\nPrototype\noriginal\n\n## Output/)
 assert.match(brief,/Do not upload or publish\./)
-for(const path of ['v2-1','v2-2','v2-3'])assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-'+path+'.html'})).contents[0].text,doc.text)
+for(const path of ['v2-1','v2-2','v2-3','v2-4'])assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-'+path+'.html'})).contents[0].text,doc.text)

@@ -1,5 +1,7 @@
+import { handoffPins } from './private-handoff.mjs'
 import {choices,defaults,schema,makeBrief,compact,reviseCopy} from './creative.mjs';
-const uri='ui://framelab/workbench-v2-4.html';
+import { VERSION, workbenches } from './release.mjs'
+const uri=workbenches[0]
 export const studioOrigin='https://studio.framelab.pouyan.ai';
 const panelMetadata={
   ui:{domain:studioOrigin,prefersBorder:false,csp:{connectDomains:[],resourceDomains:[]}},
@@ -55,8 +57,8 @@ export function html(source,logic,web,assets={}){
  <link rel="preload" as="font" href="/media/manrope.woff2" type="font/woff2" crossorigin>
  <style>@font-face{font-family:Manrope;src:url(/media/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>`:assets.tabIcon?'<link rel="icon" type="image/png" href="data:image/png;base64,'+assets.tabIcon+'">':'';
  const pluginId=web&&/^plugin_[a-zA-Z0-9_-]{1,120}$/.test(assets.pluginId||'')?assets.pluginId:''
- const substitutions={ '/*PLUGIN*/""':JSON.stringify(pluginId), '<!--WEB_HEAD-->':webHead,'/*LOGIC*/':logic.replace(/^export /gm,''),'/*WEB*/false':String(web),'__ART__':assets.art||'','/*AUDIO*/{}':assets.sounds||'{}','/*CLIENT*/""':JSON.stringify(web?assets.clientId||'':''),'/*HOST*/""':JSON.stringify(assets.host||''),'/*UPLOAD*/':web?assets.upload||'':''};
- return source.replace(/<!--WEB_HEAD-->|\/\*LOGIC\*\/|\/\*WEB\*\/false|__ART__|\/\*AUDIO\*\/\{\}|\/\*CLIENT\*\/""|\/\*HOST\*\/""|\/\*PLUGIN\*\/""|\/\*UPLOAD\*\//g,x=>substitutions[x]);
+ const substitutions={ '/*PIN*/""':JSON.stringify(web?handoffPins[assets.host]||'':''), '/*PLUGIN*/""':JSON.stringify(pluginId), '<!--WEB_HEAD-->':webHead,'/*LOGIC*/':logic.replace(/^export /gm,''),'/*WEB*/false':String(web),'__ART__':assets.art||'','/*AUDIO*/{}':assets.sounds||'{}','/*CLIENT*/""':JSON.stringify(web?assets.clientId||'':''),'/*HOST*/""':JSON.stringify(assets.host||''),'/*UPLOAD*/':web?assets.upload||'':''};
+ return source.replaceAll('__FRAMELAB_VERSION__', VERSION).replace(/<!--WEB_HEAD-->|\/\*LOGIC\*\/|\/\*WEB\*\/false|__ART__|\/\*AUDIO\*\/\{\}|\/\*CLIENT\*\/""|\/\*HOST\*\/""|\/\*PIN\*\/""|\/\*PLUGIN\*\/""|\/\*UPLOAD\*\//g,x=>substitutions[x]);
 }
 const answer=(structuredContent,text)=>({structuredContent,content:[{type:'text',text}]});
 async function invoke(name,args,db,owner,web){
@@ -163,7 +165,7 @@ export async function serve(request,DB,source,logic,assets={}){
  const error=(code,message)=>Response.json({jsonrpc:'2.0',id:id??null,error:{code,message}});
  const fail=msg=>result({isError:true,content:[{type:'text',text:msg}]});
  const capabilities={tools:{},resources:{}};
- const serverInfo={name:'framelab',title:'FrameLab',version:'2.4.0',icons,websiteUrl:'https://framelab.pouyan.ai/'};
+ const serverInfo={name:'framelab',title:'FrameLab',version:VERSION,icons,websiteUrl:'https://framelab.pouyan.ai/'};
  if(method==='server/discover')return result({supportedVersions:['2026-07-28'],serverInfo,capabilities});
  if(method==='initialize')return result({protocolVersion:['2025-03-26','2025-06-18','2025-11-25','2026-07-28'].includes(params?.protocolVersion)?params.protocolVersion:'2025-11-25',serverInfo,capabilities});
  if(typeof method!=='string')return error(-32600,'Invalid request');
@@ -173,10 +175,15 @@ export async function serve(request,DB,source,logic,assets={}){
  if(method==='resources/list')return result({resources:[resource]});
  if(method==='resources/templates/list')return result({resourceTemplates:[]});
  if(method==='resources/read'){
-  if(![uri,'ui://framelab/workbench-v2-3.html','ui://framelab/workbench-v2-2.html','ui://framelab/workbench-v2-1.html','ui://framelab/workbench-v2.html'].includes(params?.uri))return error(-32002,'Unknown resource');
+  if(![...workbenches,'ui://framelab/workbench-v2-4.html','ui://framelab/workbench-v2-3.html','ui://framelab/workbench-v2-2.html','ui://framelab/workbench-v2-1.html','ui://framelab/workbench-v2.html'].includes(params?.uri))return error(-32002,'Unknown resource');
   return result({contents:[{...resource,uri:params.uri,text:html(source,logic,false,assets),_meta:panelMetadata}]})
  }
  if(method!=='tools/call')return error(-32601,'Method not found');
- try{return result(await invoke(params?.name,params?.arguments??{},DB,request.headers.get('oai-authenticated-user-id'),web))}
+ try{
+   const data=await invoke(params?.name,params?.arguments??{},DB,request.headers.get('oai-authenticated-user-id'),web)
+   if(['show_studio','production_context'].includes(params?.name))
+     data.structuredContent.release={version:VERSION,resourceUri:assets.resourceUri||uri}
+   return result(data)
+ }
  catch(err){return fail(/D1_|SQLITE|TypeError|undefined|column|constraint/i.test(err.message)?'Settings service unavailable. Refresh and retry.':err.message)}
 }

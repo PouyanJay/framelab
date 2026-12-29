@@ -8,14 +8,17 @@ import { join } from 'node:path'
 import { buildWidget } from '../connector/widget.mjs'
 import { Script } from 'node:vm'
 import { ORIGIN, VERSION } from '../connector/config.mjs'
+import { widgets, workbenches } from '../studio/worker/release.mjs'
+import { handoffPins } from '../studio/worker/private-handoff.mjs'
 import { html } from '../studio/worker/server.mjs'
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
 const json = file => JSON.parse(read(file))
-const studio = json('plugin/plugin.json').version
+const studio = json('package.json').version
 const panel = read('studio/worker/panel.html')
-const server = read('studio/worker/server.mjs')
 const logic = read('studio/worker/creative.mjs')
-const connector = read('connector/worker.mjs')
+const site='https://studio.framelab.pouyan.ai'
+const homepage='https://framelab.pouyan.ai'
+const paths=['/', '/support/', '/privacy/', '/terms/']
 const series = v => v.replace(/\.0$/, '').replaceAll('.', '-')
 const parts = v => {
   assert.match(v, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/)
@@ -31,40 +34,46 @@ if (base) {
   assert.match(base,/^[0-9a-f]{40}$/)
   const git = (...args) => execFileSync('git',args,{encoding:'utf8',cwd:fileURLToPath(new URL('..',import.meta.url))})
   const diff=git('diff','--name-only','--no-renames','-z',base,'HEAD').split('\0')
-    .filter(p=>p && !/^(?:studio\/worker\/check\.mjs|connector\/test\/)|\.(?:md|mdx)$/i.test(p) || /^plugin\/skills\//.test(p))
-  const old = path => JSON.parse(git('show',base+':'+path)).version
-  const shared=diff.some(p=>/^(studio\/worker\/|plugin\/skills\/)/.test(p))
-  const check=(name,version,previous,changed)=>{
-    if (changed || version!==previous)
-      assert(newer(version,previous),name+' needs a version above '+previous)
+  const runtime=diff.some(p=>/^(?:studio\/|website\/|connector\/|api\/|plugin\/|vercel\.json$|package\.json$)/.test(p)
+    && !/^(?:studio\/worker\/(?:channel-)?check\.mjs|connector\/test\/)|\/README\.md$/i.test(p))
+  for(const file of ['plugin/plugin.json','connector/package.json','package.json']){
+    const previous=JSON.parse(git('show',base+':'+file)).version
+    if(previous && (runtime || previous!==VERSION))assert(newer(VERSION,previous),
+      'Release must advance beyond '+previous+'. Use npm run release:version -- X.Y.Z')
   }
-  check('Studio',studio,old('plugin/plugin.json'),shared||diff.some(p=>/^(studio\/|plugin\/)/.test(p)))
-  check('Preview',VERSION,old('connector/package.json'),shared||diff.some(p=>/^(connector\/|api\/|vercel\.json$)/.test(p)))
   console.log('Compared versions with',base)
 }
 assert(newer('3.10.0','3.9.9') && newer('2.3.1','2.3.0') && !newer('2.4.0','2.4.0') && !newer('2.4.0','3.0.0'))
-const lock = json('connector/package-lock.json')
-for (const v of [json('connector/package.json').version, lock.version, lock.packages[''].version])
-  assert.equal(v, VERSION, 'Connector package and lock must match config')
-assert(server.includes("version:'" + studio + "'"))
-assert(server.includes("const uri='ui://framelab/workbench-v" + series(studio) + ".html'"))
-assert(connector.includes("const widgetURI = 'ui://widget/framelab-v" + series(VERSION) + ".html'"))
-assert(panel.includes("appInfo:{name:'FrameLab',version:'" + studio + "'}"))
-assert(panel.includes('class="release-version">v' + studio + '<'))
-assert(read('website/index.html').includes('name="framelab-studio-version" content="' + studio + '"'))
-assert(read('website/index.html').includes('href="https://studio.framelab.pouyan.ai/"'))
-for (const file of ['connector/build.mjs', 'connector/widget.mjs'])
-  assert(read(file).includes(".replaceAll('" + studio + "', VERSION)"), file)
+parts(VERSION)
+for(const path of ['package.json','plugin/plugin.json','connector/package.json','studio/package.json'])
+  assert.equal(json(path).version,VERSION,path+' must match the shared release')
+for(const name of ['connector','studio']){
+  const lock=json(name+'/package-lock.json')
+  for(const v of [lock.version,lock.packages[''].version])assert.equal(v,VERSION,name+' lock version mismatch')
+}
+assert.equal(widgets[0],'ui://widget/framelab-v'+series(VERSION)+'.html')
+assert.equal(workbenches[0],'ui://framelab/workbench-v'+series(VERSION)+'.html')
+assert.equal(new Set(widgets).size,widgets.length)
+for(const path of paths)assert(read('website'+path+'index.html').includes('name="framelab-studio-version" content="'+VERSION+'"'),path)
+assert(read('website/index.html').includes('href="'+site+'/"'))
+for (const host of [site, ORIGIN]){
+  assert.match(handoffPins[host],/^[a-f0-9]{64}$/)
+  const page=html(panel,logic,true,{host})
+  assert(page.includes('const handoffPin="'+handoffPins[host]+'"'))
+}
 const source = html(panel, logic, true, {
   upload: read('studio/worker/upload.mjs') + '\n;' + read('studio/worker/channel.mjs'),
 })
+assert(source.includes("appInfo:{name:'FrameLab',version:'"+VERSION+"'}"))
+assert(source.includes('class="release-version">v'+VERSION+'<'))
+assert(!source.includes('__FRAMELAB_VERSION__'))
 new Script(source.split('<script>')[1].split('</script>')[0])
 console.log('Source versions match. FrameLab ' + studio + ' / FrameLab Preview ' + VERSION)
 if (process.argv.includes('--live')) {
   const pages = [
     ['https://studio.framelab.pouyan.ai/', studio],
     [ORIGIN + '/', VERSION],
-    ['https://framelab.pouyan.ai/', studio, true],
+    ...paths.map(path=>[homepage+path,VERSION,true]),
   ]
   const failures = []
   for (const [url, expected, info] of pages) {
@@ -75,12 +84,19 @@ if (process.argv.includes('--live')) {
       const actual = (info ? body.match(/name="framelab-studio-version" content="([^"]+)"/) :
         body.match(/class="release-version">v([^<]+)/))?.[1]
       if (actual !== expected) throw Error('expected ' + expected + ', found ' + (actual || 'no version'))
-      if (info) assert(body.includes('href="https://studio.framelab.pouyan.ai/"'))
+      if (info) {
+        if(url===homepage+'/')assert(body.includes('href="'+site+'/"'))
+      }
       else {
         assert(body.includes('function copyView(') && body.includes("version:'"+expected+"'"))
         assert(body.includes('approve_copy'))
-        if (!body.includes('const pluginId="plugin_'))
-          throw Error('ChatGPT handoff ID unavailable')
+        const pin=handoffPins[new URL(url).origin]
+        if (!body.includes('let pluginId="plugin_')) {
+          assert(body.includes('const handoffPin="'+pin+'"') && body.includes('async function restoreHandoff()'),
+            'Private ChatGPT link missing or wrong app')
+          if(process.argv.includes('--public')) throw Error('Public ChatGPT handoff ID unavailable')
+          console.log(url,'Private link only. Public ChatGPT handoff is unavailable.')
+        }
       }
       console.log(url, actual)
     } catch (error) { failures.push(url + ' ' + error.message) }

@@ -20,7 +20,7 @@ FrameLab is a free video workspace for ChatGPT. Start with a question, a line of
 
 **Availability** · The [web studio](https://studio.framelab.pouyan.ai/) is live. The ChatGPT integration is in private development. The [public connector](connector/#deploy-on-vercel) supports Vercel deployment, passkey sign-in and OAuth registration for the directory release. Public directory access and general YouTube upload access are pending.
 
-See [AGENTS.md](AGENTS.md) for the release sequence, version checks and required live verification across both web deployments and ChatGPT packages.
+Use `npm run release:version -- X.Y.Z` to synchronize every package and website before a release. Follow [AGENTS.md](AGENTS.md) to stage the two Sites, verify the Vercel deployment and read back both installed ChatGPT packages. The `verified-release` branch identifies the last commit that passed the managed release checks.
 
 ## Try a shot
 

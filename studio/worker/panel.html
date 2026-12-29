@@ -719,7 +719,7 @@ nav .nav-action:hover,.web nav .nav-action:hover{background:none;color:var(--acc
  .copy-tools{gap:2px;flex-wrap:wrap}
 }
 </style></head>
-<body><main><header><div><h1>FrameLab</h1><small class="release-version">v2.4.0</small><p>From an idea to a video.</p></div></header>
+<body><main><header><div><h1>FrameLab</h1><small class="release-version">v__FRAMELAB_VERSION__</small><p>From an idea to a video.</p></div></header>
 <nav aria-label="Studio"></nav><nav id="publish-nav" aria-label="YouTube" hidden></nav><section id="screen"></section>
 <!-- Shared upload code reads login.hidden to check the session. Keep sign-in actions contextual. -->
 <template id="login" hidden></template><output role="status" id="msg"></output></main>
@@ -771,8 +771,23 @@ function onHost(e){
 function targets(){if(p.mode!=='Creative lead'||p.roles)p.roles=JSON.stringify(roles);return choices(p)}
 function promptText(discuss=false){return (discuss?'Help me refine this idea in conversation. Ask one useful question at a time and wait to produce anything until I say go. Treat the following as draft notes.\n\n':'')+makeBrief(targets(),topic,{discuss})}
 // The web page saves a private snapshot. Only an explicit action inside the host can post it.
-const pluginId=/*PLUGIN*/""
-const canContinue=/^plugin_[a-zA-Z0-9_-]{1,120}$/.test(pluginId)
+let pluginId=/*PLUGIN*/""
+let canContinue=/^plugin_[a-zA-Z0-9_-]{1,120}$/.test(pluginId)
+const handoffPin=/*PIN*/""
+async function restoreHandoff(){
+ const key='framelab-linked-app'
+ const fragment=new URLSearchParams(location.hash.slice(1))
+ const incoming=fragment.get('connect')
+ if(incoming!==null)history.replaceState(null,'',location.pathname+location.search)
+ if(canContinue||!handoffPin||location.origin!==host)return
+ const candidate=incoming??recall(key)
+ if(!/^plugin_[a-zA-Z0-9_-]{1,120}$/.test(candidate||''))return
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate))
+ if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!==handoffPin)return
+ pluginId=candidate
+ canContinue=true
+ if(incoming)remember(key,candidate)
+}
 let chatView=!web
 const saveOnly=()=>web&&!canContinue&&intent==='build'
 const connectNote='This studio can review the package. To send it, open the connected FrameLab studio in ChatGPT.'
@@ -2828,7 +2843,7 @@ hydrate();render();
 if(web){
  if(channelLanding||requestedTab||jobsLanding){tab=requestedTab||(channelLanding?'channel':'jobs');render()}
  document.body.classList.add('web')
- call('show_studio').then(data=>{
+ restoreHandoff().catch(()=>{}).then(()=>call('show_studio')).then(data=>{
   checkingSession=false
   if(!interacted)return setup(data)
   if(tab==='jobs'){render();guard(refreshJobs)()}else if(tab==='channel')render()
@@ -2840,7 +2855,7 @@ if(web){
 }else{
  window.addEventListener('message',onHost);
  new ResizeObserver(()=>post('ui/notifications/size-changed',{height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body);
- rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'2.4.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
+ rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'FrameLab',version:'__FRAMELAB_VERSION__'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}})
  .then(r=>{bridge=r.hostCapabilities||{};ctx(r.hostContext);ready=true;post('ui/notifications/initialized',{});navigateDraft(r.hostContext?.['openai/deepLink']?.url)}).catch(()=>setup(window.openai?.toolOutput))
 }
 </script></body></html>

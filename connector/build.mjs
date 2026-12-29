@@ -2,7 +2,7 @@ import { build } from 'esbuild'
 import { buildWidget } from './widget.mjs'
 import { html } from '../studio/worker/server.mjs'
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
-import { ORIGIN, VERSION } from './config.mjs'
+import { ORIGIN } from './config.mjs'
 
 process.chdir(import.meta.dirname)
 rmSync('dist', { recursive: true, force: true })
@@ -63,7 +63,6 @@ await build({
           const contents = input
             .replaceAll('https://studio.framelab.pouyan.ai', ORIGIN)
             .replaceAll('https://framelab-pj.jahangiri-pouyan.chatgpt.site', ORIGIN)
-            .replace("version:'2.4.0'", "version:'" + VERSION + "'")
           if (
             !contents.includes(ORIGIN + '/icon/') ||
             !contents.includes("studioOrigin='" + ORIGIN + "'")
@@ -73,7 +72,6 @@ await build({
         })
         b.onLoad({ filter: /studio\/worker\/panel\.html$/ }, ({ path }) => ({
           contents: readFileSync(path, 'utf8')
-            .replaceAll('2.4.0', VERSION)
             .replaceAll('Sign in with ChatGPT', 'Sign in to FrameLab')
             .replaceAll('/signin-with-chatgpt', '/login')
             .replace(
@@ -109,12 +107,12 @@ if (vercel) {
     const source = (name) => readFileSync('../studio/worker/' + name, 'utf8')
     const sourcePreview = readFileSync('preview-publish.mjs', 'utf8')
     if (/fetch\(|initTokenClient|XMLHttpRequest/.test(sourcePreview)) throw Error('Preview must remain offline')
-    const preview = source('panel.html').replaceAll('2.4.0', VERSION)
+    const preview = source('panel.html')
       .replace('<title>', `<meta name="robots" content="noindex">
         <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
         <title>Preview · `)
       .replace('From an idea to a video.', 'Preview · Sample data')
-      .replace(/const canContinue=.*/, 'const canContinue=true')
+      .replace(/let canContinue=.*/, 'let canContinue=true')
       .replace(/function actionNote\(\)\{[\s\S]*?async function continueInChat\(/, `function actionNote(){
         return chatView?'ChatGPT preview. The next click is a simulation. Nothing is sent.':'Preview the next step here. Nothing is saved or sent to ChatGPT.'
       }
