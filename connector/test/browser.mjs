@@ -46,6 +46,10 @@ try {
         body: url.pathname === '/logout' ? '<p>Signed out</p>' : '<p>Connected</p>',
       })
     }
+    if (url.pathname === '/brief' && url.search === '?unlinked') {
+      const body=(await response.text()).replace('const pluginId="plugin_framelab_fixture"', 'const pluginId=""')
+      return route.fulfill({status:response.status, headers, body})
+    }
     await route.fulfill({
       status: response.status,
       headers,
@@ -622,6 +626,19 @@ try {
   await tab.click('#back')
   await tab.waitForSelector('#copy-title')
   console.log('PASS writing style, linked handoff, title selection, editing, approval and re-review')
+  await tab.goto(ORIGIN+'/brief?unlinked')
+  await tab.waitForFunction(()=>!checkingSession)
+  await tab.fill('#idea','An unlinked private brief')
+  await tab.click('#preview')
+  assert.equal(await tab.innerText('#send'),'Save for ChatGPT')
+  await tab.click('#send')
+  await tab.waitForFunction(()=>sent&&!area.inert)
+  assert.match(await tab.innerText('#action-note'),/Publish → Drafts/)
+  assert.equal(await tab.evaluate(()=>current.topic),'An unlinked private brief')
+  assert.equal(await tab.evaluate(()=>current.copy.status),'plan')
+  assert.equal(tab.url(),ORIGIN+'/brief?unlinked')
+  await tab.click('#back')
+  console.log('PASS no direct link saves the brief privately and never claims a send')
   await tab.click('[data-tab=brief]')
   await tab.click('#account-link')
   await tab.waitForSelector('form[action="/logout"]')

@@ -774,6 +774,7 @@ function promptText(discuss=false){return (discuss?'Help me refine this idea in 
 const pluginId=/*PLUGIN*/""
 const canContinue=/^plugin_[a-zA-Z0-9_-]{1,120}$/.test(pluginId)
 let chatView=!web
+const saveOnly=()=>web&&!canContinue&&intent==='build'
 const connectNote='This studio can review the package. To send it, open the connected FrameLab studio in ChatGPT.'
 let intent='build',sent=false,sending=false,loadingDraft=false,activePath='',loadNumber=0
 function copyRequest(){
@@ -852,6 +853,7 @@ function researchSections(){
  ].filter(Boolean).join('\n')}]
 }
 function actionNote(){
+ if(saveOnly())return sent?'Saved privately. In the matching FrameLab app in ChatGPT, open Publish → Drafts, select this draft and review the package.':'Direct opening is unavailable. Save privately, then open this draft in the matching FrameLab app in ChatGPT.'
  if(web&&!canContinue)return connectNote
  if(web)return 'Saves a private draft and opens it in ChatGPT. You choose when to send it.'
  if(sent&&current?.copy?.request)return 'Sent. Open Publish to review the result when ChatGPT finishes.'
@@ -865,15 +867,18 @@ function actionNote(){
  return 'ChatGPT will work on this package with the tools available in this chat. Nothing publishes to YouTube.'
 }
 async function continueInChat(){
- if(!canContinue)throw Error(connectNote)
+ if(!canContinue&&!saveOnly())throw Error(connectNote)
  if(checkingSession)throw Error('Checking your studio. Try again in a moment.')
  // Never attach channel or release information to a production request.
  const prefs=targets()
  for(const k of [...jobFields,'category'])if(k!=='when')prefs[k]=defaults[k]
- const job=copyRequest()||intent==='build'&&wantsCopy(p)
+ const job=copyRequest()||intent==='build'&&(wantsCopy(p)||saveOnly())
   ?await prepareCopy(copyRequest(),true)
   :(await call('create_job',{...prefs,topic,intent})).job
  if(!job?.id||!uuid.test(job.id))throw Error('Could not confirm this draft. Check your saved drafts.')
+ if(saveOnly()){
+  sent=true;$('#login').hidden=true;render();focusControl($('#action-note'));return
+ }
  const url=new URL('https://chatgpt.com/plugins/'+pluginId+'/app/show_studio')
  url.searchParams.set('path','/brief/'+job.id)
  location.assign(url.href)
@@ -1705,8 +1710,8 @@ const parts={
  voice:['Voice','mic',voiceView],video:['Video','video',videoView],audio:['Sound','audio',audioView],
  agents:['Creative team','team',agentsView],schedule:['Production schedule','calendar',scheduleView]
 }
-const sendButton=()=>'<button class="primary" id="send" '+((web&&!canContinue)||sent?'disabled':'')+'>'+
- (sent?glyph('yes')+'Sent':!chatView?glyph('next')+'Continue in ChatGPT':glyph('send')+actionName())+'</button>'
+const sendButton=()=>'<button class="primary" id="send" '+((web&&!canContinue&&!saveOnly())||sent?'disabled':'')+'>'+
+ (saveOnly()?(sent?glyph('yes')+'Saved':glyph('save')+'Save for ChatGPT'):sent?glyph('yes')+'Sent':!chatView?glyph('next')+'Continue in ChatGPT':glyph('send')+actionName())+'</button>'
 // Curated starters are local. Research always takes a separate, visible chat action.
 const topicSets=[
  [
@@ -1812,9 +1817,9 @@ function reviewView(){
   (key==='visual'&&palette?esc(value.replace(p.palette,palette.name))+mixLegend(palette):esc(value))+'</div>'+
   (detail?'<p>'+esc(detail)+'</p>':'')+'</div>'+(key==='assignment'||intent.startsWith('youtube-')?'':'<button class="quiet" data-edit="'+key+'" aria-label="Edit '+label.toLowerCase()+'" title="Edit '+label.toLowerCase()+'">'+glyph('pencil')+'</button>')+'</div>').join('')
  const title=intent.startsWith('youtube-')?'Review writing request':intent==='build'?'Review package':intent==='research'?'Research request':intent==='refine'?'Refine your idea':intent==='schedule'?'Review schedule':'Review assignment'
- const signIn=web&&canContinue&&!$('#login').hidden?'<p class="mini"><a class="link" href="/signin-with-chatgpt" target="_blank" rel="noopener">Sign in with ChatGPT</a> in another tab, then return here to continue.</p>':''
+ const signIn=web&&(canContinue||saveOnly())&&!$('#login').hidden?'<p class="mini"><a class="link" href="/signin-with-chatgpt" target="_blank" rel="noopener">Sign in with ChatGPT</a> in another tab, then return here to continue.</p>':''
  return '<div class="section-heading"><h2 tabindex="-1" id="review-title">'+title+'</h2>'+(!chatView||sent?'':'<button id="as-text" class="flat">Edit as text</button>')+'</div>'+
-  '<div id="brief-review">'+timing+rows+'</div><p class="mini" role="status" id="action-note">'+esc(actionNote())+'</p>'+signIn+'<div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
+  '<div id="brief-review">'+timing+rows+'</div><p class="mini" role="status" id="action-note" tabindex="-1">'+esc(actionNote())+'</p>'+signIn+'<div class="fl-line brief-bar"><button id="back" class="quiet" aria-label="Back to brief" title="Back to brief">'+glyph('back')+'<span>Back to brief</span></button>'+sendButton()+'</div>'
 }
 function autoSize(el){el.style.height='auto';el.style.height=Math.min(320,el.scrollHeight+2)+'px'}
 function reviewSettings(){

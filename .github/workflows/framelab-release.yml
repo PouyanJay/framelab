@@ -17,13 +17,17 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: connector/package-lock.json
       - run: npm ci --prefix connector --include=dev
-      - run: node tools/release-check.mjs
+      - name: Check version bumps against the previous revision
+        env:
+          RELEASE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: node tools/release-check.mjs
       - run: node worker/check.mjs
         working-directory: studio
       - run: node tools/check-release.mjs
