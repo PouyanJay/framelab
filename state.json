@@ -26,7 +26,7 @@
     }
   },
   "active": "primary",
-  "phase": "publishing-preview",
+  "phase": "verifying",
   "head": "6de9aaaba6e5f28cc17cc5ec8c03081c4f37d8ea",
   "counts": {
     "studio": 1,
@@ -36,7 +36,7 @@
   },
   "lease": {
     "owner": "6ddeba77-4ac8-47cd-8564-e01bc4d351cf",
-    "until": 1798577604294
+    "until": 1798577629785
   },
   "nextAt": 1798576889294
 }
