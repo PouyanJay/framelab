@@ -24,12 +24,18 @@ FrameLab is a free video workspace for ChatGPT. Start with a question, a line of
 
 > Follow one raindrop from a rooftop to the river. Give me a 45-second vertical film. Let the sound change every time the surface changes. Hold the first line of narration until we hit the street.
 
-1. Type or dictate your idea in **Brief**. Check the transcript before inserting it. Open **Customize** for format, length, style, audience, language and extras. If the prompt and settings disagree, choose which value to keep.
-2. Under **Customize → Voice**, compare Ellis, Mira, and Reed. Playing a sample leaves the selected narrator in place.
-3. Under **Customize → Video**, choose 9:16, 1080p, and 60 fps. Preview the brief, then choose **Copy for ChatGPT** and paste it into ChatGPT.
-4. Ask for just the opening five seconds. When the cut works, develop the rest in the same conversation.
+1. Type or dictate your idea in **Brief**, or select **Guide me** for four short questions. Skip a question to keep your current setting. **Finish** returns you to the same brief.
+2. Choose a format and deliverable. **Find a topic** offers three starter ideas, or three angles on an existing prompt. **Research with ChatGPT** opens a separate request for sourced suggestions.
+3. Open **Visual direction** to try 18 palette and type pairings or match up to five images. In **Match reference**, adjust the colors, percentages, lighting and contrast. **Match frame** appears when the images share a supported aspect ratio. Select **Apply direction** to update the brief. Images stay on your device.
+4. In **Voice**, play or pause a sample and select a narrator by name. **All 9 voices** expands the list. Speed, pitch and gain affect playback. Accent and tone guide the build.
+5. Open **More settings → Length** for presets and **Custom length**. Choose the audience, languages, extras and sound. Under **Video**, choose 9:16, 1080p and 60 fps. Resolve conflicts and select **Review package**.
+6. Inside ChatGPT, select **Build in this chat**. On the connected website, use **Continue in ChatGPT** first. This saves a private draft and opens it in the same FrameLab account. The independent private Studio and the offline design preview cannot send to the connector.
 
-Select a pencil in **Preview** to change a section. **Done** updates the brief and **Cancel** restores it. **Edit as text** changes only the outgoing message. Enter in the main idea box copies or sends the brief. Shift+Enter adds a line.
+Under **More settings**, **Creative team** lets you assign roles, add notes and set review and retry limits. **Production schedule** starts on **Manual**. Choose **Once** or **Repeat**, set the time and time zone, then select **Review schedule**. A task starts only after ChatGPT confirms it. Manage YouTube release timing separately in **Publish**.
+
+Dictation uses your browser’s speech service where available. Tap the microphone, stop to review, then check to insert the words or cancel to discard them. Inserting text leaves it editable. You can also use your keyboard’s microphone.
+
+Select a pencil in **Review package** to edit a section. **Done** updates the brief and **Cancel** restores it. Inside ChatGPT, **Edit as text** changes only the outgoing message. Enter in the main idea box opens the review. Shift+Enter adds a line. Sending always takes a separate action.
 
 The connected version also opens these controls inside ChatGPT. Rendering, speech generation, and scheduling depend on the tools available in the chat. Export settings describe the intended result. Check the finished file before release.
 
@@ -45,7 +51,7 @@ Hear the same line against the same shot. Each link opens a short example with s
 
 ## How it works
 
-The browser and the in-chat panel share a [settings schema](studio/worker/creative.mjs) and [interface](studio/worker/panel.html). You can override a setting for one video without changing your defaults. **Agents** lets you define creative roles and review passes. A role is a direction for the production, and a scheduled run starts only after a scheduling tool confirms it.
+The browser and the in-chat panel share a [settings schema](studio/worker/creative.mjs) and [interface](studio/worker/panel.html). You can override a setting for one video without changing your defaults. Open **More settings → Creative team** for roles and review passes. **Production schedule** prepares a request to create the video. A run starts only after a scheduling tool confirms it. Set YouTube release timing separately in **Publish**.
 
 | Creator action | MCP tools | Stored effect |
 | --- | --- | --- |
@@ -58,17 +64,19 @@ A release draft contains metadata. Saving one never starts a render, schedules a
 
 ### Brief preferences
 
-The three-dot menu lets you refine a request in conversation or manage defaults without saving the current prompt. Customize remembers its open or closed state on supported devices. Speech recognition is optional. A browser may process audio through its speech service. FrameLab receives the text you choose to insert and does not store recordings. If microphone access is unavailable, use keyboard dictation.
+Select **Refine in chat** next to **Review package** to discuss the brief. Use **More settings → Brief defaults** to save or reset preferences without saving the current prompt. More settings remembers its open or closed state on supported devices. Speech recognition is optional. A browser may process audio through its speech service. FrameLab receives the text you choose to insert and does not store recordings. If microphone access is unavailable, use keyboard dictation.
 
 ### YouTube and privacy
 
-[Channel](https://studio.framelab.pouyan.ai/#channel) opens the editor for existing videos. Connect your YouTube account, select up to ten uploads and compare your changes before applying them. You can edit titles, descriptions, tags, visibility, eligible release times and thumbnails. This keeps the existing video and URL. Access may be limited to Google test users.
+On the web, **Publish → Connect YouTube** starts with read access. Pick a channel if Google returns several. The channel name opens the same menu in both views. Use it to switch channels, try another Google account or disconnect. Selected channels stay in this browser tab. In ChatGPT, open the matching web studio for Google authorization.
 
-Channel starts with read access. It asks for editing permission when you apply a change. The browser checks the channel and video details again before writing. YouTube processes videos individually. Check the results if a batch stops partway through. Google tokens stay in the browser and go directly to Google. The ChatGPT connector cannot make channel changes.
+[Publish → Existing videos](https://studio.framelab.pouyan.ai/#channel) opens the editor for existing videos. Select up to ten uploads and compare your changes before applying them. You can edit titles, descriptions, tags, visibility, eligible release times and thumbnails. This keeps the existing video and URL. Access may be limited to Google test users.
 
-For writing suggestions, choose **Edit with ChatGPT** and **Copy for ChatGPT**. Review the selected details before pasting them into your chat. Paste the returned JSON back into Channel to preview it. Suggestions can only change titles, descriptions and tags.
+The editor starts with read access. It asks for editing permission when you apply a change. The browser checks the channel and video details again before writing. YouTube processes videos individually. Check the results if a batch stops partway through. Google tokens stay in the browser and go directly to Google. The ChatGPT connector cannot make channel changes.
 
-[Jobs](https://studio.framelab.pouyan.ai/#jobs) is for new videos. Save a draft and select **Mark ready**. For enabled testers, **Choose upload channel** requests upload permission separately. Each creator selects their own channel. The uploader asks for a ready draft, a local video, and a final review of the destination and visibility. The browser sends the approved video directly to Google. The Google access token stays in page memory. Creators can also finish in [YouTube Studio](https://studio.youtube.com/).
+For writing suggestions, choose **Edit with ChatGPT** and **Copy for ChatGPT**. Review the selected details before pasting them into your chat. Paste the returned JSON back into the editor to preview it. Suggestions can only change titles, descriptions and tags.
+
+[Publish → New videos](https://studio.framelab.pouyan.ai/#jobs) opens your release drafts. Save a draft and select **Mark ready**. For enabled testers, **Allow uploads** requests upload permission separately. Google must confirm the selected channel before you can attach a file. The uploader asks for a ready draft, a local video, and a final review of the destination and visibility. The browser sends the approved video directly to Google. The Google access token stays in page memory. Creators can also finish in [YouTube Studio](https://studio.youtube.com/).
 
 [Privacy policy](https://framelab.pouyan.ai/privacy/) · [Terms](https://framelab.pouyan.ai/terms/) · [Support](https://framelab.pouyan.ai/support/)
 

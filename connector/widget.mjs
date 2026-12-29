@@ -38,7 +38,7 @@ export function buildWidget(staticDir) {
     host: ORIGIN,
     sounds: JSON.stringify(
       Object.fromEntries(
-        ['ellis', 'mira', 'reed'].map((name) => [name, sampleRoot + name + '.mp3']),
+        Object.keys(JSON.parse(source('voices.txt'))).map((name) => [name, sampleRoot + name + '.mp3']),
       ),
     ),
   }

@@ -22,7 +22,7 @@ export const presets={
 export const labels={thirtySec:'30 seconds',fortyFiveSec:'45 seconds',fiveMin:'5 minutes',tenMin:'10 minutes',threeD:'3D animation',bespoke:'Custom',explainer:'Explainer',lecture:'Lecture',short:'Short',film:'Full video',opening:'Opening preview',concept:'Concept only',script:'Script',storyboard:'Storyboard',package:'YouTube packaging',revision:'Revise existing video',custom:'Custom',series:'Science series',cinematic:'Cinematic',animation:'Animation',minimal:'Minimal',screen:'Screen recording',mixed:'Mixed media',auto:'Let the story decide',brief:'5–10 minutes',medium:'15–30 minutes',hour:'About one hour',deep:'About two hours',match:'Match previous narrator',natural:'Choose for me',silent:'No narration',private:'Private',public:'Public',unlisted:'Unlisted',scheduled:'Schedule public release'};
 export const ranges={rate:[0.6,1.6,.05,1],pitch:[-6,6,.5,0],gain:[-18,6,1,0],pause:[0,2,.05,.35],emotion:[0,100,1,50],loudness:[-30,-10,1,-16],audioRate:[64,512,16,192],bitrate:[0,300,1,0],passes:[0,5,1,1],retries:[0,5,1,2]};
 export const texts={customScope:220,direction:1400,customFormat:100,duration:64,audience:240,language:60,voiceNote:1000,pronounce:600,accent:120,customVoice:180,tone:120,renderNote:1000,palette:180,typography:160,music:240,styleNote:800,deliver:450,teamNote:1200,roles:6000,zone:80,when:100,channel:130,title:100,description:5000,tags:400,releaseAt:40,playlist:130,releaseNote:600};
-export const namedVoices={"ellis":{"name":"Ellis","id":"voice_vc_e73ffe29789c_1991c593580b4498bd48c787eb8fb68c"},"mira":{"name":"Mira","id":"voice_vc_e73ffe29789c_e16ed06f9f774feaa7985205e650d0d6"},"reed":{"name":"Reed","id":"voice_vc_e73ffe29789c_106ea2dfe16240f69327b650461479ff"}};
+export const namedVoices={"ellis":{"name":"Ellis","id":"voice_vc_e73ffe29789c_1991c593580b4498bd48c787eb8fb68c","tag":"Understated"},"mira":{"name":"Mira","id":"voice_vc_e73ffe29789c_e16ed06f9f774feaa7985205e650d0d6","tag":"Clear"},"reed":{"name":"Reed","id":"voice_vc_e73ffe29789c_106ea2dfe16240f69327b650461479ff","tag":"Energetic"},"iris":{"name":"Iris","id":"voice_vc_e73ffe29789c_a0bef9d1e30c43f694f45af398591da5","tag":"Observant"},"miles":{"name":"Miles","id":"voice_vc_e73ffe29789c_e567eec187a04550bcf0e12570531898","tag":"Grounded"},"nika":{"name":"Nika","id":"voice_vc_e73ffe29789c_5754fcb667d24ef883ee41e10a227d30","tag":"Playful"},"theo":{"name":"Theo","id":"voice_vc_e73ffe29789c_9e73c94278f9462bb86a6d1a5495c5c9","tag":"Precise"},"luna":{"name":"Luna","id":"voice_vc_e73ffe29789c_6bcdf314144542578ff5e6fd8b219369","tag":"Soothing"},"kai":{"name":"Kai","id":"voice_vc_e73ffe29789c_0bfc58975c1045b89ed6b5ac0b1298fb","tag":"Warm"}};
 export const addVoices=()=>{for(const [k,v]of Object.entries(namedVoices)){presets.voice.push(k);labels[k]=v.name}};
 addVoices();
 export const schema=Object.fromEntries([...Object.entries(presets).map(([k,v])=>[k,{type:'string',enum:v}]),...Object.entries(texts).map(([k,n])=>[k,{type:'string',maxLength:n}]),...Object.entries(ranges).map(([k,[a,b]])=>[k,{type:'number',minimum:a,maximum:b}])]);
@@ -70,7 +70,11 @@ export function briefConflicts(p,topic=''){
  add('format','format',/\b(?:a |an |make |create |format\s*[:=]\s*|produce |as |turn .{0,40} into (?:an? )?)(?:\d+[- ‐‑](?:second|minute|hour)s? )?((?:youtube )?short|explainer|lecture|documentary|tutorial|interview|trailer)\b/gi,
   word=>{const format=normalized(word).replace(/^youtube /,'');return format!==p.format?{format}:null},p.format==='custom'?p.customFormat:term('format',p.format))
  add('language','language',/\b(?:in |language\s*[:=]\s*|speak |narrate in |use )((?:English|Mandarin|Chinese|Spanish|French|German|Italian|Japanese|Portuguese|Korean|Persian|Farsi|Arabic|Hindi|Dutch|Russian|Turkish|Swedish|Bengali|Urdu|Punjabi|Vietnamese|Polish))\b(?!\s+(?:subtitles|captions|history|words|literature|translation|titles|and|or|accents?)\b)/gi,
-  w=>{const same=x=>normalized(x).replace('farsi','persian').split(' (')[0];return same(w)!==same(p.language)?{language:w[0].toUpperCase()+w.slice(1).toLowerCase()}:null},p.language)
+  w=>{
+   const language=x=>normalized(x).replace('farsi','persian').split(' (')[0]
+   const matches=p.language.split(/\s*(?:,|\/|&|\+|\band\b)\s*/i).some(lang=>language(lang)===language(w))
+   return matches?null:{language:w[0].toUpperCase()+w.slice(1).toLowerCase()}
+  },p.language)
  add('audience','audience',/\bfor (?:an audience of )?(curious beginners|beginners|advanced learners|experts|researchers|professionals|high school students|university students|children|general audiences?)\b/gi,
   w=>!normalized(p.audience).includes(normalized(w))?{audience:w[0].toUpperCase()+w.slice(1)}:null,p.audience)
  add('style','visual style',/\b(3d animation|screen recording|mixed media|cinematic|minimal)\b/gi,w=>{
@@ -109,19 +113,19 @@ export function briefSections(p,topic){
   {key:'output',label:'Output',value:join(format,length,p.language),detail:[deliverable,p.audience&&'For '+p.audience,p.deliver].filter(Boolean).join('\n')}
  ]
  const style=['custom','bespoke'].includes(p.style)?p.styleNote:join(term('style',p.style),p.styleNote)
- if(style)rows[1].detail+='\n'+style
+ if(style||p.palette||p.typography)rows.push({key:'visual',label:'Visual direction',value:join(style,p.palette,p.typography)})
  if(!['concept','package'].includes(p.scope)){
   const ratio=p.framing==='Auto'?(p.format==='short'?'9:16':'16:9'):p.framing
   rows.push({key:'video',label:'Video',value:join(ratio,p.resolution,p.fps+' fps'),
-   detail:join(p.quality,p.codec==='Auto'?'':p.codec,p.bitrate?p.bitrate+' Mbps':'',p.colors==='Auto'?'':p.colors,p.captions==='None'?'No captions':p.captions,p.palette,p.typography,p.renderNote)})
+   detail:join(p.quality,p.codec==='Auto'?'':p.codec,p.bitrate?p.bitrate+' Mbps':'',p.colors==='Auto'?'':p.colors,p.captions==='None'?'No captions':p.captions,p.renderNote)})
   const narrator=namedVoices[p.voice],silent=p.voice==='silent'
   rows.push({key:'voice',label:'Voice',value:silent?'Silent narration track':join(narrator?.name||(p.voice==='custom'?p.customVoice||'Custom narrator':labels[p.voice]),p.rate+'× speed',p.tone,p.accent),
    detail:silent?'':join(p.pitch+' semitones',p.gain+' dB voice gain',p.pause+' s pauses','Expression '+p.emotion+'/100',p.pronounce,p.voiceNote),voiceId:narrator?.id})
-  rows.push({key:'audio',label:'Audio',value:join(p.mix,p.sampleRate,p.loudness+' LUFS'),detail:join(p.audioRate+' kbps',p.music)})
+  rows.push({key:'audio',label:'Sound',value:join(p.mix,p.sampleRate,p.loudness+' LUFS'),detail:join(p.audioRate+' kbps',p.music)})
  }
  const activeRoles=p.mode!=='Creative lead'&&p.roles?JSON.parse(p.roles).filter(r=>r.active).map(r=>r.name+' — '+r.task):[]
  const direction=join(p.teamNote,p.passes!==1?p.passes+' review passes':'',p.retries!==2?p.retries+' retries for recoverable production failures':'')
- if(activeRoles.length||direction)rows.push({key:'agents',label:'Agents',value:activeRoles.join('\n')||direction,detail:activeRoles.length?direction:''})
+ if(activeRoles.length||direction)rows.push({key:'agents',label:'Creative team',value:activeRoles.join('\n')||direction,detail:activeRoles.length?direction:''})
  return rows
 }
 export function makeBrief(p,topic,{discuss=false}={}){

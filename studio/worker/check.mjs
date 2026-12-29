@@ -67,7 +67,9 @@ for(const output of [doc.text,page]){
 // Every choice must round-trip through the same settings schema as the chat tool.
 let total=0;
 for(const [k,values] of Object.entries(presets)){
- assert(source.includes("fld('"+k+"'"),k+' missing in studio');
+ if(k==='voice')assert(source.includes('data-voice='))
+ else if(k==='mode'||k==='cadence')assert(source.includes("segments('pick-"+k+"'"),k+' choices missing in studio')
+ else assert(source.includes("fld('"+k+"'"),k+' missing in studio');
  for(const value of values){
   assert(term(k,value).trim());
   assert.equal(choices({[k]:value})[k],value); total++;
@@ -82,6 +84,18 @@ assert.equal((await ok('show_studio',{},'other')).preferences.format,'explainer'
 assert((await ok('production_context')).brief.includes(namedVoices.mira.id));
 assert((await ok('production_context')).brief.includes('9:16'));
 await bad('save_preferences',{voice:'invalid'});await bad('save_preferences',{topic:'store'});await bad('save_preferences',{style:'custom'},null);
+// Website handoffs are private and expire on the first revision.
+await bad('create_job',{topic:'Video',intent:'build'})
+await bad('create_job',{topic:'Video',intent:'invalid'},'owner',true)
+const linked=(await ok('create_job',{topic:'Video',intent:'build',voice:'kai'},'owner',true)).job
+assert.deepEqual((await ok('list_jobs',{id:linked.id},'other')).jobs,[])
+const one=async()=>(await ok('list_jobs',{id:linked.id})).jobs[0]
+assert.equal((await one()).intent,'build')
+assert.equal((await one()).preferences.voice,'kai')
+const revision=(await ok('update_job',{id:linked.id,updated:linked.updated,topic:'New video'})).job
+assert.equal((await one()).intent,undefined)
+await ok('remove_job',{id:revision.id,updated:revision.updated})
+assert.equal(await one(),undefined)
 await bad('save_preferences',{rate:1.555});await bad('save_preferences',{roles:'{}'});await bad('create_job');
 await ok('reset_preferences');assert.equal((await ok('production_context')).preferences.voice,'natural');
 const j=(await ok('create_job',{topic:'How to see sound',title:'Waves'})).job;
@@ -103,8 +117,10 @@ let brief=makeBrief(choices({voice:'reed',roles:JSON.stringify([{active:true,nam
 for(const t of ['My role','2160p','original',namedVoices.reed.id])assert(brief.includes(t));
 console.log('Verified resources, '+Object.keys(schema).length+' settings, 8 tools, user isolation, job locks, YouTube metadata and voice selection.');
 // Publisher config and viewer consent use separate flows. Never load a client ID from a visitor.
+const testChannel={id:'abc',title:'Example',handle:'@example'}
+const channelDesk={status:()=>({active:testChannel,connected:true})}
 const uploadHtml=(clientID,signedIn,extra={})=>runInNewContext(assets.upload+';uploadView()',{
- clientID,current:null,esc:v=>v,$:s=>s==='#login'?{hidden:signedIn}:null,...extra
+ window:{},channelDesk,clientID,current:null,esc:v=>v,$:s=>s==='#login'?{hidden:signedIn}:null,...extra
 });
 const fake='0123456789-example.apps.googleusercontent.com';
 const readyDraft={current:{state:'ready'}}
@@ -113,18 +129,27 @@ assert.equal(uploadHtml(fake,true),'')
 for(const state of ['draft','paused','transferred','uncertain','uploading'])assert.equal(uploadHtml(fake,true,{current:{state}}),'')
 assert.match(uploadHtml('',true,readyDraft),/upload manually/)
 assert.doesNotMatch(uploadHtml('',true,readyDraft),/testID|client ID|id="connect"/)
-assert.match(uploadHtml(fake,true,readyDraft),/Choose upload channel/)
+assert.match(uploadHtml(fake,true,readyDraft),/Allow uploads to @example/)
 assert.doesNotMatch(uploadHtml(fake,true,readyDraft),/Connect YouTube|studio\.youtube\.com/)
 let requested,details,connectedMessage;
 const google={accounts:{oauth2:{initTokenClient:options=>{details=options;return {requestAccessToken:r=>{requested=r}}},hasGrantedAllScopes:()=>true}}};
-const isolated={clientID:fake,window:{google},google,$:()=>({hidden:true}),esc:s=>s,current:null,render:()=>{},note:m=>connectedMessage=m,
- fetch:async(url,opts)=>{assert(url.endsWith('channels?part=snippet&mine=true'));assert.equal(opts.headers.Authorization,'Bearer test-only');return {ok:true,json:async()=>({items:[{id:'abc',snippet:{title:'Example',customUrl:'@example'}}]})}}};
+let identities=[testChannel]
+const isolated={channelDesk,clientID:fake,window:{google},google,$:()=>({hidden:true}),esc:s=>s,current:null,render:()=>{},note:m=>connectedMessage=m,
+ fetch:async(url,opts)=>{assert(url.endsWith('channels?part=snippet&mine=true'));assert.equal(opts.headers.Authorization,'Bearer test-only');return {ok:true,json:async()=>({items:identities})}}};
 const sampleApi=runInNewContext(assets.upload+';({googleLogin,uploadView})',isolated);
 sampleApi.googleLogin();assert.equal(requested.prompt,'select_account');assert.equal(details.client_id,fake);
 assert.equal(details.scope.split(' ').length,2);
 assert(details.scope.endsWith('/youtube.readonly')&&details.scope.includes('/youtube.upload '));
-await details.callback({error:'access_denied'});assert.match(connectedMessage,/not connected/);
-await details.callback({access_token:'test-only',expires_in:3600});assert.match(sampleApi.uploadView(),/@example/);
+await details.callback({error:'access_denied'});assert.match(connectedMessage,/not granted/);
+for(identities of [[{id:'different'}],[testChannel,{id:'second'}],[]]){
+ await details.callback({access_token:'test-only',expires_in:3600})
+ assert.match(connectedMessage,/Select only Example/)
+ isolated.current={state:'ready'}
+ assert.doesNotMatch(sampleApi.uploadView(),/Review upload/)
+}
+identities=[testChannel]
+isolated.current=null
+await details.callback({access_token:'test-only',expires_in:3600});assert.match(connectedMessage,/granted for Example/);
 assert.doesNotMatch(sampleApi.uploadView(),/Review upload/);isolated.current={state:'ready'};assert.match(sampleApi.uploadView(),/Review upload/);
 assert.match(doc.text,/Upload a new video in FrameLab/);assert.doesNotMatch(doc.text,/initTokenClient/);
 console.log('Passed simulated Google selection, declined access, channel identity, and ready-job checks. No live uploads.');
@@ -169,6 +194,13 @@ await bad('show_studio',{topic:'b'.repeat(4001)},'brief-test');
 assert.equal((await rpc('resources/read',{uri:'ui://framelab/workbench-v2.html'})).contents[0].uri,'ui://framelab/workbench-v2.html');
 console.log('Passed Brief conflict resolution, missing directions, defaults, compatibility and project isolation.');
 
+const bilingual=choices({language:'English and Persian',palette:'Indigo and gold',typography:'Book serif',music:'Ambient sounds only'})
+assert.equal(briefConflicts(bilingual,'Narrate in Farsi.').length,0)
+assert.equal(briefConflicts(bilingual,'Narrate in French.')[0].k,'language')
+const directed=makeBrief(bilingual,'A night walk')
+for(const term of ['English and Persian','Indigo and gold','Book serif','Ambient sounds only']){
+ assert.equal(directed.split(term).length,2)
+}
 const grouped=briefSections(choices({voice:'mira',format:'short'}),'A drop of rain')
 assert.deepEqual(grouped.map(r=>r.key),['idea','output','video','voice','audio'])
 assert.match(grouped[2].value,/9:16/)

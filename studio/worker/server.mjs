@@ -23,12 +23,12 @@ function add(name,title,description,properties={},required=[],write=false,destru
 }
 const topic={type:'string',maxLength:4000};
 const tab={type:'string',enum:['brief','voice','video','agents','jobs','channel']};
-add('show_studio','Open FrameLab','Open the studio. Voice and video open sections within Brief. Use the channel tab for the YouTube editor. Only the creator can apply changes in Studio. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
+add('show_studio','Open FrameLab','Open the studio. Voice, video and creative team open within Brief. Jobs opens Publish → New videos. Channel opens Publish → Existing videos. Only the creator can apply changes in Studio. For direct production requests skip the panel and use production_context.',{topic,tab,...schema},[],false,false,true);
 add('production_context','Read creative settings','Read production targets and the selected narrator. Use arguments as temporary overrides. Carry out the user’s creative brief with available ChatGPT tools. No rendering, schedule or upload happens in this call.',{topic,...schema});
 add('save_preferences','Save defaults','Replace only the specified reusable settings on explicit request. Per-video metadata stays in the draft.',schema,[],true,true);
 add('reset_preferences','Clear defaults','Clear my saved defaults only when explicitly requested. Does not change queued drafts.',{},[],true,true);
 add('create_job','Queue a draft','Save a production or YouTube release job for later review when asked. No publication or background process starts. Supply topic or title.',{topic,...schema},[],true);
-add('list_jobs','List drafts','List this user’s saved release and production jobs. Returns only metadata and creative briefs, never videos or credentials.');
+add('list_jobs','List drafts','List this user’s saved release and production jobs. Returns only metadata and creative briefs, never videos or credentials. Give an id to open just one private draft.',{id:jobKey});
 add('update_job','Edit release draft','Replace selected fields of an existing draft by ID. State is draft, ready or paused. Supply the current revision stamp. No upload occurs.',{id:jobKey,updated:jobKey,state:{type:'string',enum:['draft','ready','paused']},topic,...schema},['id','updated'],true,true);
 add('remove_job','Remove release draft','Delete the selected FrameLab record on explicit request. Does not delete or unschedule anything on YouTube.',{id:jobKey,updated:jobKey},['id','updated'],true,true);
 export function html(source,logic,web,assets={}){
@@ -47,8 +47,9 @@ export function html(source,logic,web,assets={}){
  <link rel="apple-touch-icon" href="/media/slate-touch.png">
  <link rel="preload" as="font" href="/media/manrope.woff2" type="font/woff2" crossorigin>
  <style>@font-face{font-family:Manrope;src:url(/media/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>`:assets.tabIcon?'<link rel="icon" type="image/png" href="data:image/png;base64,'+assets.tabIcon+'">':'';
- const substitutions={ '<!--WEB_HEAD-->':webHead,'/*LOGIC*/':logic.replace(/^export /gm,''),'/*WEB*/false':String(web),'__ART__':assets.art||'','/*AUDIO*/{}':assets.sounds||'{}','/*CLIENT*/""':JSON.stringify(web?assets.clientId||'':''),'/*HOST*/""':JSON.stringify(assets.host||''),'/*UPLOAD*/':web?assets.upload||'':''};
- return source.replace(/<!--WEB_HEAD-->|\/\*LOGIC\*\/|\/\*WEB\*\/false|__ART__|\/\*AUDIO\*\/\{\}|\/\*CLIENT\*\/""|\/\*HOST\*\/""|\/\*UPLOAD\*\//g,x=>substitutions[x]);
+ const pluginId=web&&/^plugin_[a-zA-Z0-9_-]{1,120}$/.test(assets.pluginId||'')?assets.pluginId:''
+ const substitutions={ '/*PLUGIN*/""':JSON.stringify(pluginId), '<!--WEB_HEAD-->':webHead,'/*LOGIC*/':logic.replace(/^export /gm,''),'/*WEB*/false':String(web),'__ART__':assets.art||'','/*AUDIO*/{}':assets.sounds||'{}','/*CLIENT*/""':JSON.stringify(web?assets.clientId||'':''),'/*HOST*/""':JSON.stringify(assets.host||''),'/*UPLOAD*/':web?assets.upload||'':''};
+ return source.replace(/<!--WEB_HEAD-->|\/\*LOGIC\*\/|\/\*WEB\*\/false|__ART__|\/\*AUDIO\*\/\{\}|\/\*CLIENT\*\/""|\/\*HOST\*\/""|\/\*PLUGIN\*\/""|\/\*UPLOAD\*\//g,x=>substitutions[x]);
 }
 const answer=(structuredContent,text)=>({structuredContent,content:[{type:'text',text}]});
 async function invoke(name,args,db,owner,web){
@@ -56,6 +57,14 @@ async function invoke(name,args,db,owner,web){
  const internal=web&&['begin','finish','failed','uncertain'].includes(name);
  if(!tool&&!internal)throw Error('Unknown tool');
  if(!args||typeof args!=='object'||Array.isArray(args))throw Error('Expected an object');
+ // Only the authenticated web flow can create a handoff. Subsequent edits
+ // replace the payload and drop intent so an old link cannot start a different brief.
+ let intent
+ if(web&&name==='create_job'&&Object.hasOwn(args,'intent')){
+  intent=args.intent
+  if(typeof intent!=='string'||!/^(build|research|refine|schedule|role-(?:[0-9]|1[01]))$/.test(intent))throw Error('Unknown action.')
+  args={...args};delete args.intent
+ }
  if(tool&&(Object.keys(args).some(k=>!Object.hasOwn(tool.inputSchema.properties,k))||tool.inputSchema.required?.some(k=>!args[k])))throw Error('Check required fields.');
  if(!db||!owner)throw Error('Sign in to FrameLab to access settings and jobs.');
  const sql=(q,...v)=>db.prepare(q).bind(...v);
@@ -66,9 +75,12 @@ async function invoke(name,args,db,owner,web){
   await sql('DELETE FROM studio_defaults WHERE owner = ?',owner).run();return answer({preferences:defaults,saved:true},'Defaults cleared.');
  }
  if(name==='list_jobs'){
-  const rows=await sql('SELECT id,payload,state,updated,video FROM release_jobs WHERE owner = ? ORDER BY updated DESC LIMIT 50',owner).all();
+  if(id!==undefined&&(typeof id!=='string'||!id||id.length>80))throw Error('Choose a draft.')
+  const rows=id===undefined
+   ?await sql('SELECT id,payload,state,updated,video FROM release_jobs WHERE owner = ? ORDER BY updated DESC LIMIT 50',owner).all()
+   :await sql('SELECT id,payload,state,updated,video FROM release_jobs WHERE owner = ? AND id = ?',owner,id).all()
   const jobs=rows.results.map(({payload,...j})=>({...j,...JSON.parse(payload)}));
-  return answer({jobs},JSON.stringify(jobs.map(j=>({id:j.id,updated:j.updated,title:j.preferences.title||j.topic,state:j.state,video:j.video,releaseAt:j.preferences.releaseAt}))));
+  return answer({jobs},JSON.stringify(jobs.map(j=>({id:j.id,updated:j.updated,title:j.preferences.title||j.topic||'Untitled brief',state:j.state,video:j.video,releaseAt:j.preferences.releaseAt}))));
  }
  if(name==='update_job'||name==='remove_job'||internal){
   if(typeof id!=='string'||typeof updated!=='string')throw Error('Choose a job.');
@@ -106,13 +118,14 @@ async function invoke(name,args,db,owner,web){
   return answer({preferences:choices(saved),saved:true},'Reusable defaults saved. Job metadata stays in the release queue.');
  }
  if(name==='create_job'){
-  if(!topic.trim()&&!preferences.title.trim())throw Error('Add a topic or title first.');
+  if(intent?.startsWith('role-')&&!JSON.parse(preferences.roles||'[]')[Number(intent.slice(5))])throw Error('Choose a role.')
+  if(!intent&&!topic.trim()&&!preferences.title.trim())throw Error('Add a topic or title first.');
   const id=crypto.randomUUID(),updated=new Date().toISOString();
-  const key=await sql("INSERT INTO release_jobs (id,owner,payload,state,updated) SELECT ?,?,?,'draft',? WHERE (SELECT COUNT(*) FROM release_jobs WHERE owner=?)<50",id,owner,JSON.stringify({topic,preferences}),updated,owner).run();
+  const key=await sql("INSERT INTO release_jobs (id,owner,payload,state,updated) SELECT ?,?,?,'draft',? WHERE (SELECT COUNT(*) FROM release_jobs WHERE owner=?)<50",id,owner,JSON.stringify({topic,preferences,intent}),updated,owner).run();
   if(!key.meta.changes)throw Error('Remove an old record first. The limit is 50 jobs.');
   return answer({job:{id,topic,preferences,updated,state:'draft'}},'Saved draft '+id+' at '+updated+'. No upload is scheduled.');
  }
- if(name==='show_studio' && tab==='channel')return answer({preferences,topic,tab,studioUrl:studioOrigin+'/#channel'},'Open the Channel tab at '+studioOrigin+'/#channel to connect your own YouTube account, review and approve edits. No video has changed.');
+ if(name==='show_studio' && tab==='channel')return answer({preferences,topic,tab,studioUrl:studioOrigin+'/#channel'},'Open Publish → Existing videos at '+studioOrigin+'/#channel to connect your own YouTube account, review and approve edits. No video has changed.');
  if(name==='show_studio')return answer({preferences,topic,tab},'FrameLab is ready. You can also describe anything you want to change in chat.');
  const brief=makeBrief(preferences,topic);
  return answer({preferences,topic,brief},brief);

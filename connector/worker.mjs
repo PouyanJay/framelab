@@ -10,6 +10,7 @@ import sounds from '../studio/worker/voices.txt'
 import tabIcon from '../studio/worker/tab-icon.txt'
 import logic from '../studio/worker/creative.mjs?raw'
 import upload from '../studio/worker/upload.mjs?raw'
+import channelDesk from '../studio/worker/channel.mjs?raw'
 import { ORIGIN, RESOURCE, SCOPE, REDIRECT } from './config.mjs'
 import { demoOwner, authenticate, accountChange, current, limit } from './identity.mjs'
 import { account, page, login, consent, privacy } from './screens.mjs'
@@ -247,10 +248,10 @@ async function callStudio(req, env, owner, web) {
           type: 'text',
           text:
             '[Open ' +
-            tab +
+            ({ jobs: 'new video', channel: 'existing video', agents: 'creative team' }[tab] || tab) +
             ' controls in FrameLab](' +
             studio.studioUrl +
-            '). The link opens this tab in the web studio. Only the tab name is included. No defaults or drafts changed.',
+            '). The link opens this section in the web studio. Only the section name is included. No defaults or drafts changed.',
         },
       ]
     }
@@ -261,10 +262,11 @@ async function callStudio(req, env, owner, web) {
   const json = await response()
   for (const tool of json.result.tools) {
     if (hosted && tool.name === 'show_studio') {
+      tool._meta['openai/ui'] = { entrypoints: [{ type: 'global' }] }
       tool._meta.ui.resourceUri = widgetURI
       tool._meta['openai/outputTemplate'] = widgetURI
       tool.description =
-        'Show video settings or compare narrators. Use the channel tab to open the YouTube editor in Studio. The creator approves changes there. Give the user the returned studioUrl as a link. For production requests use production_context.'
+        'Show video settings or compare narrators. Use tab=agents for Creative team, tab=jobs for Publish → New videos and tab=channel for Publish → Existing videos. The creator approves changes there. Give the user the returned studioUrl as a link. For production requests use production_context.'
     }
     tool.securitySchemes = [{ type: 'oauth2', scopes: [SCOPE] }]
     tool._meta.securitySchemes = tool.securitySchemes
@@ -317,7 +319,13 @@ async function app(req, env) {
       /^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(env.YOUTUBE_CLIENT_ID || '')
         ? env.YOUTUBE_CLIENT_ID
         : ''
-    return new Response(html(panel, logic, true, { ...assets, clientId }), {
+    return new Response(html(panel, logic, true, {
+      ...assets,
+      clientId,
+      pluginId: env.FRAMELAB_PLUGIN_ID,
+      // Keep Google authorization in enabled, signed-in web sessions only.
+      upload: clientId ? assets.upload + '\n;' + channelDesk : assets.upload,
+    }), {
       headers: { 'Content-Type': 'text/html; charset=utf-8' },
     })
   }

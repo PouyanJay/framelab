@@ -96,7 +96,7 @@ export function privacy(vercel = false) {
     `<p>This public FrameLab connector runs on ${hosts}. It stores a random account ID, a public passkey credential, settings, and release drafts. Your device keeps the passkey secret. No email or channel login is required to prepare a video.</p>
 <h2>Access and retention</h2><p>After you approve, ChatGPT can use the tools listed on the consent screen. Your session cookie lasts up to seven days. The server keeps short-lived sign-in challenges and temporary rate counters. Authorization records are managed separately and expire or are revoked.</p>
 <p>Settings and drafts remain until deleted. Use <a href="/account">your account</a> to revoke ChatGPT or delete your studio. Retain your passkey for access. FrameLab cannot recover it. Deleting a studio leaves ChatGPT conversations and published videos unchanged.</p>
-<h2>Optional uploads</h2><p>Where enabled, you approve access to your own channel and confirm each transfer from your device to Google. Review accounts cannot use this uploader.</p>
+<h2>Optional YouTube access</h2><p>Connect YouTube grants read access to channels and videos. You approve uploads and edits separately. The web studio sends these changes directly to Google. Access tokens stay in the tab. Review accounts cannot connect to YouTube.</p>
 <p>See the <a href="https://framelab.pouyan.ai/privacy/">FrameLab privacy policy</a> and the ${policies}. For help, contact <a href="mailto:contact@pouyan.ai">contact@pouyan.ai</a>.</p>`,
   )
 }

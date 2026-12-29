@@ -1,5 +1,6 @@
 import { build } from 'esbuild'
 import { buildWidget } from './widget.mjs'
+import { html } from '../studio/worker/server.mjs'
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { ORIGIN, VERSION } from './config.mjs'
 
@@ -76,7 +77,7 @@ await build({
             .replaceAll('/signin-with-chatgpt', '/login')
             .replace(
               "/*ACCOUNT*/''",
-              `'<a class="link" id="account-link" href="/account">Manage account</a>'`,
+              `'<a class="nav-action" id="account-link" aria-label="Manage account" href="/account">'+glyph('person')+'Account</a>'`,
             ),
           loader: 'text',
         }))
@@ -101,6 +102,39 @@ writeFileSync(
 )
 
 if (vercel) {
+  // Preview deployments intentionally reject API requests. Render the same Brief
+  // with public samples and a read-only fixture, without provisioning a database.
+  if (process.env.VERCEL_ENV === 'preview') {
+    const source = (name) => readFileSync('../studio/worker/' + name, 'utf8')
+    const sourcePreview = readFileSync('preview-publish.mjs', 'utf8')
+    if (/fetch\(|initTokenClient|XMLHttpRequest/.test(sourcePreview)) throw Error('Preview must remain offline')
+    const preview = source('panel.html')
+      .replace('<title>', `<meta name="robots" content="noindex">
+        <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+        <title>Preview · `)
+      .replace('From an idea to a video.', 'Preview · Sample data')
+      .replace(/const canContinue=.*/, 'const canContinue=true')
+      .replace(/function actionNote\(\)\{[\s\S]*?async function continueInChat\(/, `function actionNote(){
+        return chatView?'ChatGPT preview. The next click is a simulation. Nothing is sent.':'Preview the next step here. Nothing is saved or sent to ChatGPT.'
+      }
+      async function continueInChat(`)
+      .replace(/async function continueInChat\([\s\S]*?const uuid=/, `async function send(){
+        if(!chatView){chatView=true;render();focusControl($('#review-title'));return}
+        if(sheet.open)sheet.close()
+        showSheet('End of preview','<p>In a connected chat, this step sends the reviewed request to ChatGPT. This demo keeps everything in this tab.</p>')
+      }
+      const uuid=`)
+      .replace(/async function call\([\s\S]*?function setup\(/, 'const call=previewCall;\nfunction setup(')
+      .replace('const previewOnly=false', 'const previewOnly=true')
+    if (preview.includes('fetch(') || preview.includes('location.assign(url.href)') ||
+        !preview.includes('End of preview') || !preview.includes('const call=previewCall;'))
+      throw Error('Check the offline Studio preview before building')
+    writeFileSync(staticDir + '/studio-preview.html', html(preview, source('creative.mjs'), true, {
+      art: source('banner.txt'),
+      sounds: source('voices.txt'),
+      upload: sourcePreview,
+    }))
+  }
   // Publish only the approved walkthrough and its English captions.
   cpSync('demo/index.html', staticDir + '/demo.html')
   for (const file of ['FrameLab-3.0.0-Walkthrough.mp4', 'captions.vtt'])
@@ -109,7 +143,7 @@ if (vercel) {
   const media = staticDir + '/samples'
   mkdirSync(media, { recursive: true })
   const samples = JSON.parse(readFileSync('../studio/worker/voices.txt', 'utf8'))
-  for (const name of ['ellis', 'mira', 'reed']) {
+  for (const name of Object.keys(samples)) {
     writeFileSync(media + '/' + name + '.mp3', Buffer.from(samples[name], 'base64'))
   }
   writeFileSync(

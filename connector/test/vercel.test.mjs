@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { ORIGIN } from '../config.mjs'
 import { runtime } from './runtime.mjs'
 
@@ -48,6 +48,14 @@ vercelTest('Vercel publishes only public assets and exact discovery responses', 
   assert.equal(root.engines.node, '24.x')
   const config = JSON.parse(readFileSync('../vercel.json', 'utf8'))
   assert.equal(config.outputDirectory, 'connector/dist/public')
+  const preview = 'dist/public/studio-preview.html'
+  assert.equal(existsSync(preview), process.env.VERCEL_ENV === 'preview')
+  if (existsSync(preview)) {
+    const page = readFileSync(preview, 'utf8')
+    assert(page.includes("connect-src 'none'"))
+    assert(page.includes('Guide me'))
+    assert(!page.includes('fetch('))
+  }
   const { dispatch } = await import('../dist/handler.mjs')
   const { default: entry } = await import('../../api/framelab.js')
   assert.equal((await entry.fetch(new Request('https://preview.example.org/'))).status, 421)

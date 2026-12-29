@@ -7,7 +7,9 @@ This service hosts the eight FrameLab tools and a matching web studio on a singl
 1. Choose FrameLab in ChatGPT and open the connection prompt.
 2. Create a studio with a passkey or choose an existing passkey. Use a synced passkey to work across devices. Lost passkeys cannot currently be recovered by FrameLab.
 3. Read the requested permissions and choose **Allow access**. The connector can read and change settings and release drafts. It has no tool for uploading video.
-4. Open Jobs in the matching web studio. Use the same passkey on a new device. Use **Manage account** for sign-out, revocation or studio deletion.
+4. Open **Publish → New videos** in the matching web studio. Use the same passkey on a new device. Use **Brief → Account** for sign-out, revocation or studio deletion.
+
+In an enabled studio, **Connect YouTube** is shared by both Publish views. The channel menu lists the channels Google returns for this session. Choose **Use another account** if a channel is missing. Upload and editing permissions are requested separately. The design preview only simulates the channel list and draft changes in memory.
 
 ## Local development
 
@@ -21,6 +23,14 @@ npm run test:browser
 ```
 
 The browser test can use an existing Chromium binary via `CHROME_BIN`. It runs against a local worker with virtual passkeys. It verifies mobile sign-up, sign-out, desktop sign-in and consent. External destinations are blocked. The OAuth test runs against temporary D1 and KV stores, including a simulated ChatGPT callback. The test harness is separate from the published worker.
+
+## Continue a brief in ChatGPT
+
+The Vercel connector advertises the [global entry point](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#global-entrypoint) on `show_studio`. Set `FRAMELAB_PLUGIN_ID` to this connector’s registered ChatGPT plugin ID for the target environment. Leave it unset for a disconnected workspace. Keep private preview IDs out of public deployments. Refresh the plugin tool list and verify that the sidebar opens before enabling a public link.
+
+**Continue in ChatGPT** creates a private snapshot in the signed-in studio. The URL contains a random draft ID. FrameLab requests just that record with the current account’s OAuth connection. A missing, edited or inaccessible draft stops the handoff. Only the user’s confirmation inside the panel sends a message to the conversation. Named voices and color proportions are production instructions. ChatGPT’s available tools determine what can be rendered.
+
+Verify the real connection using one sample topic on web and mobile. Check that it opens the exact draft, that opening sends nothing, and that one click posts one request. The Vercel design preview simulates both steps locally and has no connection to the database or ChatGPT.
 
 ## Deploy on Vercel
 
