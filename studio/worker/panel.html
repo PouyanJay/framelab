@@ -331,6 +331,9 @@ nav .nav-action:hover,.web nav .nav-action:hover{background:none;color:var(--acc
 #upload-actions #file{padding:7px;font-size:.9rem}
 #upload-actions #file::file-selector-button{border:0;border-radius:8px;background:var(--well);padding:8px 11px;margin-right:9px;color:var(--fg);cursor:pointer}
 #upload-actions .primary{min-height:46px}
+#defaults{margin-top:0}
+#defaults .fl-list button{background:transparent}
+#defaults .fl-list button:hover{background:var(--well)}
 #discuss{font-size:.9rem;font-weight:570;padding-inline:9px}
 #preview{flex:1}
 @media(max-width:465px){
@@ -715,39 +718,6 @@ nav .nav-action:hover,.web nav .nav-action:hover{background:none;color:var(--acc
  #writing .picker{font-size:.89rem}
  .copy-tools{gap:2px;flex-wrap:wrap}
 }
-#templates{width:100%;padding:0;border-bottom:1px solid var(--line);min-height:54px}
-#templates svg:first-child{color:var(--accent)}
-#templates strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fl-sheet:has(#tpl-form,#tpl-list,.tpl-summary){width:min(466px,94vw)}
-.tpl-login,#tpl-save,.tpl-row,.tpl-row>button,.tpl-check,.tpl-summary>div{display:flex;align-items:center;gap:10px}
-#tpl-list button,.tpl-actions button{border:0;background:none;min-height:46px;text-align:left}
-.tpl-row{gap:0;border-bottom:1px solid var(--line)}
-.tpl-row>button:first-child{flex:1;padding:12px 4px;min-height:66px}
-#tpl-list button:hover,.tpl-actions button:hover{background:var(--well)}
-.tpl-desc{display:grid;gap:2px}
-.tpl-desc strong,.tpl-desc small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.tpl-desc small,.tpl-summary span,#tpl-form small{color:var(--muted);font-size:.82rem;font-weight:480}
-.tpl-default{color:var(--accent);font-size:.75rem;margin-left:auto}
-.tpl-mark{width:32px;height:34px;flex:none;display:grid;align-items:center;color:var(--muted)}
-.tpl-mark .tones{display:grid;grid-template-columns:repeat(2,14px);gap:2px}
-.tpl-mark .tones i{width:14px;height:14px;border-radius:4px}
-.tpl-mark .tones i:first-child{display:none}
-#tpl-save,.tpl-login{color:var(--accent);margin-top:6px;padding-left:4px;width:100%}
-#tpl-form,.tpl-summary,.tpl-use{display:grid;gap:12px}
-#tpl-form label:not(.tpl-check){color:var(--muted);display:grid;gap:6px;font-size:.86rem}
-.tpl-summary{gap:0}
-.tpl-summary>div{padding:9px 0;gap:7px;line-height:1.4}
-.tpl-summary>div+div{border-top:1px solid var(--line)}
-.tpl-summary svg{width:17px;height:17px;flex:none;color:var(--muted)}
-.tpl-summary span{flex:none}
-.tpl-summary strong{margin-left:auto;text-align:right;font-size:.86rem;font-weight:590;overflow-wrap:anywhere}
-.tpl-summary .tones{display:inline-flex;vertical-align:middle;gap:2px;margin:0 5px 2px 0}
-.tpl-summary .tones i{width:11px;height:11px;border-radius:3px}
-#tpl-form .tpl-check{flex-direction:row;justify-content:flex-start;min-height:44px;font-size:.9rem;cursor:pointer}
-.tpl-check input[type=checkbox]{width:18px;height:18px;flex:none;margin:0;accent-color:var(--accent)}
-.tpl-check+small{display:block;margin:-3px 0 8px 28px}
-#tpl-error,#tpl-delete{color:var(--accent)}
-#fl-sheet #sheet-label{overflow-wrap:anywhere}
 </style></head>
 <body><main><header><div><h1>FrameLab</h1><small class="release-version">v__FRAMELAB_VERSION__</small><p>From an idea to a video.</p></div></header>
 <nav aria-label="Studio"></nav><nav id="publish-nav" aria-label="YouTube" hidden></nav><section id="screen"></section>
@@ -786,7 +756,7 @@ async function call(name,args={}){
  if(!result?.structuredContent||result.isError)throw Error(result?.content?.[0]?.text||'Could not confirm. Refresh before retrying.');
  return result.structuredContent
 }
-function setup(data){if(!data?.preferences||interacted)return;if(data.job&&data.tab==='jobs'){loadJob(data.job);tab='jobs';render();guard(refreshJobs)();return}activeTemplate=data.template||null;p=choices(data.preferences);if(!activeTemplate&&p.zone==='UTC'&&!p.when)p.zone=tz;adoptTopic(data.topic||'');tab=requestedTab||(channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief');hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
+function setup(data){if(!data?.preferences||interacted)return;if(data.job&&data.tab==='jobs'){loadJob(data.job);tab='jobs';render();guard(refreshJobs)();return}p=choices(data.preferences);if(p.zone==='UTC'&&!p.when)p.zone=tz;adoptTopic(data.topic||'');tab=requestedTab||(channelLanding?'channel':jobsLanding?'jobs':data.tab||'brief');hydrate();render();if(tab==='jobs')guard(refreshJobs)()}
 function hydrate(){roles=p.roles?JSON.parse(p.roles):roleSamples.map(([name,task])=>({name,task,active:false}))}
 function ctx(c){if(!c)return;if(['light','dark'].includes(c.theme))document.documentElement.style.colorScheme=c.theme;
  if(c.safeAreaInsets)for(const s of ['top','right','bottom','left'])document.body.style.setProperty('padding-'+s,(Number(c.safeAreaInsets[s])||0)+'px')}
@@ -849,11 +819,9 @@ async function prepareCopy(request,link=false){
  if(current?.copy?.request&&!dirty&&current.copy.request===request&&!link)return current
  if(current&&!['draft','ready'].includes(current.state))throw Error('Resume the draft or start a new one in Publish.')
  const prefs=targets()
- // Store opted-in release defaults in the private draft only.
- // makeBrief never includes the channel, visibility, tags or release time.
+ // A creative request must not carry a channel, release time or visibility.
  // For an existing job preserve its saved settings unless explicitly edited here.
- if(!current)for(const k of [...jobFields,'category'])if(k!=='when'&&!copyFields.includes(k)&&
-   !(activeTemplate&&(k==='category'||activeTemplate.releaseOptions&&['visibility','notify','tags','playlist'].includes(k))))prefs[k]=defaults[k]
+ if(!current)for(const k of [...jobFields,'category'])if(k!=='when'&&!copyFields.includes(k))prefs[k]=defaults[k]
  const args={...prefs,topic,requestCopy:link?'plan':request||'plan'}
  if(current)Object.assign(args,{id:current.id,updated:current.updated,state:'draft'})
  if(link)args.intent=intent
@@ -918,7 +886,7 @@ async function continueInChat(){
  if(checkingSession)throw Error('Checking your studio. Try again in a moment.')
  // Never attach channel or release information to a production request.
  const prefs=targets()
- for(const k of [...jobFields,'category'])if(k!=='when'&&!['titleStyle','descriptionStyle','titleGuide','descriptionGuide'].includes(k))prefs[k]=defaults[k]
+ for(const k of [...jobFields,'category'])if(k!=='when')prefs[k]=defaults[k]
  const job=copyRequest()||intent==='build'&&(wantsCopy(p)||saveOnly())
   ?await prepareCopy(copyRequest(),true)
   :(await call('create_job',{...prefs,topic,intent})).job
@@ -1174,171 +1142,24 @@ function showSheet(title,content,{symbol='',back}={}){
  else (back?$('#sheet-back'):$('#sheet-close')).focus({preventScroll:true})
  sheet.scrollTop=0
 }
-let activeTemplate=null,templateCatalog=null
-const templateIcon=icon('M3 7L12 2.5L21 7L12 11.5L3 7ZM3 12L12 16.5L21 12M3 17L12 21.5L21 17')
-function templatesView(){
- if(previewOnly)return ''
- const caption=activeTemplate?.name||'Save or choose'
- return '<button class="plan-row" id="templates" aria-haspopup="dialog">'+templateIcon+
-   '<span>Templates</span><strong>'+esc(caption)+'</strong>'+chevron+'</button>'
+function defaultsView(){
+ if(web&&(previewOnly||checkingSession||!$('#login').hidden))return ''
+ return '<details id="defaults" class="part"><summary>'+glyph('save')+'Brief defaults<span class="part-hint"></span>'+chevron+'</summary>'+
+  '<div class="fl-list"><button id="save">'+glyph('save')+'Save current settings</button><button id="clear">'+glyph('reset')+'Reset saved defaults</button></div></details>'
 }
-function templateLook(t){
- const look=findLook(t.palette)
- return look?swatches(look):templateIcon
-}
-function templateHint(t){
- return [t.format==='custom'?t.customFormat:term('format',t.format),t.framing==='Auto'?'':t.framing,
-  term('voice',t.voice),t.fps+' fps'].filter(Boolean).map(esc).join(' · ')
-}
-function templateEntry(t){
- return '<div class="tpl-row"><button data-template="'+esc(t.id)+'">'+
-   '<span class="tpl-mark">'+templateLook(t)+'</span><span class="tpl-desc"><strong>'+esc(t.name)+'</strong><small>'+templateHint(t)+'</small></span>'+
-   (templateCatalog.defaultId===t.id?'<span class="tpl-default">Default</span>':'')+
-   '</button><button class="quiet" data-options="'+esc(t.id)+'" aria-label="Manage '+esc(t.name)+'">'+glyph('more')+'</button></div>'
-}
-function templateError(msg){
- const el=$('#tpl-error')
- if(!el)return note(msg)
- el.hidden=false;el.textContent=msg
- el.scrollIntoView({block:'nearest'})
-}
-function templateAction(fn){
- return guard(async e=>{try{await fn(e)}catch(error){templateError(error.message||'Reopen Templates and try again.')}})
-}
-function templateList(){
- const items=templateCatalog.templates
- showSheet('Templates','<div id="tpl-list">'+items.map(templateEntry).join('')+
-    '<button id="tpl-save">'+glyph('plus')+'Save current settings</button></div>'+
-    (items.length?'':'<small>Reuse your setup with a new topic. Drafts stay separate.</small>')+
-    '<small id="tpl-error" role="alert" hidden></small>')
- $('#tpl-save').onclick=()=>templateForm()
- for(const b of $$('[data-template]'))b.onclick=templateAction(()=>openTemplate(b.dataset.template))
- for(const b of $$('[data-options]'))b.onclick=()=>templateActions(items.find(x=>x.id===b.dataset.options))
-}
-function bindTemplates(){
- const b=$('#templates')
- if(!b)return
- b.onclick=guard(async()=>{
-   if(web&&checkingSession)throw Error('Checking your account. Please try again.')
-   if(web&&!$('#login').hidden){
-     showSheet('Templates','<p>Sign in to save and reuse your production settings.</p><a class="tpl-login" href="/signin-with-chatgpt" target="_top">Sign in with ChatGPT '+glyph('linkOut')+'</a>')
-     return
-   }
-   stop();stopDictation()
-   const data=await call('list_templates')
-   if(!b.isConnected)return
-   templateCatalog=data;templateList()
+function bindDefaults(){
+ if(!$('#save'))return
+ $('#save').onclick=guard(async()=>{
+  if(!validateBrief(false))return
+  const save=targets()
+  for(const k of [...jobFields,'direction'])delete save[k]
+  await call('save_preferences',save)
+  note('Saved your defaults. Your prompt is unchanged.')
  })
-}
-async function changeTemplate(t,action,name){
- const data=await call('manage_template',{id:t.id,revision:templateCatalog.revision,action,...name?{name}:{}})
- templateCatalog=data
- if(activeTemplate?.id===t.id){
-   if(action==='delete')activeTemplate=null
-   else if(action==='rename')activeTemplate={...activeTemplate,name}
-   const summary=$('#templates strong')
-   if(summary)summary.textContent=activeTemplate?.name||'Save or choose'
- }
- templateList()
-}
-function templateActions(t){
- const isDefault=t.id===templateCatalog.defaultId
- const btn=(id,key,label)=>'<button id="tpl-'+id+'">'+glyph(key)+label+'</button>'
- showSheet(t.name,'<div class="fl-list tpl-actions">'+
-  btn('default','yes',isDefault?'Stop using by default':'Use by default')+
-  btn('update','save','Replace with current settings')+
-  btn('rename','pencil','Rename')+btn('delete','close','Delete template')+
-  '</div><small role="alert" id="tpl-error" hidden></small>',{back:templateList})
- $('#tpl-default').onclick=templateAction(()=>changeTemplate(t,isDefault?'unset':'default'))
- $('#tpl-update').onclick=()=>templateForm(t)
- $('#tpl-rename').onclick=()=>templateForm(t,true)
- $('#tpl-delete').onclick=templateAction(async()=>{
-   if(await ask('Delete “'+t.name+'”? Saved projects will stay as they are.'))await changeTemplate(t,'delete')
+ $('#clear').onclick=guard(async()=>{
+  if(!await ask('Reset saved defaults for future projects? Your current brief and drafts will stay as they are.'))return
+  await call('reset_preferences');note('Saved defaults reset.')
  })
-}
-function templateSummary(v){
- const look=findLook(v.palette)
- const fields=[
-  ['format','Video',[term('format',v.format),term('scope',v.scope),v.length==='auto'?'Auto':v.length==='custom'?v.duration:term('length',v.length)].join(' · ')],
-  ['palette','Visuals',[look?.name||v.palette||term('style',v.style),v.typography].filter(Boolean).join(' · ')],
-  ['mic','Voice',[term('voice',v.voice),v.rate+'×',v.accent,v.tone].filter(Boolean).join(' · ')],
-  ['video','Output',[v.framing,v.resolution,v.fps+' fps'].join(' · ')],
-  ['audio','Sound',v.music||v.mix],
-  ['team','Team',v.mode],
-  ['calendar','Production',v.cadence==='Manual'?'Manual':[v.cadence,v.when,v.zone].filter(Boolean).join(' · ')],
-  ['pencil','Writing',v.titleStyle===v.descriptionStyle?v.titleStyle:v.titleStyle+' · '+v.descriptionStyle]
- ]
- return '<div class="tpl-summary">'+fields.map(([key,title,value])=>'<div>'+glyph(key)+'<span>'+title+'</span><strong>'+
-  (key==='palette'&&look?swatches(look):'')+esc(value)+'</strong></div>').join('')+'</div>'
-}
-function templateForm(t,rename=false){
- if(!rename&&!validateBrief(false))return
- const values=targets()
- const check=(id,label,checked)=>'<label class="tpl-check"><input type="checkbox" id="tpl-'+id+'" '+(checked?'checked':'')+'>'+label+'</label>'
- showSheet(rename?'Rename template':t?'Update template':'Save template',
-  '<form id="tpl-form"><label>Template name<input placeholder="e.g. Science Shorts" id="tpl-name" required maxlength="60" value="'+esc(t?.name||'')+'"></label>'+
-  (rename?'':templateSummary(templateSnapshot(values))+
-    '<div>'+check('release','Include release preferences',t?.releaseOptions)+
-    '<small>Visibility, playlist, tags and subscriber notifications</small>'+
-    (t&&templateCatalog.defaultId===t.id?'':check('auto','Use by default',false))+'</div>')+
-  '<small id="tpl-error" role="alert" hidden></small><button class="primary" type="submit">'+(rename?'Rename':t?'Update template':'Save template')+'</button></form>',
-  {back:t?()=>templateActions(t):templateList})
- const form=$('#tpl-form')
- form.onsubmit=async e=>{
-  e.preventDefault()
-  const b=form.querySelector('button')
-  if(b.disabled)return
-  const name=$('#tpl-name').value.trim()
-  if(!name)return templateError('Enter a name for this template.')
-  b.disabled=true
-  try{
-   if(rename)return await changeTemplate(t,'rename',name)
-   const releaseOptions=$('#tpl-release').checked
-   const makeDefault=!!$('#tpl-auto')?.checked
-   const settings=templateSnapshot(values,releaseOptions)
-   if(t&&!await ask('Replace the settings in “'+t.name+'”? Previous projects will stay as they are.'))return
-   const data=await call('save_template',{name,revision:templateCatalog.revision,settings,releaseOptions,makeDefault,...t?{id:t.id}:{}})
-   if(!data?.saved||!data.id)throw Error('Could not confirm the save. Reopen Templates.')
-   templateCatalog=data
-   activeTemplate={id:data.id,name,releaseOptions}
-   if(form.isConnected){sheet.close();render();focusControl($('#templates'))}
-   note('Saved “'+name+'”.')
-  }catch(error){templateError(error.message)}
-  finally{b.disabled=false}
- }
- if(rename||!t)$('#tpl-name').focus()
-}
-async function openTemplate(id){
- const list=$('#tpl-list')
- const data=await call('list_templates',{id})
- if(!list?.isConnected)return
- if(data.revision!==templateCatalog.revision)throw Error('Templates changed. Reopen Templates.')
- const t=data.template
- const values=choices(templateSnapshot(t.settings,t.releaseOptions))
- const inProgress=!!(current||topic.trim()||p.title||p.description||dirty)
- const canApply=inProgress&&!current
- showSheet(t.name,templateSummary(values)+
-  (t.releaseOptions?'<small>Release preferences included · '+esc(term('visibility',values.visibility))+'</small>':'')+
-  '<div class="tpl-use"><button class="primary" id="tpl-new">Start new project</button>'+
-  (canApply?'<button class="quiet" id="tpl-apply">Apply to this brief</button>':'')+'</div>',{back:templateList})
- const use=async same=>{
-   if(!same&&dirty&&!await ask('Start a new project? Unsaved edits in this brief will be lost.'))return
-   if(same&&!await ask('Replace this brief’s settings? Your topic, title and description will stay.'))return
-   if(same){
-     // Never write into an existing draft or silently carry forward its approval.
-     if(current)return
-     p=choices(templateSnapshot(values,t.releaseOptions),p)
-   }else{
-     p=values;topic='';current=null;copyAttempts=0;read=false
-   }
-   stop();stopDictation();hydrate();intent='build';chatView=!web;sent=false
-   dirty=same;interacted=true;reviewing=false;expanded=false;openPart='';publishView='jobs'
-   activeTemplate={id:t.id,name:t.name,releaseOptions:t.releaseOptions}
-   sheet.close();render();focusControl($('#idea'))
-   note(same?'Applied “'+t.name+'”.':'New project with “'+t.name+'”.')
- }
- $('#tpl-new').onclick=guard(()=>use(false))
- if(canApply)$('#tpl-apply').onclick=guard(()=>use(true))
 }
 const microphone=(k,title)=>'<button type="button" class="quiet mic" data-dictate="'+k+'" aria-label="Dictate '+esc(title)+'" title="Dictate '+esc(title)+' · Your browser may use its speech service">'+glyph('mic')+'</button>'
 function manualField(k,label,hint){
@@ -1990,9 +1811,9 @@ function briefView(){
   return '<details class="part" name="production" id="'+key+'-settings" data-part="'+key+'" '+(openPart===key?'open':'')+'><summary>'+glyph(icon)+title+partHint(key)+chevron+'</summary><div class="stack">'+view()+'</div></details>'
  }
  return composer()+issues+
-  '<div class="brief-options">'+templatesView()+outputView('main')+part('visual')+part('voice')+
+  '<div class="brief-options">'+outputView('main')+part('visual')+part('voice')+
   '<button id="tune" class="quiet" aria-controls="customize" aria-expanded="'+expanded+'">'+glyph('edit')+'<span>More settings</span>'+chevron+'</button>'+
-  '<div id="customize" '+(expanded?'':'hidden')+'>'+outputView('details')+part('video')+part('audio')+part('agents')+part('schedule')+'</div></div>'+
+  '<div id="customize" '+(expanded?'':'hidden')+'>'+outputView('details')+part('video')+part('audio')+part('agents')+part('schedule')+defaultsView()+'</div></div>'+
   '<div class="fl-line brief-bar"><button class="quiet" id="discuss" aria-label="Refine in chat">'+glyph('chat')+'<span>Refine<span class="long"> in chat</span></span></button><button class="primary" id="preview">'+glyph('eye')+'<span>Review package</span></button></div>'
 }
 function reviewView(){
@@ -2652,7 +2473,7 @@ async function refreshJobs(){
   if(sheet.open&&$('#draft-tools'))showDrafts()
  }
 }
-function loadJob(j){activeTemplate=null;copyAttempts=0;current=j;p=choices(j.preferences);adoptTopic(j.topic);hydrate();dirty=false}
+function loadJob(j){copyAttempts=0;current=j;p=choices(j.preferences);adoptTopic(j.topic);hydrate();dirty=false}
 async function saveJob(state){
  if(state==='ready'&&current?.copy&&!copyApproved())throw Error('Approve the title and description first.')
  if(state==='ready'&&!validateBrief())return
@@ -2793,7 +2614,7 @@ function bindBriefActions(){
   $('#done').onclick=guard(()=>{if(validateBrief())openReview(editSession.key)})
  }else{
   $('#guide').onclick=()=>{stop();guide={idea:topic,step:0,draft:{...p}};render();focusControl($('.guide h2'))}
-  bindTemplates()
+  bindDefaults()
   $('#discuss').onclick=()=>reviewFor('refine')
   $('#preview').onclick=()=>reviewFor('build')
   $('#tune').onclick=()=>toggleCustomize(!expanded)

@@ -57,7 +57,7 @@ export function consent(user, info, handle, headers) {
     'Connect to ChatGPT?',
     `<p><strong>${label(user)}</strong> will share access with <b>${escape(info.redirectHost)}</b>.</p>
 <small>App name supplied at registration · ${escape(info.clientName)}</small>
-<ul><li>Read briefs and compare narrators</li><li>Read and manage your project templates and defaults</li>
+<ul><li>Read briefs and compare narrators</li><li>Read, change and clear your defaults</li>
 <li>Read, create, edit and delete your drafts</li></ul>
 <p>${user.id.startsWith('review-') ? 'The sample studio has no upload access.' : 'Only you can approve a YouTube upload in the web studio. This connection cannot upload videos.'}</p>
 <form method="post" action="/authorize" id="consent">
