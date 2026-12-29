@@ -1,0 +1,53 @@
+name: FrameLab public directory
+on:
+  push:
+    branches: [main, verified-release]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: framelab-public-directory
+  cancel-in-progress: false
+jobs:
+  directory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --prefix connector --include=dev --ignore-scripts
+      - name: Build and inspect the public upload
+        run: |
+          node --test tools/release/directory.test.mjs
+          node tools/release/directory.mjs
+      - name: Retain only the public candidate for the release operator
+        if: github.event_name != 'schedule'
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrameLab-directory-draft
+          path: build/FrameLab-*-directory-draft.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify publication independently of the private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          target=$(git rev-parse HEAD)
+          for wait in 0 5 20; do
+            sleep "$wait"
+            test "$target" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" || exit 1
+            if gh api "repos/$GITHUB_REPOSITORY/contents/directory.json?ref=framelab-release-state" -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/directory.json" &&
+               node tools/release/directory.mjs --check "$RUNNER_TEMP/directory.json" --require-public; then
+              test "$target" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/verified-release" --jq .object.sha)" && exit 0
+            fi
+          done
+          echo "::error::Public launch unverified. Check directory status, Preview privacy and both public handoffs. Never roll back a healthy runtime for review delays."
+          exit 1
