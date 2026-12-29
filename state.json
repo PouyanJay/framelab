@@ -26,16 +26,17 @@
     }
   },
   "active": "primary",
-  "phase": "publishing-framelab",
+  "phase": "publishing-preview",
   "head": "6de9aaaba6e5f28cc17cc5ec8c03081c4f37d8ea",
   "counts": {
     "studio": 1,
     "website": 1,
-    "framelab": 1
+    "framelab": 1,
+    "preview": 1
   },
   "lease": {
     "owner": "6ddeba77-4ac8-47cd-8564-e01bc4d351cf",
-    "until": 1798577571287
+    "until": 1798577604294
   },
-  "nextAt": 1798576856287
+  "nextAt": 1798576889294
 }
