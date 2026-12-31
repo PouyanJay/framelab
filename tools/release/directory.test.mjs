@@ -1,5 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {spawnSync} from 'node:child_process'
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
 import {candidate,status,verifyPublic} from './directory.mjs'
 const build=candidate()
 const record={schema:1,phase:'draft',version:build.version,sha256:build.sha256,previewPrivate:true,checkedAt:new Date().toISOString()}
@@ -26,4 +31,30 @@ test('public check needs a clean account, a listing and matching Studio destinat
   await assert.rejects(()=>verifyPublic(live,async()=>html('<title>Sign in</title>')))
   await assert.rejects(()=>verifyPublic(live,async url=>html(url===live.url?listing.replace('FrameLab','FrameLab Preview'):web)))
   await assert.rejects(()=>verifyPublic(live,async url=>html(url===live.url?listing:web.replace('fixture','wrong'))))
+})
+
+test('only current pending review is a warning, never authorization to announce',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'framelab-monitor-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const input=join(dir,'directory.json'),output=join(dir,'output')
+  const cli=fileURLToPath(new URL('./directory.mjs',import.meta.url))
+  function check(change,flag='--monitor'){
+    writeFileSync(input,JSON.stringify({...record,phase:'in_review',...change}))
+    writeFileSync(output,'')
+    const result=spawnSync(process.execPath,[cli,'--check',input,flag],{
+      cwd:dir,encoding:'utf8',env:{GITHUB_OUTPUT:output}
+    })
+    assert.ifError(result.error)
+    assert.equal(readFileSync(output,'utf8'),result.status===0?'published=false\n':'')
+    return result
+  }
+  const pending=check({})
+  assert.equal(pending.status,0,pending.stderr)
+  assert.match(pending.stdout,/::warning::.*in review/)
+  assert.equal(check({},'--require-public').status,1)
+  for(const change of [
+    {phase:'draft'},{phase:'changes_requested'},{phase:'approved'},{phase:'unavailable'},
+    {phase:'published'},{phase:'unknown'},{previewPrivate:false},{sha256:'wrong'},
+    {version:'0.0.0'},{checkedAt:'2000-01-01'},{checkedAt:'invalid'}
+  ])assert.equal(check(change).status,1,JSON.stringify(change))
 })

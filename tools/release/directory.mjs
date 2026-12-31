@@ -92,12 +92,20 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
     const record=JSON.parse(readFileSync(process.argv[process.argv.indexOf('--check')+1],'utf8'))
     const phase=status(record,build)
     report('Directory '+record.version+' • '+record.phase+' • target '+build.version+' • '+phase)
+    const monitor=process.argv.includes('--monitor') && !process.argv.includes('--require-public')
     if(phase==='published'){
       await verifyPublic(record)
       report('Public listing and both Studio destinations verified.')
+    }else if(monitor && phase==='in_review'){
+      const message='FrameLab '+build.version+' is in review. Public availability remains unverified.'
+      console.log('::warning::'+message)
+      report(message)
     }else{
-      console.log('::warning::Public release pending. Complete the directory update for '+build.version+' and recheck both Studio handoffs.')
-      if(process.argv.includes('--require-public')||record.phase==='published'||record.phase==='changes_requested')process.exitCode=1
+      report('Public release blocked ('+phase+'). Check the dashboard and release evidence.')
+      if(monitor||process.argv.includes('--require-public')||record.phase==='published'||record.phase==='changes_requested')process.exitCode=1
     }
+    // Every successful attempt emits its own result, including retries.
+    if(monitor && !process.exitCode && process.env.GITHUB_OUTPUT)
+      appendFileSync(process.env.GITHUB_OUTPUT,'published='+(phase==='published')+'\n')
   }
 }

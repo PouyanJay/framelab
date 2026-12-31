@@ -14,6 +14,8 @@ jobs:
   directory:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      published: ${{ steps.verify.outputs.published }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -36,6 +38,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Verify publication independently of the private release
+        id: verify
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -45,7 +48,7 @@ jobs:
             sleep "$wait"
             test "$target" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" || exit 1
             if gh api "repos/$GITHUB_REPOSITORY/contents/directory.json?ref=framelab-release-state" -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/directory.json" &&
-               node tools/release/directory.mjs --check "$RUNNER_TEMP/directory.json" --require-public; then
+               node tools/release/directory.mjs --check "$RUNNER_TEMP/directory.json" --monitor; then
               test "$target" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/verified-release" --jq .object.sha)" && exit 0
             fi
           done
@@ -54,7 +57,7 @@ jobs:
   record-publication:
     name: Record verified ChatGPT availability on the GitHub release
     needs: directory
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.directory.outputs.published == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 7
     concurrency: framelab-github-release
